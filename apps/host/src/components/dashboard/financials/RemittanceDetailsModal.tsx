@@ -44,7 +44,7 @@ export function RemittanceDetailsModal({
         <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-slate-100 dark:border-slate-800">
           <div className="flex items-center gap-3">
             <div
-              className={`grid h-10 w-10 place-items-center rounded-2xl ${
+              className={`grid h-10 w-10 shrink-0 aspect-square place-items-center rounded-2xl ${
                 remittance.status === "settled"
                   ? "bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400"
                   : "bg-violet-50 dark:bg-purple-950/60 text-violet-600 dark:text-purple-300"

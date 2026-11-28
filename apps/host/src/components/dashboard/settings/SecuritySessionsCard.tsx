@@ -22,8 +22,8 @@ export function SecuritySessionsCard({
     <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#12101a] p-6 sm:p-8 shadow-xs">
       <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
         <div className="flex items-center gap-3">
-          <div className="grid h-10 w-10 place-items-center rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
-            <Laptop size={20} />
+          <div className="grid h-10 w-10 shrink-0 aspect-square place-items-center rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">
+            <Laptop size={20} className="shrink-0" />
           </div>
           <div>
             <h3 className="text-base sm:text-lg font-black text-slate-900 dark:text-white">

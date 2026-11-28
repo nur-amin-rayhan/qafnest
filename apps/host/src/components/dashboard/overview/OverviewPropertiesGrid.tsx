@@ -28,8 +28,8 @@ export function OverviewPropertiesGrid({
     <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800/80 bg-white dark:bg-[#12101a] p-5 sm:p-7 shadow-xs transition-colors">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-100 dark:border-slate-800/80 pb-5">
         <div className="flex items-center gap-3">
-          <div className="grid h-10 w-10 place-items-center rounded-xl bg-purple-50 dark:bg-purple-950/50 text-[#4F2396] dark:text-purple-300">
-            <Building2 size={20} />
+          <div className="grid h-10 w-10 shrink-0 aspect-square place-items-center rounded-xl bg-purple-50 dark:bg-purple-950/50 text-[#4F2396] dark:text-purple-300">
+            <Building2 size={20} className="shrink-0" />
           </div>
           <div>
             <h2 className="text-lg sm:text-xl font-black text-slate-900 dark:text-white">

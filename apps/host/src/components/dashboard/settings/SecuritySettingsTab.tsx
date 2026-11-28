@@ -98,8 +98,8 @@ export function SecuritySettingsTab({
         className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#12101a] p-6 sm:p-8 shadow-xs"
       >
         <div className="flex items-center gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
-          <div className="grid h-10 w-10 place-items-center rounded-2xl bg-violet-100 dark:bg-purple-950/50 text-[#4F2396] dark:text-purple-300">
-            <KeyRound size={20} />
+          <div className="grid h-10 w-10 shrink-0 aspect-square place-items-center rounded-2xl bg-violet-100 dark:bg-purple-950/50 text-[#4F2396] dark:text-purple-300">
+            <KeyRound size={20} className="shrink-0" />
           </div>
           <div>
             <h3 className="text-base sm:text-lg font-black text-slate-900 dark:text-white">
@@ -232,8 +232,8 @@ export function SecuritySettingsTab({
       <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#12101a] p-6 sm:p-8 shadow-xs">
         <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
           <div className="flex items-center gap-3">
-            <div className="grid h-10 w-10 place-items-center rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400">
-              <ShieldCheck size={20} />
+            <div className="grid h-10 w-10 shrink-0 aspect-square place-items-center rounded-2xl bg-emerald-50 dark:bg-emerald-950/50 text-emerald-600 dark:text-emerald-400">
+              <ShieldCheck size={20} className="shrink-0" />
             </div>
             <div>
               <h3 className="text-base sm:text-lg font-black text-slate-900 dark:text-white">

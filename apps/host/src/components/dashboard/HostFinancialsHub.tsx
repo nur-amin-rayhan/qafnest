@@ -74,8 +74,9 @@ export default function HostFinancialsHub({ lang, t }: HostFinancialsHubProps) {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200/80 dark:border-slate-800 pb-6">
         <div>
           <div className="flex items-center gap-2.5">
-            <div className="grid h-11 w-11 place-items-center rounded-2xl bg-[#4F2396] text-white shadow-xs">
-              <Wallet size={22} />
+            <div className="grid h-10 w-10 sm:h-11 sm:w-11 shrink-0 aspect-square place-items-center rounded-2xl bg-[#4F2396] text-white shadow-xs">
+              <Wallet size={20} className="sm:hidden shrink-0" />
+              <Wallet size={22} className="hidden sm:block shrink-0" />
             </div>
             <div>
               <div className="flex items-center gap-2">

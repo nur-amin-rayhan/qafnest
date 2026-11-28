@@ -18,8 +18,8 @@ export function AnalyticsKpiStrip({ metrics, t }: AnalyticsKpiStripProps) {
           <span className="text-xs font-black text-slate-500 dark:text-slate-400 uppercase tracking-wider">
             {t("Total Revenue", "إجمالي المبيعات")}
           </span>
-          <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-violet-50 dark:bg-purple-950/60 text-[#4F2396] dark:text-purple-300">
-            <Wallet size={18} />
+          <div className="flex h-10 w-10 shrink-0 aspect-square items-center justify-center rounded-2xl bg-violet-50 dark:bg-purple-950/60 text-[#4F2396] dark:text-purple-300">
+            <Wallet size={18} className="shrink-0" />
           </div>
         </div>
         <div>
@@ -50,8 +50,8 @@ export function AnalyticsKpiStrip({ metrics, t }: AnalyticsKpiStripProps) {
           <span className="text-xs font-black text-slate-500 dark:text-slate-400 uppercase tracking-wider">
             {t("Confirmed Bookings", "الحجوزات المؤكدة")}
           </span>
-          <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400">
-            <CalendarCheck2 size={18} />
+          <div className="flex h-10 w-10 shrink-0 aspect-square items-center justify-center rounded-2xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400">
+            <CalendarCheck2 size={18} className="shrink-0" />
           </div>
         </div>
         <div>
@@ -73,8 +73,8 @@ export function AnalyticsKpiStrip({ metrics, t }: AnalyticsKpiStripProps) {
           <span className="text-xs font-black text-slate-500 dark:text-slate-400 uppercase tracking-wider">
             {t("Avg Daily Rate (ADR)", "متوسط السعر لليلة")}
           </span>
-          <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400">
-            <TrendingUp size={18} />
+          <div className="flex h-10 w-10 shrink-0 aspect-square items-center justify-center rounded-2xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400">
+            <TrendingUp size={18} className="shrink-0" />
           </div>
         </div>
         <div>
@@ -98,10 +98,10 @@ export function AnalyticsKpiStrip({ metrics, t }: AnalyticsKpiStripProps) {
           <span className="text-xs font-black text-slate-500 dark:text-slate-400 uppercase tracking-wider">
             {t("Guest Rating Score", "معدل الرضا والتقييم")}
           </span>
-          <div className="flex h-10 w-10 items-center justify-center rounded-2xl bg-violet-50 dark:bg-purple-950/60 text-[#FF9750]">
+          <div className="flex h-10 w-10 shrink-0 aspect-square items-center justify-center rounded-2xl bg-violet-50 dark:bg-purple-950/60 text-[#FF9750]">
             <Star
               size={18}
-              className={(metrics?.totalReviews || 0) > 0 ? "fill-[#FF9750]" : "text-slate-300 dark:text-slate-600"}
+              className={`shrink-0 ${(metrics?.totalReviews || 0) > 0 ? "fill-[#FF9750]" : "text-slate-300 dark:text-slate-600"}`}
             />
           </div>
         </div>

@@ -44,8 +44,8 @@ export function OverviewMetricCards({
             <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               {t("Total Revenue", "إجمالي المبيعات والأرباح")}
             </span>
-            <div className="grid h-9 w-9 place-items-center rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400">
-              <Wallet size={18} />
+            <div className="grid h-9 w-9 shrink-0 aspect-square place-items-center rounded-xl bg-emerald-50 dark:bg-emerald-950/40 text-emerald-600 dark:text-emerald-400">
+              <Wallet size={18} className="shrink-0" />
             </div>
           </div>
 
@@ -85,8 +85,8 @@ export function OverviewMetricCards({
             <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               {t("Active Bookings", "الحجوزات النشطة")}
             </span>
-            <div className="grid h-9 w-9 place-items-center rounded-xl bg-purple-50 dark:bg-purple-950/40 text-[#4F2396] dark:text-purple-400">
-              <CalendarCheck2 size={18} />
+            <div className="grid h-9 w-9 shrink-0 aspect-square place-items-center rounded-xl bg-purple-50 dark:bg-purple-950/40 text-[#4F2396] dark:text-purple-400">
+              <CalendarCheck2 size={18} className="shrink-0" />
             </div>
           </div>
 
@@ -123,8 +123,8 @@ export function OverviewMetricCards({
             <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               {t("Occupancy Rate", "معدل الإشغال")}
             </span>
-            <div className="grid h-9 w-9 place-items-center rounded-xl bg-sky-50 dark:bg-sky-950/40 text-sky-600 dark:text-sky-400">
-              <Percent size={18} />
+            <div className="grid h-9 w-9 shrink-0 aspect-square place-items-center rounded-xl bg-sky-50 dark:bg-sky-950/40 text-sky-600 dark:text-sky-400">
+              <Percent size={18} className="shrink-0" />
             </div>
           </div>
 
@@ -167,10 +167,10 @@ export function OverviewMetricCards({
             <span className="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400">
               {t("Guest Rating", "متوسط تقييم الضيوف")}
             </span>
-            <div className="grid h-9 w-9 place-items-center rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-500 dark:text-amber-400">
+            <div className="grid h-9 w-9 shrink-0 aspect-square place-items-center rounded-xl bg-amber-50 dark:bg-amber-950/40 text-amber-500 dark:text-amber-400">
               <Star
                 size={18}
-                className={reviewsCount > 0 ? "fill-amber-400 text-amber-400" : "text-slate-300 dark:text-slate-600"}
+                className={`shrink-0 ${reviewsCount > 0 ? "fill-amber-400 text-amber-400" : "text-slate-300 dark:text-slate-600"}`}
               />
             </div>
           </div>

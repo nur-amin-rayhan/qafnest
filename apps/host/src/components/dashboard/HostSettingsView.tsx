@@ -51,7 +51,7 @@ export default function HostSettingsView({
             <button
               type="button"
               onClick={onBack}
-              className="grid h-10 w-10 place-items-center rounded-2xl border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition cursor-pointer"
+              className="grid h-10 w-10 shrink-0 aspect-square place-items-center rounded-2xl border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-slate-900 dark:hover:text-white transition cursor-pointer"
               title={t("Back to Overview", "العودة للرئيسية")}
             >
               <ArrowLeft size={18} className="rtl:rotate-180" />

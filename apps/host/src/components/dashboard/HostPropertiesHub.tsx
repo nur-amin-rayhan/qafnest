@@ -86,8 +86,9 @@ export default function HostPropertiesHub({
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200/80 dark:border-slate-800 pb-6">
         <div>
           <div className="flex items-center gap-2.5">
-            <div className="grid h-11 w-11 place-items-center rounded-2xl bg-[#4F2396] text-white shadow-xs">
-              <Building2 size={22} />
+            <div className="grid h-10 w-10 sm:h-11 sm:w-11 shrink-0 aspect-square place-items-center rounded-2xl bg-[#4F2396] text-white shadow-xs">
+              <Building2 size={20} className="sm:hidden shrink-0" />
+              <Building2 size={22} className="hidden sm:block shrink-0" />
             </div>
             <div>
               <h1 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white tracking-tight">
@@ -183,7 +184,7 @@ export default function HostPropertiesHub({
       ) : (
         /* Empty State */
         <div className="rounded-3xl border border-dashed border-slate-300 dark:border-slate-700 bg-white dark:bg-[#12101a] p-12 text-center space-y-4">
-          <div className="mx-auto grid h-16 w-16 place-items-center rounded-3xl bg-violet-50 dark:bg-violet-950/40 text-[#4F2396] dark:text-purple-300">
+          <div className="mx-auto grid h-16 w-16 shrink-0 aspect-square place-items-center rounded-3xl bg-violet-50 dark:bg-violet-950/40 text-[#4F2396] dark:text-purple-300">
             <Building2 size={32} />
           </div>
           <div className="max-w-md mx-auto space-y-1">

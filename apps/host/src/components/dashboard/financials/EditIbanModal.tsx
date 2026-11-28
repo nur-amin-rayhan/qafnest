@@ -133,8 +133,8 @@ export function EditIbanModal({
         {/* Header */}
         <div className="flex items-center justify-between pb-3 border-b border-slate-100 dark:border-slate-800">
           <div className="flex items-center gap-2.5">
-            <div className="grid h-10 w-10 place-items-center rounded-2xl bg-violet-100 dark:bg-purple-950/60 text-[#4F2396] dark:text-purple-300">
-              {isAddMode ? <Plus size={20} /> : <CreditCard size={20} />}
+            <div className="grid h-10 w-10 shrink-0 aspect-square place-items-center rounded-2xl bg-violet-100 dark:bg-purple-950/60 text-[#4F2396] dark:text-purple-300">
+              {isAddMode ? <Plus size={20} className="shrink-0" /> : <CreditCard size={20} className="shrink-0" />}
             </div>
             <div>
               <h3 className="text-lg font-black text-slate-900 dark:text-white">

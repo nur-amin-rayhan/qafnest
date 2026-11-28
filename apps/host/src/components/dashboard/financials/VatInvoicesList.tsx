@@ -46,8 +46,8 @@ export function VatInvoicesList({ invoices = DEFAULT_INVOICES, lang, t }: VatInv
               className="py-4 flex items-center justify-between hover:bg-slate-50/70 dark:hover:bg-slate-900/60 p-3 rounded-2xl transition cursor-pointer"
             >
               <div className="flex items-center gap-3">
-                <div className="grid h-10 w-10 place-items-center rounded-2xl bg-violet-50 dark:bg-purple-950/60 text-[#4F2396] dark:text-purple-300">
-                  <FileText size={18} />
+                <div className="grid h-10 w-10 shrink-0 aspect-square place-items-center rounded-2xl bg-violet-50 dark:bg-purple-950/60 text-[#4F2396] dark:text-purple-300">
+                  <FileText size={18} className="shrink-0" />
                 </div>
                 <div>
                   <span className="text-xs sm:text-sm font-black text-slate-900 dark:text-white font-mono">
