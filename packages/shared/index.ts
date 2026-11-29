@@ -30,22 +30,42 @@ export const PROPERTY_CATEGORIES: Array<{
 
 const IS_PROD = process.env.NODE_ENV === "production";
 
+function resolveEcosystemUrl(
+  envVal: string | undefined,
+  prodFallback: string,
+  devFallback: string
+): string {
+  const trimmed = envVal?.trim().replace(/\/+$/, "");
+  if (IS_PROD) {
+    if (!trimmed || /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(trimmed)) {
+      return prodFallback;
+    }
+    return trimmed;
+  }
+  return trimmed || devFallback;
+}
+
 export const ECOSYSTEM_URLS = {
-  guest:
-    process.env.NEXT_PUBLIC_GUEST_URL ||
-    (IS_PROD ? "https://qafnest.com" : "http://localhost:3000"),
-  host:
-    process.env.NEXT_PUBLIC_HOST_PORTAL_URL ||
-    process.env.NEXT_PUBLIC_HOST_URL ||
-    (IS_PROD ? "https://business.qafnest.com" : "http://localhost:3001"),
-  cms:
-    process.env.NEXT_PUBLIC_CMS_PORTAL_URL ||
-    process.env.NEXT_PUBLIC_CMS_URL ||
-    (IS_PROD ? "https://cms.qafnest.com" : "http://localhost:3002"),
-  admin:
-    process.env.NEXT_PUBLIC_ADMIN_PORTAL_URL ||
-    process.env.NEXT_PUBLIC_ADMIN_URL ||
-    (IS_PROD ? "https://admin.qafnest.com" : "http://localhost:3003"),
+  guest: resolveEcosystemUrl(
+    process.env.NEXT_PUBLIC_GUEST_URL,
+    "https://qafnest.com",
+    "http://localhost:3000"
+  ),
+  host: resolveEcosystemUrl(
+    process.env.NEXT_PUBLIC_HOST_PORTAL_URL || process.env.NEXT_PUBLIC_HOST_URL,
+    "https://business.qafnest.com",
+    "http://localhost:3001"
+  ),
+  cms: resolveEcosystemUrl(
+    process.env.NEXT_PUBLIC_CMS_PORTAL_URL || process.env.NEXT_PUBLIC_CMS_URL,
+    "https://cms.qafnest.com",
+    "http://localhost:3002"
+  ),
+  admin: resolveEcosystemUrl(
+    process.env.NEXT_PUBLIC_ADMIN_PORTAL_URL || process.env.NEXT_PUBLIC_ADMIN_URL,
+    "https://admin.qafnest.com",
+    "http://localhost:3003"
+  ),
 };
 
 export const QAFNEST_SUPPORT_CONTACT = {
