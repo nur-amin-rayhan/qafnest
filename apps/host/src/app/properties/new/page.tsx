@@ -213,7 +213,8 @@ function NewPropertyWizardInner() {
   return (
     <div
       dir={lang === "ar" ? "rtl" : "ltr"}
-      className="min-h-screen bg-white text-slate-900 flex flex-col lg:flex-row font-body"
+      style={{ colorScheme: "light" }}
+      className="wizard-light-surface min-h-screen bg-white text-slate-900 flex flex-col lg:flex-row font-body"
     >
       {/* 1. Geometric Brand Panel */}
       <WizardBrandAside

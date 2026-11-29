@@ -4,6 +4,7 @@ import React from "react";
 import { AppProvider, type Language } from "@/context/AppContext";
 import { AuthProvider } from "@/context/AuthContext";
 import FloatingWhatsAppButton from "@/components/common/FloatingWhatsAppButton";
+import GuestMobileBottomBar from "@/components/common/GuestMobileBottomBar";
 import GuestIdentityGateModal from "@/components/modals/GuestIdentityGateModal";
 
 export default function ClientProviders({
@@ -19,6 +20,7 @@ export default function ClientProviders({
     <AuthProvider>
       <AppProvider initialLang={initialLang} initialTheme={initialTheme}>
         {children}
+        <GuestMobileBottomBar />
         <GuestIdentityGateModal />
         <FloatingWhatsAppButton />
       </AppProvider>

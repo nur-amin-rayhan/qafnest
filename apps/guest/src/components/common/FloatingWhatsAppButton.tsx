@@ -24,7 +24,7 @@ export default function FloatingWhatsAppButton() {
     <aside
       aria-label={tooltipText}
       suppressHydrationWarning
-      className={`fixed bottom-24 sm:bottom-6 ${positionClass} z-40 flex items-center group select-none`}
+      className={`fixed bottom-20 xl:bottom-6 ${positionClass} z-40 hidden md:flex items-center group select-none`}
     >
       <a
         href={whatsappHref}

@@ -80,7 +80,7 @@ export default function Footer() {
     <footer
       id="contact"
       suppressHydrationWarning
-      className="border-t border-gray-100 bg-[#FAFAFC] py-8 text-gray-900 dark:border-white/10 dark:bg-[#08070D] dark:text-white sm:py-12"
+      className="border-t border-gray-100 bg-[#FAFAFC] py-8 pb-24 text-gray-900 dark:border-white/10 dark:bg-[#08070D] dark:text-white sm:py-12 sm:pb-24 xl:pb-12"
     >
       <div className="mx-auto max-w-[1360px] px-4 sm:px-6 lg:px-8" suppressHydrationWarning>
         {/* Band 1: Upper Rounded Card */}
