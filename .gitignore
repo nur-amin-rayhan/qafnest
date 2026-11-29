@@ -55,3 +55,7 @@ logs/
 .serena/
 cms.cafnest.com/
 
+
+# Local brand export assets (not tracked in git)
+BrandAssets/
+brand-assets/
