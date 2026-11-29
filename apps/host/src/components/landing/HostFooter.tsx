@@ -67,8 +67,8 @@ export function HostFooter({ t }: HostFooterProps) {
             <div>
               <div className="flex flex-wrap items-center gap-4">
                 <Link href="/" className="inline-flex items-center gap-1.5 select-none">
-                  <span className="text-[26px] sm:text-[30px] font-black tracking-[-0.04em] text-slate-900 dark:text-white">
-                    Qaf<span className="text-[#4F2396] dark:text-purple-400">Nest</span>
+                  <span dir="ltr" className="text-[26px] sm:text-[30px] font-black tracking-[-0.05em] text-[#4F2396] dark:text-white">
+                    Qaf<span className="text-[#7c3aed] dark:text-violet-300">Nest</span>
                     <span className="text-[#FF9750]">.</span>
                   </span>
                 </Link>

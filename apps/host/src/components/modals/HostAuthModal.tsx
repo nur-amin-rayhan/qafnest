@@ -101,8 +101,8 @@ export default function HostAuthModal() {
         {/* Top Controls: Brand, Language & Close */}
         <div className="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-3">
           <div className="inline-flex items-center gap-1.5 select-none">
-            <span className="text-[20px] font-black tracking-[-0.05em] text-[#4F2396] dark:text-purple-400">
-              Qaf<span className="text-[#7c3aed] dark:text-purple-300">Nest</span>
+            <span dir="ltr" className="text-[20px] font-black tracking-[-0.05em] text-[#4F2396] dark:text-white">
+              Qaf<span className="text-[#7c3aed] dark:text-violet-300">Nest</span>
               <span className="text-[#FF9750]">.</span>
             </span>
             <span className="rounded-md bg-violet-100/80 dark:bg-purple-950/60 px-2 py-0.5 text-[9px] font-bold tracking-wider uppercase text-[#4F2396] dark:text-purple-300">

@@ -22,14 +22,14 @@ export function CmsHeader({
   return (
     <header className="h-16 border-b border-white/10 bg-[#0C1018]/90 backdrop-blur px-6 flex items-center justify-between sticky top-0 z-50">
       <div className="flex items-center gap-3">
-        <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-400 flex items-center justify-center font-black text-black text-lg">
-          Q
-        </div>
         <div>
           <div className="flex items-center gap-2">
-            <span className="font-extrabold text-base tracking-tight">QafNest CMS</span>
+            <span dir="ltr" className="text-xl font-black tracking-[-0.05em] text-white">
+              Qaf<span className="text-violet-300">Nest</span>
+              <span className="text-[#FF9750]">.</span>
+            </span>
             <span className="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-teal-500/10 text-teal-300 border border-teal-500/20">
-              {t("Content & SEO", "المحتوى وتحسين البحث")}
+              {t("CMS", "إدارة المحتوى")}
             </span>
           </div>
           <p className="text-[11px] text-gray-400">

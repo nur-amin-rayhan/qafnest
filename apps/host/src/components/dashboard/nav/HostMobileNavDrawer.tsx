@@ -179,8 +179,8 @@ export function HostMobileNavDrawer({
               }}
               className="inline-flex items-center gap-2 select-none"
             >
-              <span className="text-[25px] sm:text-[27px] font-black tracking-[-0.04em] text-slate-900 dark:text-white">
-                Qaf<span className="text-[#4F2396] dark:text-purple-400">Nest</span>
+              <span dir="ltr" className="text-[25px] sm:text-[27px] font-black tracking-[-0.05em] text-[#4F2396] dark:text-white">
+                Qaf<span className="text-[#7c3aed] dark:text-violet-300">Nest</span>
                 <span className="text-[#FF9750]">.</span>
               </span>
               <span className="rounded-full bg-purple-100 dark:bg-purple-950/60 px-2.5 py-0.5 text-[10px] sm:text-[11px] font-black tracking-wider uppercase text-[#4F2396] dark:text-purple-300 border border-purple-200/60 dark:border-purple-800/60">

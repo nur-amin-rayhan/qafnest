@@ -213,12 +213,10 @@ export function CmsShellSidebar({
           onClick={() => onSelectTab("dashboard")}
           className="flex items-center gap-2.5 text-left"
         >
-          <div className="w-8 h-8 rounded-lg bg-[#2563EB] text-white font-extrabold text-xs tracking-wider flex items-center justify-center shadow-sm">
-            QN
-          </div>
           <div className="leading-tight">
-            <div className={`text-[15px] font-extrabold tracking-tight ${darkMode ? "text-white" : "text-[#0F172A]"}`}>
-              QafNest
+            <div dir="ltr" className={`text-[22px] font-black tracking-[-0.05em] ${darkMode ? "text-white" : "text-[#4F2396]"}`}>
+              Qaf<span className={darkMode ? "text-violet-300" : "text-[#7c3aed]"}>Nest</span>
+              <span className="text-[#FF9750]">.</span>
             </div>
             <div className={`text-[10px] font-medium uppercase tracking-widest ${darkMode ? "text-slate-400" : "text-slate-500"}`}>
               {isAr ? "نظام إدارة المحتوى" : "CMS Studio"}

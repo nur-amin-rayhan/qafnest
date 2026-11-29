@@ -31,8 +31,9 @@ export default function GuestPhoneInputStep({
       {/* Brand Logo & Welcome Header (Gathern-Style) */}
       <div className="text-center mb-6 pt-1">
         <div className="inline-flex items-center justify-center">
-          <span className="font-display text-3xl sm:text-4xl font-black text-purple-700 dark:text-purple-400 tracking-tight">
-            Qaf<span className="text-amber-500">Nest</span>
+          <span dir="ltr" className="text-3xl sm:text-4xl font-black tracking-[-0.05em] text-[#4F2396] dark:text-white">
+            Qaf<span className="text-[#7c3aed] dark:text-violet-300">Nest</span>
+            <span className="text-[#FF9750]">.</span>
           </span>
         </div>
         <h3 className="text-base sm:text-lg font-bold text-gray-900 dark:text-white mt-3">

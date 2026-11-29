@@ -98,8 +98,8 @@ export default function HostLoginForm({
       {/* Top Header Bar */}
       <div className="w-full max-w-[440px] flex items-center justify-between mb-5 px-1">
         <Link href={localizeHostPath("/", effectiveLang)} className="inline-flex items-center gap-1.5 select-none group">
-          <span className="text-[24px] sm:text-[26px] font-black tracking-[-0.05em] text-[#4F2396] dark:text-purple-400">
-            Qaf<span className="text-[#7c3aed] dark:text-purple-300">Nest</span>
+          <span dir="ltr" className="text-[24px] sm:text-[26px] font-black tracking-[-0.05em] text-[#4F2396] dark:text-white">
+            Qaf<span className="text-[#7c3aed] dark:text-violet-300">Nest</span>
             <span className="text-[#FF9750]">.</span>
           </span>
           <span className="rounded-md bg-violet-100/80 dark:bg-purple-950/60 px-2 py-0.5 text-[9px] font-bold tracking-wider uppercase text-[#4F2396] dark:text-purple-300">

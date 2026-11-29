@@ -146,12 +146,10 @@ export default function AdminSidebar({
               }}
               className="flex items-center gap-2.5 min-w-0"
             >
-              <div className="w-8 h-8 rounded-lg bg-[#4F2396] flex items-center justify-center text-white font-bold text-sm tracking-wider shrink-0 shadow-2xs">
-                QN
-              </div>
               <div className="flex flex-col min-w-0 leading-tight">
-                <span className="text-base font-bold tracking-tight text-slate-900 dark:text-slate-100 truncate">
-                  QafNest
+                <span dir="ltr" className="text-[22px] font-black tracking-[-0.05em] text-[#4F2396] dark:text-white truncate">
+                  Qaf<span className="text-[#7c3aed] dark:text-violet-300">Nest</span>
+                  <span className="text-[#FF9750]">.</span>
                 </span>
                 <span className="text-xs text-slate-400 dark:text-slate-500 font-medium truncate">
                   {t("Admin Hub", "لوحة الإدارة")}

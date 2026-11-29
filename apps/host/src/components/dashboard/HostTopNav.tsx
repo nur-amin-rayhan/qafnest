@@ -144,8 +144,8 @@ export default function HostTopNav({
               }}
               className="inline-flex items-center gap-1.5 sm:gap-2 select-none shrink-0"
             >
-              <span dir="ltr" className="inline-flex items-center text-[18px] min-[380px]:text-[20px] sm:text-[25px] font-black tracking-[-0.04em] text-slate-900 dark:text-white whitespace-nowrap">
-                Qaf<span className="text-[#4F2396] dark:text-purple-400">Nest</span>
+              <span dir="ltr" className="inline-flex items-center text-[18px] min-[380px]:text-[20px] sm:text-[25px] font-black tracking-[-0.05em] text-[#4F2396] dark:text-white whitespace-nowrap">
+                Qaf<span className="text-[#7c3aed] dark:text-violet-300">Nest</span>
                 <span className="text-[#FF9750]">.</span>
               </span>
               <span className="inline-block rounded-full bg-purple-100 dark:bg-purple-950/60 px-1.5 sm:px-2.5 py-0.5 text-[9px] sm:text-[11px] font-black tracking-wider uppercase text-[#4F2396] dark:text-purple-300 border border-purple-200/60 dark:border-purple-800/60">
