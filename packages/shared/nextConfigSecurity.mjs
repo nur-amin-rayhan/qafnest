@@ -20,10 +20,13 @@ export function getAllowedImageRemotePatterns() {
   const patterns = [...BASE_IMAGE_PATTERNS];
   const isProd = process.env.NODE_ENV === "production";
 
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  if (supabaseUrl) {
+  for (const envUrl of [
+    process.env.NEXT_PUBLIC_SUPABASE_URL,
+    process.env.NEXT_PUBLIC_MEDIA_SUPABASE_URL,
+  ]) {
+    if (!envUrl) continue;
     try {
-      const parsed = new URL(supabaseUrl);
+      const parsed = new URL(envUrl);
       const protocol = parsed.protocol.replace(":", "");
       if (
         (protocol === "https" || (!isProd && protocol === "http")) &&
@@ -53,12 +56,15 @@ export function buildContentSecurityPolicy() {
 
   let customSupabaseOrigin = "";
   let customSupabaseWs = "";
-  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
-  if (supabaseUrl) {
+  for (const envUrl of [
+    process.env.NEXT_PUBLIC_SUPABASE_URL,
+    process.env.NEXT_PUBLIC_MEDIA_SUPABASE_URL,
+  ]) {
+    if (!envUrl) continue;
     try {
-      const parsed = new URL(supabaseUrl);
-      customSupabaseOrigin = ` ${parsed.origin}`;
-      customSupabaseWs = ` ${parsed.origin.replace(/^http/, "ws")}`;
+      const parsed = new URL(envUrl);
+      customSupabaseOrigin += ` ${parsed.origin}`;
+      customSupabaseWs += ` ${parsed.origin.replace(/^http/, "ws")}`;
     } catch {
       // Ignore malformed env URL
     }

@@ -79,12 +79,14 @@ NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=<your-anon-or-publishable-key>
 
 ### C. `qafnest-host` (`apps/host`) Additional Env Vars
 - `NEXT_PUBLIC_SITE_URL=https://business.qafnest.com`
+- `MEDIA_SUPABASE_URL` and `SUPABASE_MEDIA_SERVICE_ROLE_KEY` (for dedicated media storage — can be saved as **Secret** on Vercel)
 - Public Firebase config (`NEXT_PUBLIC_FIREBASE_*`) & Google Maps key (`NEXT_PUBLIC_GOOGLE_MAPS_API_KEY`)
 - *(Keep `ADMIN_SECRET_KEY`, `ADMIN_PASSWORD`, and MyFatoorah secrets out of Host.)*
 
 ### D. `qafnest-cms` (`apps/cms`) Additional Env Vars
 - `NEXT_PUBLIC_SITE_URL=https://cms.qafnest.com`
 - `SUPABASE_SERVICE_ROLE_KEY`
+- `MEDIA_SUPABASE_URL` and `SUPABASE_MEDIA_SERVICE_ROLE_KEY` (for dedicated media storage — can be saved as **Secret** on Vercel)
 - `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `ADMIN_SECRET_KEY`
 - `GMAIL_USER=qafnest@gmail.com`, `GMAIL_APP_PASSWORD`, `CONTACT_FROM_EMAIL=qafnest@gmail.com`
 

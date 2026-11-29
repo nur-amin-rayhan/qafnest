@@ -82,7 +82,6 @@ export function useWizardSubmit({
       let uploadedUrls: string[] = [];
       if (filesToUpload.length > 0) {
         uploadedUrls = await uploadPropertyImagesBridge({
-          supabase,
           hostId: effectiveHostId,
           files: filesToUpload,
           authToken: hostAuthToken,

@@ -1,5 +1,6 @@
 import { createBrowserClient } from "@supabase/ssr";
-import { getSupabaseConfig } from "@/lib/supabase/config";
+import { createClient as createSupabaseClient } from "@supabase/supabase-js";
+import { getMediaSupabaseConfig, getSupabaseConfig } from "@/lib/supabase/config";
 
 export function createClient() {
   const { url, key } = getSupabaseConfig();
@@ -7,5 +8,16 @@ export function createClient() {
     cookieOptions: {
       name: "sb-qafnest-host-auth",
     },
+  });
+}
+
+/**
+ * Creates a stateless browser client pointing to the dedicated media Supabase project
+ * (or the primary Supabase project if no separate media project is configured).
+ */
+export function createMediaClient() {
+  const { url, key } = getMediaSupabaseConfig();
+  return createSupabaseClient(url, key, {
+    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
   });
 }

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { hydrateSharedJsonFile, persistSharedJsonFile } from "@qafnest/shared/serverJsonStore";
-import { createAdminDataClient, isAdminRequest } from "@/lib/adminApi";
+import { createCmsMediaClient, isAdminRequest } from "@/lib/adminApi";
 import { createDefaultCmsWorkspace } from "@/data/cmsWorkspaceDefaults";
 import type { CmsMediaRecord, CmsWorkspaceData } from "@/types/cms";
 
@@ -115,18 +115,18 @@ export async function POST(request: NextRequest) {
         );
       }
 
-      // Try uploading to Supabase storage bucket first
-      const adminClient = createAdminDataClient();
-      if (adminClient) {
+      // Try uploading to dedicated Media Supabase storage bucket first
+      const mediaClient = createCmsMediaClient();
+      if (mediaClient) {
         const storagePath = `cms-media/${Date.now()}-${filename}`;
-        const { error: uploadError } = await adminClient.storage
+        const { error: uploadError } = await mediaClient.storage
           .from("property-images")
           .upload(storagePath, buffer, {
             contentType: mimeType,
             upsert: true,
           });
         if (!uploadError) {
-          const { data: pub } = adminClient.storage
+          const { data: pub } = mediaClient.storage
             .from("property-images")
             .getPublicUrl(storagePath);
           if (pub?.publicUrl) {
@@ -221,8 +221,8 @@ export async function DELETE(request: NextRequest) {
     if (target?.url && target.url.includes("/storage/v1/object/public/property-images/")) {
       const storagePath = target.url.split("/storage/v1/object/public/property-images/")[1]?.split("?")[0];
       if (storagePath) {
-        const adminClient = createAdminDataClient();
-        await adminClient?.storage.from("property-images").remove([decodeURIComponent(storagePath)]).catch(() => {});
+        const mediaClient = createCmsMediaClient();
+        await mediaClient?.storage.from("property-images").remove([decodeURIComponent(storagePath)]).catch(() => {});
       }
     }
     workspace.media = workspace.media.filter((item) => item.id !== id);

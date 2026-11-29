@@ -1,5 +1,5 @@
 import { createClient as createSupabaseClient, SupabaseClient } from "@supabase/supabase-js";
-import { getSupabaseConfig } from "@/lib/supabase/config";
+import { getMediaSupabaseConfig, getSupabaseConfig } from "@/lib/supabase/config";
 
 /**
  * Returns a Supabase client configured with the service role key.
@@ -20,6 +20,47 @@ export function getHostServiceRoleClient(): SupabaseClient | null {
 
   const { url } = getSupabaseConfig();
   return createSupabaseClient(url, serviceRoleKey, {
+    auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
+  });
+}
+
+/**
+ * Returns a Supabase client dedicated to media storage operations.
+ * Uses NEXT_PUBLIC_MEDIA_SUPABASE_URL + SUPABASE_MEDIA_SERVICE_ROLE_KEY (or SUPABASE_MEDIA_SECRET_KEY)
+ * when configured, falling back to the primary service role client otherwise.
+ */
+export function getHostMediaServiceRoleClient(): SupabaseClient | null {
+  const mediaUrl = (
+    process.env.MEDIA_SUPABASE_URL ||
+    process.env.NEXT_PUBLIC_MEDIA_SUPABASE_URL
+  )?.trim();
+  if (!mediaUrl) {
+    return getHostServiceRoleClient();
+  }
+
+  const mediaServiceKey = (
+    process.env.SUPABASE_MEDIA_SERVICE_ROLE_KEY ||
+    process.env.SUPABASE_MEDIA_SECRET_KEY ||
+    ""
+  ).trim();
+  const fallbackKey = (
+    process.env.MEDIA_SUPABASE_PUBLISHABLE_KEY ||
+    process.env.MEDIA_SUPABASE_ANON_KEY ||
+    process.env.NEXT_PUBLIC_MEDIA_SUPABASE_PUBLISHABLE_KEY ||
+    process.env.NEXT_PUBLIC_MEDIA_SUPABASE_ANON_KEY ||
+    ""
+  ).trim();
+
+  if (!mediaServiceKey) {
+    console.warn(
+      "Notice: SUPABASE_MEDIA_SERVICE_ROLE_KEY / SUPABASE_MEDIA_SECRET_KEY not configured; falling back to media anon key."
+    );
+  }
+
+  const effectiveKey = mediaServiceKey || fallbackKey;
+  if (!effectiveKey) return null;
+
+  return createSupabaseClient(mediaUrl, effectiveKey, {
     auth: { persistSession: false, autoRefreshToken: false, detectSessionInUrl: false },
   });
 }

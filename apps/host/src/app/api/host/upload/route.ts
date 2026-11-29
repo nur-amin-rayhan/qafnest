@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import crypto from "crypto";
 import { verifyHostSession } from "@/lib/auth/serverAuth";
-import { getHostServiceRoleClient } from "@/lib/supabase/service";
+import { getHostMediaServiceRoleClient } from "@/lib/supabase/service";
 import { ALLOWED_IMAGE_MIMES, MAX_FILE_SIZE_BYTES } from "@/lib/storage/uploadBridge";
 
 const ALLOWED_BUCKETS = new Set(["property-images", "host-avatars"]);
@@ -47,8 +47,8 @@ export async function POST(request: NextRequest) {
     );
   }
 
-  // 2. Service role client with storage administration permissions
-  const supabase = getHostServiceRoleClient();
+  // 2. Service role client with media storage administration permissions
+  const supabase = getHostMediaServiceRoleClient();
   if (!supabase) {
     return NextResponse.json(
       { code: "storage_not_configured", message: "Host storage service client is unavailable." },
