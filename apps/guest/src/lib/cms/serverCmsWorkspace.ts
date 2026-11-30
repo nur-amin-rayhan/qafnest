@@ -1,3 +1,4 @@
+import { cache } from "react";
 import { hydrateSharedJsonFile, persistSharedJsonFile } from "@qafnest/shared/serverJsonStore";
 
 export interface PublicLocalizedText {
@@ -359,7 +360,7 @@ export const DEFAULT_PUBLIC_FAQS: PublicCmsFaq[] = [
 
 ];
 
-export async function getServerPublicCmsWorkspace(): Promise<PublicCmsWorkspace> {
+export const getServerPublicCmsWorkspace = cache(async function getServerPublicCmsWorkspace(): Promise<PublicCmsWorkspace> {
   try {
     const raw = await hydrateSharedJsonFile<Record<string, unknown>>(
       "cms-workspace-v2.json",
@@ -431,4 +432,4 @@ export async function getServerPublicCmsWorkspace(): Promise<PublicCmsWorkspace>
       globals: {},
     };
   }
-}
+});

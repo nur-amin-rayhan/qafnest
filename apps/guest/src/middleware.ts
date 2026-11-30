@@ -137,20 +137,23 @@ export async function middleware(request: NextRequest) {
   const isAr = pathname === "/ar" || pathname.startsWith("/ar/");
   const isEn = pathname === "/en" || pathname.startsWith("/en/");
 
-  if (!isApi && !isAr && !isEn) {
+  if (!isApi && !isAr && !isEn && pathname !== "/") {
     const rawLang = request.cookies.get("qafnest_lang")?.value;
     const targetLocale = rawLang === "en" ? "en" : "ar";
-    const redirectUrl = new URL(
-      `/${targetLocale}${pathname === "/" ? "" : pathname}${request.nextUrl.search}`,
-      request.url
-    );
-    const redirectResponse = NextResponse.redirect(redirectUrl, 307);
-    redirectResponse.cookies.set("qafnest_lang", targetLocale, {
-      path: "/",
-      maxAge: 31536000,
-      sameSite: "lax",
-    });
-    return redirectResponse;
+    // Serve root `/` directly in the default locale without a 307 redirect chain
+    if (pathname !== "/" || targetLocale === "en") {
+      const redirectUrl = new URL(
+        `/${targetLocale}${pathname === "/" ? "" : pathname}${request.nextUrl.search}`,
+        request.url
+      );
+      const redirectResponse = NextResponse.redirect(redirectUrl, 307);
+      redirectResponse.cookies.set("qafnest_lang", targetLocale, {
+        path: "/",
+        maxAge: 31536000,
+        sameSite: "lax",
+      });
+      return redirectResponse;
+    }
   }
 
   const activeLocale = isAr ? "ar" : isEn ? "en" : (request.cookies.get("qafnest_lang")?.value === "en" ? "en" : "ar");
