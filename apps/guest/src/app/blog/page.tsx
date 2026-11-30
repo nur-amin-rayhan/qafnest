@@ -15,47 +15,45 @@ export default function BlogPage() {
   const { language, isDarkTheme } = useApp();
   const [selectedCategory, setSelectedCategory] = useState<string>("all");
   const [searchQuery, setSearchQuery] = useState("");
-  const [posts, setPosts] = useState<BlogPost[]>(BLOG_POSTS);
+  const [posts, setPosts] = useState<BlogPost[]>([]);
 
   useEffect(() => {
-    fetch("/api/cms/blogs")
+    fetch("/api/cms/blogs", { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
       .then((data) => {
         if (Array.isArray(data)) {
           const published = data.filter((b) => b && b.status !== "draft");
-          if (published.length > 0) {
-            // Adapt CMS shared posts to BlogPost shape
-            const adapted: BlogPost[] = published.map((b) => {
-              const rawCat = String(b.category || "guides").toLowerCase();
-              const mappedCat =
-                rawCat === "host-tips"
-                  ? "guides"
-                  : rawCat.endsWith("s")
-                  ? rawCat
-                  : `${rawCat}s`;
+          // Adapt CMS shared posts to BlogPost shape
+          const adapted: BlogPost[] = published.map((b) => {
+            const rawCat = String(b.category || "guides").toLowerCase();
+            const mappedCat =
+              rawCat === "host-tips"
+                ? "guides"
+                : rawCat.endsWith("s")
+                ? rawCat
+                : `${rawCat}s`;
 
-              return {
-                id: b.id,
-                slug: b.slug,
-                titleEn: b.titleEn,
-                titleAr: b.titleAr,
-                excerptEn: b.excerptEn,
-                excerptAr: b.excerptAr,
-                category: mappedCat as BlogPost["category"],
-                categoryNameEn: b.categoryNameEn || "General",
-                categoryNameAr: b.categoryNameAr || "عام",
-                readTimeEn: b.readTimeEn || "4 min",
-                readTimeAr: b.readTimeAr || "٤ دقائق",
-                date: b.date || b.createdAt?.split("T")[0] || "2026-11-12",
-                image: b.coverImage || b.image,
-                author: b.author || "QafNest",
-                authorRoleEn: b.authorRoleEn || "Specialist",
-                authorRoleAr: b.authorRoleAr || "مختص",
-                featured: Boolean(b.featured),
-              };
-            });
-            setPosts(adapted);
-          }
+            return {
+              id: b.id,
+              slug: b.slug,
+              titleEn: b.titleEn,
+              titleAr: b.titleAr,
+              excerptEn: b.excerptEn,
+              excerptAr: b.excerptAr,
+              category: mappedCat as BlogPost["category"],
+              categoryNameEn: b.categoryNameEn || "General",
+              categoryNameAr: b.categoryNameAr || "عام",
+              readTimeEn: b.readTimeEn || "4 min",
+              readTimeAr: b.readTimeAr || "٤ دقائق",
+              date: b.date || b.createdAt?.split("T")[0] || "2026-11-12",
+              image: b.coverImage || b.image,
+              author: b.author || "QafNest",
+              authorRoleEn: b.authorRoleEn || "Specialist",
+              authorRoleAr: b.authorRoleAr || "مختص",
+              featured: Boolean(b.featured),
+            };
+          });
+          setPosts(adapted);
         }
       })
       .catch(() => {});

@@ -166,7 +166,7 @@ export default function BlogPostDetailPage() {
 
   const slug = String(params?.slug || "");
   const [cmsPost, setCmsPost] = useState<any | null>(null);
-  const [allBlogs, setAllBlogs] = useState<any[]>(BLOG_POSTS);
+  const [allBlogs, setAllBlogs] = useState<any[]>([]);
   const [copiedLink, setCopiedLink] = useState(false);
   const [tocCollapsed, setTocCollapsed] = useState(false);
   const [activeHeadingId, setActiveHeadingId] = useState<string>("");
@@ -187,7 +187,7 @@ export default function BlogPostDetailPage() {
     fetch("/api/cms/blogs", { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : []))
       .then((data) => {
-        if (Array.isArray(data) && data.length > 0) {
+        if (Array.isArray(data)) {
           const published = data.filter((b) => b.status === "published");
           if (published.length > 0) {
             // Keep stable order with Obhur/Jeddah first
