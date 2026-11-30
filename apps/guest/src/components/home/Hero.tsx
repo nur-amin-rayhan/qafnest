@@ -1,6 +1,5 @@
 "use client";
 
-import { motion } from "framer-motion";
 import { Search } from "lucide-react";
 import { CitySelectDropdown } from "./hero/CitySelectDropdown";
 import { PropertyTypeDropdown } from "./hero/PropertyTypeDropdown";
@@ -54,53 +53,32 @@ export default function Hero() {
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-30 text-center">
         {/* Ministry Badge */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5 }}
+        <div
           suppressHydrationWarning
           className="inline-flex items-center gap-2 rounded-full px-3.5 py-1 text-xs font-semibold uppercase tracking-wider text-violet-700 dark:text-violet-300 bg-violet-50 dark:bg-violet-950/40 mb-3 sm:mb-3.5 border border-violet-200 dark:border-violet-500/20"
         >
           <span className="h-2 w-2 rounded-full bg-violet-600 dark:bg-fuchsia-400 animate-pulse" />
           <span suppressHydrationWarning>{t.hero.badge}</span>
-        </motion.div>
+        </div>
 
         {/* Hero Title */}
         <h1 className="font-display text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-gray-900 dark:text-white max-w-3xl mx-auto leading-[1.22] sm:leading-[1.28] pb-2 sm:pb-3 mb-5 sm:mb-6">
-          <motion.span
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-            className="inline-block mr-2 rtl:ml-2 rtl:mr-0"
-          >
+          <span className="inline-block mr-2 rtl:ml-2 rtl:mr-0">
             {t.hero.title1}
-          </motion.span>
-          <motion.span
-            initial={{ opacity: 0, y: 12 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.15 }}
-            className="inline-block text-gradient font-serif italic font-normal"
-          >
+          </span>
+          <span className="inline-block text-gradient font-serif italic font-normal">
             {t.hero.title2}
-          </motion.span>
+          </span>
         </h1>
 
         {/* Hero Subtitle */}
-        <motion.p
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.2 }}
-          className="text-xs sm:text-sm lg:text-base text-gray-600 dark:text-white/80 max-w-xl mx-auto font-light leading-relaxed mb-6 sm:mb-7"
-        >
+        <p className="text-xs sm:text-sm lg:text-base text-gray-600 dark:text-white/80 max-w-xl mx-auto font-light leading-relaxed mb-6 sm:mb-7">
           {t.hero.subtitle}
-        </motion.p>
+        </p>
 
         {/* SEARCH BAR */}
-        <motion.div
+        <div
           ref={containerRef}
-          initial={{ opacity: 0, y: 25 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.7, delay: 0.4 }}
           className="max-w-6xl mx-auto relative z-50"
         >
           <div className="bg-white dark:bg-[#0E0E1A] rounded-2xl sm:rounded-3xl shadow-[0_15px_45px_rgba(0,0,0,0.12)] border border-gray-200/80 dark:border-white/10 p-2 sm:p-2.5 relative z-50">
@@ -199,7 +177,7 @@ export default function Hero() {
               </div>
             </form>
           </div>
-        </motion.div>
+        </div>
       </div>
     </section>
   );

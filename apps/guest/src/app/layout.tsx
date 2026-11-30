@@ -180,8 +180,6 @@ export default async function RootLayout({
     <html lang={initialLang} dir={initialDir} className={`${geist.variable} ${dinNext.variable} ${initialTheme} ${initialRtlClass}`.trim()} suppressHydrationWarning>
       <head>
         {/* Critical Origin Preconnects for Performance */}
-        <link rel="preconnect" href="https://apis.google.com" />
-        <link rel="preconnect" href="https://qafnest.firebaseapp.com" crossOrigin="anonymous" />
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
         <link rel="dns-prefetch" href="https://identitytoolkit.googleapis.com" />
 

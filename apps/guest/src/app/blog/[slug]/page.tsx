@@ -47,7 +47,6 @@ import {
   BLOG_POST_DETAILS,
   getDefaultBlogPost,
 } from "../data/blogDetailPosts";
-import { BLOG_POSTS } from "../data/blogPosts";
 
 function getBlogShortTitle(b: any, lang: "ar" | "en"): string {
   const isAr = lang === "ar";

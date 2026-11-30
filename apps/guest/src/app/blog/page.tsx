@@ -5,7 +5,7 @@ import { Compass, BookOpen } from "lucide-react";
 import Navbar from "@/components/common/Navbar";
 import Footer from "@/components/common/Footer";
 import { useApp } from "@/context/AppContext";
-import { BLOG_POSTS, BLOG_CATEGORIES, type BlogPost } from "./data/blogPosts";
+import { BLOG_CATEGORIES, type BlogPost } from "./data/blogPosts";
 import BlogHeroHeader from "./components/BlogHeroHeader";
 import BlogFeaturedSection from "./components/BlogFeaturedSection";
 import BlogArticleCard from "./components/BlogArticleCard";

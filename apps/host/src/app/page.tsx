@@ -91,42 +91,44 @@ export default function BusinessLandingPage() {
         toggleTheme={toggleTheme}
       />
 
-      {/* 2. Hero Section */}
-      <HostHero
-        t={t}
-        user={user}
-        router={router}
-        openHostAuthModal={openHostAuthModal}
-      />
+      <main>
+        {/* 2. Hero Section */}
+        <HostHero
+          t={t}
+          user={user}
+          router={router}
+          openHostAuthModal={openHostAuthModal}
+        />
 
-      {/* 3. Core Host Benefits */}
-      <HostWhyUs t={t} lang={lang} />
+        {/* 3. Core Host Benefits */}
+        <HostWhyUs t={t} lang={lang} />
 
-      {/* 4. Interactive Monthly Earnings Calculator */}
-      <EarningsCalculator
-        lang={lang}
-        t={t}
-        calcType={calcType}
-        setCalcType={setCalcType}
-        calcCity={calcCity}
-        setCalcCity={setCalcCity}
-        calcModal={calcModal}
-        setCalcModal={setCalcModal}
-        howCalculatedOpen={howCalculatedOpen}
-        setHowCalculatedOpen={setHowCalculatedOpen}
-        expectedMonthlySar={expectedMonthlySar}
-        selectedTypeObj={selectedTypeObj}
-        selectedCityObj={selectedCityObj}
-      />
+        {/* 4. Interactive Monthly Earnings Calculator */}
+        <EarningsCalculator
+          lang={lang}
+          t={t}
+          calcType={calcType}
+          setCalcType={setCalcType}
+          calcCity={calcCity}
+          setCalcCity={setCalcCity}
+          calcModal={calcModal}
+          setCalcModal={setCalcModal}
+          howCalculatedOpen={howCalculatedOpen}
+          setHowCalculatedOpen={setHowCalculatedOpen}
+          expectedMonthlySar={expectedMonthlySar}
+          selectedTypeObj={selectedTypeObj}
+          selectedCityObj={selectedCityObj}
+        />
 
-      {/* 5. How to Host Steps */}
-      <HostSteps t={t} lang={lang} />
+        {/* 5. How to Host Steps */}
+        <HostSteps t={t} lang={lang} />
 
-      {/* 6. Host Protection Program */}
-      <HostProtection t={t} />
+        {/* 6. Host Protection Program */}
+        <HostProtection t={t} />
 
-      {/* 7. Mobile App & Dashboard Showcase */}
-      <HostCtaBanner t={t} lang={lang} />
+        {/* 7. Mobile App & Dashboard Showcase */}
+        <HostCtaBanner t={t} lang={lang} />
+      </main>
 
       {/* 8. Footer */}
       <HostFooter t={t} />

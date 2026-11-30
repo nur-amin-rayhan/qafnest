@@ -3,9 +3,6 @@
 import { Suspense, useEffect } from "react";
 import { useSearchParams } from "next/navigation";
 import dynamic from "next/dynamic";
-import SmoothScroll from "@/components/common/SmoothScroll";
-import ScrollProgress from "@/components/common/ScrollProgress";
-
 import Navbar from "@/components/common/Navbar";
 import Hero from "@/components/home/Hero";
 import RecentlyViewedSection from "@/components/home/RecentlyViewedSection";
@@ -14,7 +11,9 @@ import PropertyListingSections from "@/components/home/PropertyListingSections";
 import Footer from "@/components/common/Footer";
 import { useAuth } from "@/context/AuthContext";
 
-// Lazy load non-critical modals to reduce initial JavaScript payload on mobile
+// Lazy load non-critical modals & scroll chrome to reduce initial JavaScript payload on mobile
+const SmoothScroll = dynamic(() => import("@/components/common/SmoothScroll"), { ssr: false });
+const ScrollProgress = dynamic(() => import("@/components/common/ScrollProgress"), { ssr: false });
 const AppModal = dynamic(() => import("@/components/modals/AppModal"), { ssr: false });
 const AuthModal = dynamic(() => import("@/components/modals/AuthModal"), { ssr: false });
 const SearchModal = dynamic(() => import("@/components/modals/SearchModal"), { ssr: false });
@@ -69,7 +68,7 @@ export default function Home() {
       {/* Sticky Glass Navbar & Promo Banner */}
       <Navbar />
 
-      <main className="relative z-10">
+      <main className="relative z-10 min-h-screen">
         {/* Hero Section & Multi-Search Bar */}
         <Hero />
 

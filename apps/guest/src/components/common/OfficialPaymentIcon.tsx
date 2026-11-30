@@ -106,7 +106,8 @@ export function OfficialPaymentIcon({
         alt={cfg.alt}
         width={cfg.width}
         height={cfg.height}
-        unoptimized
+        unoptimized={cfg.src.endsWith(".svg")}
+        style={{ aspectRatio: `${cfg.width} / ${cfg.height}` }}
         className="h-full w-auto object-contain"
       />
     </span>
