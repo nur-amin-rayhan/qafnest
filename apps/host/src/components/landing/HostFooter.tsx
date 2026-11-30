@@ -148,42 +148,38 @@ export function HostFooter({ t }: HostFooterProps) {
                   </Link>
                 </li>
                 <li>
-                  <a href="#calculator" className="transition hover:text-[#4F2396] dark:hover:text-purple-300">
+                  <Link href={`/${t("en", "ar")}#calculator`} className="transition hover:text-[#4F2396] dark:hover:text-purple-300">
                     {t("Monthly Income Calculator", "حاسبة الدخل الشهري")}
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="#protection" className="transition hover:text-[#4F2396]">
+                  <Link href={`/${t("en", "ar")}#protection`} className="transition hover:text-[#4F2396] dark:hover:text-purple-300">
                     {t("Host Protection Program", "برنامج حماية المضيف")}
-                  </a>
+                  </Link>
                 </li>
               </ul>
 
               <ul className="space-y-3 text-[13.5px] font-medium text-slate-700 dark:text-slate-300">
                 <li>
-                  <a href="#how-to-host" className="transition hover:text-[#4F2396] dark:hover:text-purple-400">
+                  <Link href={`/${t("en", "ar")}#how-to-host`} className="transition hover:text-[#4F2396] dark:hover:text-purple-400">
                     {t("How to Host", "طريقة الاستضافة")}
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a
-                    href={`${ECOSYSTEM_URLS.guest}/${t("en", "ar")}/policies#terms-and-conditions`}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <Link
+                    href={`/${t("en", "ar")}/terms`}
                     className="transition hover:text-[#4F2396] dark:hover:text-purple-400"
                   >
                     {t("Terms of use", "شروط الاستخدام")}
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a
-                    href={`${ECOSYSTEM_URLS.guest}/${t("en", "ar")}/faq`}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                  <Link
+                    href={`/${t("en", "ar")}/faq`}
                     className="transition hover:text-[#4F2396] dark:hover:text-purple-400"
                   >
                     {t("FAQs", "الأسئلة المتكررة")}
-                  </a>
+                  </Link>
                 </li>
                 <li>
                   <a
@@ -196,9 +192,9 @@ export function HostFooter({ t }: HostFooterProps) {
                   </a>
                 </li>
                 <li>
-                  <a href={QAFNEST_SUPPORT_CONTACT.telHref} className="transition hover:text-[#4F2396] dark:hover:text-purple-400">
+                  <Link href={`/${t("en", "ar")}/contact`} className="transition hover:text-[#4F2396] dark:hover:text-purple-400">
                     {t("Contact us", "تواصل معنا")}
-                  </a>
+                  </Link>
                 </li>
               </ul>
             </div>

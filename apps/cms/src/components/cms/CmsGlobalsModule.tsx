@@ -1011,12 +1011,31 @@ export function CmsGlobalsModule({
             />
           </div>
           <div className="space-y-1.5">
-            <label className="text-xs font-medium">Canonical URL</label>
+            <label className="text-xs font-medium">Canonical URL ({locale.toUpperCase()})</label>
             <input
-              value={about.canonicalUrl}
-              onChange={(e) => patchAbout({ canonicalUrl: e.target.value })}
-              placeholder="https://qafnest.com/about"
-              className={inputCls}
+              dir="ltr"
+              value={(() => {
+                const raw = about.canonicalUrl;
+                if (raw && typeof raw === "object") return raw[locale] || "";
+                const str = typeof raw === "string" ? raw : "";
+                if (!str) return "";
+                return locale === "ar"
+                  ? str.replace(/\/en(\/|$)/, "/ar$1")
+                  : str.replace(/\/ar(\/|$)/, "/en$1");
+              })()}
+              onChange={(e) => {
+                const raw = about.canonicalUrl;
+                const prev =
+                  raw && typeof raw === "object"
+                    ? raw
+                    : {
+                        en: typeof raw === "string" ? raw.replace(/\/ar(\/|$)/, "/en$1") : "",
+                        ar: typeof raw === "string" ? raw.replace(/\/en(\/|$)/, "/ar$1") : "",
+                      };
+                patchAbout({ canonicalUrl: { ...prev, [locale]: e.target.value } });
+              }}
+              placeholder={`https://qafnest.com/${locale}/about`}
+              className={`${inputCls} font-mono text-xs`}
             />
           </div>
         </div>

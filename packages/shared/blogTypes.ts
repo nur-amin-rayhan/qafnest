@@ -12,6 +12,7 @@ export interface BlogSeoConfig {
   metaDescriptionAr: string;
   keywords: string[];
   canonicalUrl?: string;
+  canonicalUrlAr?: string;
   ogImage?: string;
 }
 

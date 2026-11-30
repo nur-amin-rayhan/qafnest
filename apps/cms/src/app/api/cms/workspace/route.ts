@@ -35,14 +35,31 @@ function upgradeLegacyLegalPages(
         metaDescription: def.metaDescription,
       };
     }
-    return page;
+    const nextPortal = page.portal || def.portal;
+    const isHostPage =
+      nextPortal === "host" ||
+      page.slug === "host-terms-of-use" ||
+      page.slug === "host-compliance-policy";
+    const needsHostCanonicalFix =
+      isHostPage &&
+      (typeof page.canonicalUrl === "string" || !page.canonicalUrl);
+
+    return {
+      ...page,
+      portal: (isHostPage ? "host" : nextPortal) as CmsWorkspaceData["legalPages"][number]["portal"],
+      ...(needsHostCanonicalFix ? { canonicalUrl: def.canonicalUrl } : {}),
+    };
   });
 
-  // Ensure Cookies Policy exists if missing from an older saved workspace
+  // Ensure Cookies Policy and Host Terms of Use exist if missing from an older saved workspace
   const existingSlugs = new Set(upgraded.map((p) => p.slug));
   const cookiesDef = defaultBySlug.get("cookies-policy");
   if (cookiesDef && !existingSlugs.has("cookies-policy") && !existingSlugs.has("cookies")) {
     upgraded.push(cookiesDef);
+  }
+  const hostTermsDef = defaultBySlug.get("host-terms-of-use");
+  if (hostTermsDef && !existingSlugs.has("host-terms-of-use")) {
+    upgraded.push(hostTermsDef);
   }
   return upgraded;
 }
@@ -54,13 +71,21 @@ function upgradeLegacyFaqs(
   if (!Array.isArray(stored) || stored.length < 10) {
     return defaults;
   }
-  return stored.map((f, i) => {
-    const def = defaults[i] || defaults.find((d) => d.id === f.id);
+  const normalized = stored.map((f, i) => {
+    const def = defaults.find((d) => d.id === f.id) || defaults[i];
     return {
       ...f,
       category: f.category || def?.category || "booking",
+      portal: f.portal || def?.portal || "both",
     };
   });
+  const hasHostFaq = normalized.some((f) => f.portal === "host");
+  if (!hasHostFaq) {
+    const existingIds = new Set(normalized.map((f) => f.id));
+    const hostDefaults = defaults.filter((d) => d.portal === "host" && !existingIds.has(d.id));
+    return [...normalized, ...hostDefaults];
+  }
+  return normalized;
 }
 
 function deduplicateUsers(users: CmsWorkspaceData["users"]): CmsWorkspaceData["users"] {

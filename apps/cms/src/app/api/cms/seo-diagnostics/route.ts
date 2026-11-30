@@ -178,12 +178,32 @@ export async function GET(request: NextRequest) {
       for (const leg of legalPages) {
         if (!leg.slug) continue;
         const cleanSlug = leg.slug.trim().toLowerCase();
+        const isHostLegal =
+          leg.portal === "host" ||
+          cleanSlug === "host-terms-of-use" ||
+          cleanSlug === "host-compliance-policy";
         if (leg.showSection === false) {
+          const excludedBase = isHostLegal ? "https://business.qafnest.com" : baseUrl;
           excludedUrls.push({
-            url: `${baseUrl}/en/legal/${encodeURIComponent(cleanSlug)}`,
+            url: isHostLegal ? `${excludedBase}/en/terms` : `${excludedBase}/en/legal/${encodeURIComponent(cleanSlug)}`,
             source: "legal",
             reason: `Legal page "${leg.title?.en || cleanSlug}" is hidden (Show Section OFF)`,
           });
+          continue;
+        }
+        if (isHostLegal) {
+          for (const locale of ["ar", "en"] as const) {
+            const url = `https://business.qafnest.com/${locale}/terms`;
+            if (seen.has(url)) continue;
+            seen.add(url);
+            urls.push({
+              url,
+              source: "legal",
+              changeFrequency: "monthly",
+              priority: 0.6,
+              lastModified: leg.updatedAt || nowIso,
+            });
+          }
           continue;
         }
         if (!cleanSlug || STANDARD_LEGAL_SLUGS.has(cleanSlug)) continue;

@@ -21,6 +21,7 @@ export interface ContactInquiryRecord {
   subject: string;
   message: string;
   source: "contact_page" | "account_support";
+  portal?: "guest" | "host";
   locale: "en" | "ar";
   status: ContactInquiryStatus;
   createdAt: string;
@@ -274,6 +275,7 @@ export async function submitContactInquiry(input: {
   subject?: string;
   message: string;
   source?: "contact_page" | "account_support";
+  portal?: "guest" | "host";
   locale?: "en" | "ar";
 }): Promise<{ inquiry: ContactInquiryRecord; emailSent: boolean; emailError?: string }> {
   const doc = readDoc();
@@ -283,6 +285,8 @@ export async function submitContactInquiry(input: {
   const subjectKey = String(input.subject || "general").trim() || "general";
   const subjectReadable = SUBJECT_LABELS[subjectKey] || subjectKey;
   const senderEmail = input.email && isValidEmail(input.email) ? input.email.trim() : undefined;
+  const portal: "guest" | "host" = input.portal === "host" ? "host" : "guest";
+  const portalLabel = portal === "host" ? "Host Portal (business.qafnest.com)" : "Guest Portal (qafnest.com)";
 
   const inquiry: ContactInquiryRecord = {
     id,
@@ -293,6 +297,7 @@ export async function submitContactInquiry(input: {
     subject: subjectKey.slice(0, 120),
     message: input.message.trim().slice(0, 4000),
     source: input.source === "account_support" ? "account_support" : "contact_page",
+    portal,
     locale: input.locale === "ar" ? "ar" : "en",
     status: "new",
     createdAt: now,
@@ -312,10 +317,11 @@ export async function submitContactInquiry(input: {
 
   if (doc.settings.emailForwardingEnabled) {
     const resendApiKey = (process.env.RESEND_API_KEY || "").trim();
-    const mailSubject = `${doc.settings.subjectPrefix} ${subjectReadable} (#${ticketNumber}) - ${inquiry.name}`;
+    const mailSubject = `${doc.settings.subjectPrefix} [${portal === "host" ? "Host Portal" : "Guest Portal"}] ${subjectReadable} (#${ticketNumber}) - ${inquiry.name}`;
     const textBody = [
       `New QafNest Contact Inquiry (${ticketNumber})`,
       `============================================`,
+      `Portal: ${portalLabel}`,
       `Name: ${inquiry.name}`,
       `Phone: ${inquiry.phone || "Not provided"}`,
       `Email: ${inquiry.email || "Not provided"}`,
@@ -331,6 +337,7 @@ export async function submitContactInquiry(input: {
       <div style="font-family: Arial, sans-serif; max-width: 620px; margin: 0 auto; padding: 20px; border: 1px solid #e5e7eb; border-radius: 12px;">
         <h2 style="margin: 0 0 12px; color: #4F2396;">New Contact Us Inquiry &mdash; #${escapeHtml(ticketNumber)}</h2>
         <table style="width: 100%; border-collapse: collapse; font-size: 13px; margin-bottom: 16px;">
+          <tr><td style="padding: 6px 0; color: #6b7280;"><strong>Portal:</strong></td><td style="padding: 6px 0;"><strong>${escapeHtml(portalLabel)}</strong></td></tr>
           <tr><td style="padding: 6px 0; color: #6b7280;"><strong>Name:</strong></td><td style="padding: 6px 0;">${escapeHtml(inquiry.name)}</td></tr>
           <tr><td style="padding: 6px 0; color: #6b7280;"><strong>Phone:</strong></td><td style="padding: 6px 0;">${escapeHtml(inquiry.phone || "Not provided")}</td></tr>
           <tr><td style="padding: 6px 0; color: #6b7280;"><strong>Email:</strong></td><td style="padding: 6px 0;">${escapeHtml(inquiry.email || "Not provided")}</td></tr>

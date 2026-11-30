@@ -47,7 +47,12 @@ export function DynamicHostSeoTags({ lang }: DynamicHostSeoTagsProps) {
     const baseUrl = typeof window !== "undefined" ? window.location.origin : getHostBaseUrl();
     const { canonical, languages } = getHostSeoAlternates(pathname, resolvedLocale, baseUrl);
 
-    upsertHeadLink("canonical", canonical);
+    const existingCanonical = document.head
+      .querySelector<HTMLLinkElement>('link[rel="canonical"]:not([hreflang])')
+      ?.getAttribute("href");
+    if (!existingCanonical) {
+      upsertHeadLink("canonical", canonical);
+    }
     upsertHeadLink("alternate", languages.ar, "ar");
     upsertHeadLink("alternate", languages.en, "en");
     upsertHeadLink("alternate", languages["x-default"], "x-default");

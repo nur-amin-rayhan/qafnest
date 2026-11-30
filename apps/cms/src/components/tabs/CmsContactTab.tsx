@@ -445,6 +445,17 @@ export function CmsContactTab({ t }: CmsContactTabProps) {
                 <div className="flex flex-wrap items-center justify-between gap-2">
                   <div className="flex flex-wrap items-center gap-2 text-xs">
                     <span className="font-mono font-bold text-teal-300">#{inq.ticketNumber}</span>
+                    <span
+                      className={`text-[10px] px-2 py-0.5 rounded font-semibold ${
+                        inq.portal === "host" || inq.subject?.includes("[Host Portal]")
+                          ? "bg-purple-500/20 text-purple-300 border border-purple-500/30"
+                          : "bg-sky-500/20 text-sky-300 border border-sky-500/30"
+                      }`}
+                    >
+                      {inq.portal === "host" || inq.subject?.includes("[Host Portal]")
+                        ? "Host Portal"
+                        : "Guest Portal"}
+                    </span>
                     <span className="font-bold text-white">{inq.name}</span>
                     <span className="text-gray-400 font-mono" dir="ltr">{inq.phone}</span>
                     {inq.email && (

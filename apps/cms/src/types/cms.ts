@@ -6,6 +6,7 @@ export type CmsTab =
   | "blogs"
   | "roles"
   | "faqs"
+  | "host-faqs"
   | "home-popups"
   | "destinations"
   | "home-hero"
@@ -15,6 +16,7 @@ export type CmsTab =
   | "industries"
   | "business-pages"
   | "legal-pages"
+  | "host-legal-pages"
   | "navigation-links"
   | "social-links"
   | "contact-us"
@@ -91,9 +93,12 @@ export interface CmsRoleRecord {
   updatedAt: string;
 }
 
+export type CmsPortalScope = "guest" | "host" | "both";
+
 export interface CmsFaqRecord {
   id: string;
   category?: string;
+  portal?: CmsPortalScope;
   question: LocalizedText;
   answer: LocalizedText;
   enabled: boolean;
@@ -135,7 +140,7 @@ export interface CmsBusinessPageRecord {
   showSection: boolean;
   metaTitle: LocalizedText;
   metaDescription: LocalizedText;
-  canonicalUrl: string;
+  canonicalUrl: string | LocalizedText;
   updatedAt: string;
 }
 
@@ -143,11 +148,12 @@ export interface CmsLegalPageRecord {
   id: string;
   title: LocalizedText;
   slug: string;
+  portal?: CmsPortalScope;
   content: LocalizedText;
   showSection: boolean;
   metaTitle: LocalizedText;
   metaDescription: LocalizedText;
-  canonicalUrl: string;
+  canonicalUrl: string | LocalizedText;
   updatedAt: string;
 }
 
@@ -279,7 +285,7 @@ export interface CmsAboutUsGlobal {
   keywords: LocalizedText;
   ogImage: string;
   noIndex: boolean;
-  canonicalUrl: string;
+  canonicalUrl: string | LocalizedText;
 }
 
 export interface CmsWorkspaceData {

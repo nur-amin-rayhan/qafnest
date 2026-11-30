@@ -8,6 +8,7 @@ export interface PublicLocalizedText {
 export interface PublicCmsFaq {
   id: string;
   category?: string;
+  portal?: "guest" | "host" | "both";
   question: PublicLocalizedText;
   answer: PublicLocalizedText;
   enabled: boolean;
@@ -19,11 +20,12 @@ export interface PublicCmsLegalPage {
   id: string;
   title: PublicLocalizedText;
   slug: string;
+  portal?: "guest" | "host" | "both";
   content: PublicLocalizedText;
   showSection: boolean;
   metaTitle?: PublicLocalizedText;
   metaDescription?: PublicLocalizedText;
-  canonicalUrl?: string;
+  canonicalUrl?: string | PublicLocalizedText;
   updatedAt?: string;
 }
 
@@ -95,7 +97,7 @@ export interface PublicCmsAboutUs {
   keywords?: PublicLocalizedText;
   ogImage?: string;
   noIndex?: boolean;
-  canonicalUrl?: string;
+  canonicalUrl?: string | PublicLocalizedText;
 }
 
 export interface PublicCmsDestination {

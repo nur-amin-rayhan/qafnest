@@ -14,14 +14,16 @@ export function DynamicSeoTags() {
 
     const { canonical, alternates } = getSeoAlternates(pathname, language);
 
-    // Update or create canonical link tag
+    // Only create canonical link tag if server metadata did not already provide one
     let canonicalLink = document.querySelector('link[rel="canonical"]') as HTMLLinkElement | null;
     if (!canonicalLink) {
       canonicalLink = document.createElement("link");
       canonicalLink.setAttribute("rel", "canonical");
+      canonicalLink.setAttribute("href", canonical);
       document.head.appendChild(canonicalLink);
+    } else if (!canonicalLink.getAttribute("href")) {
+      canonicalLink.setAttribute("href", canonical);
     }
-    canonicalLink.setAttribute("href", canonical);
 
     // Update or create alternate hreflang tags
     const hreflangEntries: Array<[string, string]> = [

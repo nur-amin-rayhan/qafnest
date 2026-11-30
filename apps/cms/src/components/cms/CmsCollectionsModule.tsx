@@ -22,10 +22,12 @@ import type {
 type CollectionKind =
   | "categories"
   | "faqs"
+  | "host-faqs"
   | "home-popups"
   | "destinations"
   | "business-pages"
   | "legal-pages"
+  | "host-legal-pages"
   | "navigation-links"
   | "social-links";
 
@@ -223,8 +225,9 @@ export function CmsCollectionsModule({
     );
   }
 
-  // ==================== 2. FAQs (Screenshot 9) ====================
-  if (kind === "faqs") {
+  // ==================== 2. FAQs & HOST FAQs ====================
+  if (kind === "faqs" || kind === "host-faqs") {
+    const isHostFaq = kind === "host-faqs";
     const draft = editing as CmsFaqRecord | null;
     if (draft) {
       return (
@@ -293,6 +296,39 @@ export function CmsCollectionsModule({
                 className={inputCls}
               />
             </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+              <div className="space-y-1.5">
+                <label className="text-xs font-medium">Portal Audience</label>
+                <select
+                  value={draft.portal || "both"}
+                  onChange={(e) =>
+                    setEditing({
+                      ...draft,
+                      portal: e.target.value as "guest" | "host" | "both",
+                    } as unknown as Record<string, unknown>)
+                  }
+                  className={inputCls}
+                >
+                  <option value="both">Both (Guest &amp; Host)</option>
+                  <option value="guest">Guest Portal Only</option>
+                  <option value="host">Host Portal Only</option>
+                </select>
+              </div>
+              <div className="space-y-1.5">
+                <label className="text-xs font-medium">Category</label>
+                <input
+                  value={draft.category || ""}
+                  onChange={(e) =>
+                    setEditing({
+                      ...draft,
+                      category: e.target.value,
+                    } as unknown as Record<string, unknown>)
+                  }
+                  placeholder="e.g. booking, onboarding, payouts, compliance"
+                  className={inputCls}
+                />
+              </div>
+            </div>
             <label className="flex items-center gap-2 text-xs font-medium cursor-pointer">
               <input
                 type="checkbox"
@@ -308,6 +344,8 @@ export function CmsCollectionsModule({
     }
 
     const rows = workspace.faqs.filter((f) => {
+      if (isHostFaq && f.portal !== "host") return false;
+      if (!isHostFaq && f.portal === "host") return false;
       if (statusFilter === "enabled" && !f.enabled) return false;
       if (statusFilter === "disabled" && f.enabled) return false;
       if (!search.trim()) return true;
@@ -331,6 +369,24 @@ export function CmsCollectionsModule({
           </button>
         ),
       },
+      {
+        key: "portal",
+        label: "Portal",
+        render: (f) => {
+          const p = f.portal || "both";
+          const cls =
+            p === "host"
+              ? "bg-purple-100 text-purple-700 dark:bg-purple-500/20 dark:text-purple-300"
+              : p === "guest"
+                ? "bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300"
+                : "bg-slate-100 text-slate-700 dark:bg-slate-700/40 dark:text-slate-300";
+          return (
+            <span className={`inline-flex px-2 py-0.5 rounded-full text-[11px] font-semibold uppercase ${cls}`}>
+              {p}
+            </span>
+          );
+        },
+      },
       { key: "enabled", label: "Enabled", render: (f) => <BoolIcon value={f.enabled} /> },
       {
         key: "answer",
@@ -345,7 +401,15 @@ export function CmsCollectionsModule({
     ];
     return (
       <CollectionTableShell
-        title={isAr ? "الأسئلة الشائعة (FAQs)" : "FAQs"}
+        title={
+          isHostFaq
+            ? isAr
+              ? "أسئلة المضيفين الشائعة (Host FAQs)"
+              : "Host FAQs"
+            : isAr
+              ? "الأسئلة الشائعة (FAQs)"
+              : "FAQs"
+        }
         searchPlaceholder="Search by Question"
         searchValue={search}
         onSearchChange={setSearch}
@@ -358,7 +422,9 @@ export function CmsCollectionsModule({
         onFilterChange={setStatusFilter}
         onCreateNew={() => {
           setEditing({
-            id: `faq-${Date.now()}`,
+            id: `${isHostFaq ? "host-faq" : "faq"}-${Date.now()}`,
+            portal: isHostFaq ? "host" : "guest",
+            category: isHostFaq ? "onboarding" : "booking",
             question: { en: "", ar: "" },
             answer: { en: "", ar: "" },
             enabled: true,
@@ -952,11 +1018,24 @@ export function CmsCollectionsModule({
     );
   }
 
-  // ==================== 4 & 5. BUSINESS PAGES & LEGAL PAGES (Screenshots 15 & 16) ====================
-  if (kind === "business-pages" || kind === "legal-pages") {
-    const isLegal = kind === "legal-pages";
+  // ==================== 4 & 5. BUSINESS PAGES & LEGAL PAGES & HOST LEGAL PAGES ====================
+  if (kind === "business-pages" || kind === "legal-pages" || kind === "host-legal-pages") {
+    const isHostLegal = kind === "host-legal-pages";
+    const isLegal = kind === "legal-pages" || isHostLegal;
     const list = isLegal ? workspace.legalPages : workspace.businessPages;
     const draft = editing as (CmsBusinessPageRecord | CmsLegalPageRecord) | null;
+
+    const getCanonicalObj = (raw: string | { en: string; ar: string } | undefined) => {
+      if (raw && typeof raw === "object") {
+        return { en: raw.en || "", ar: raw.ar || "" };
+      }
+      const str = typeof raw === "string" ? raw : "";
+      if (!str) return { en: "", ar: "" };
+      return {
+        en: str.replace(/\/ar(\/|$)/, "/en$1"),
+        ar: str.replace(/\/en(\/|$)/, "/ar$1"),
+      };
+    };
 
     if (draft) {
       return (
@@ -1019,15 +1098,36 @@ export function CmsCollectionsModule({
               </div>
             </div>
 
-            <label className="flex items-center gap-2 text-xs font-medium cursor-pointer">
-              <input
-                type="checkbox"
-                checked={draft.showSection}
-                onChange={(e) => setEditing({ ...draft, showSection: e.target.checked } as unknown as Record<string, unknown>)}
-                className="w-4 h-4 accent-[#2563EB]"
-              />
-              <span>Show Section / Published</span>
-            </label>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+              <label className="flex items-center gap-2 text-xs font-medium cursor-pointer">
+                <input
+                  type="checkbox"
+                  checked={draft.showSection}
+                  onChange={(e) => setEditing({ ...draft, showSection: e.target.checked } as unknown as Record<string, unknown>)}
+                  className="w-4 h-4 accent-[#2563EB]"
+                />
+                <span>Show Section / Published</span>
+              </label>
+              {isLegal && (
+                <div className="space-y-1">
+                  <label className="text-xs font-medium">Portal Audience</label>
+                  <select
+                    value={(draft as CmsLegalPageRecord).portal || "both"}
+                    onChange={(e) =>
+                      setEditing({
+                        ...draft,
+                        portal: e.target.value as "guest" | "host" | "both",
+                      } as unknown as Record<string, unknown>)
+                    }
+                    className={inputCls}
+                  >
+                    <option value="both">Both (Guest &amp; Host)</option>
+                    <option value="guest">Guest Portal Only</option>
+                    <option value="host">Host Portal Only</option>
+                  </select>
+                </div>
+              )}
+            </div>
 
             <div className="space-y-1.5">
               <label className="text-xs font-medium">Content ({locale.toUpperCase()})</label>
@@ -1060,11 +1160,18 @@ export function CmsCollectionsModule({
                 />
               </div>
               <div className="space-y-1">
-                <label className="text-xs font-medium">Canonical URL</label>
+                <label className="text-xs font-medium">Canonical URL ({locale.toUpperCase()})</label>
                 <input
-                  value={draft.canonicalUrl}
-                  onChange={(e) => setEditing({ ...draft, canonicalUrl: e.target.value } as unknown as Record<string, unknown>)}
-                  className={inputCls}
+                  dir="ltr"
+                  value={getCanonicalObj(draft.canonicalUrl)[locale]}
+                  onChange={(e) => {
+                    const prevObj = getCanonicalObj(draft.canonicalUrl);
+                    setEditing({
+                      ...draft,
+                      canonicalUrl: { ...prevObj, [locale]: e.target.value },
+                    } as unknown as Record<string, unknown>);
+                  }}
+                  className={`${inputCls} font-mono text-xs`}
                 />
               </div>
             </div>
@@ -1073,13 +1180,27 @@ export function CmsCollectionsModule({
       );
     }
 
-    const rows = list.filter((p) =>
-      !search.trim()
-        ? true
-        : p.title.en.toLowerCase().includes(search.toLowerCase()) ||
-          p.title.ar.includes(search) ||
-          p.slug.toLowerCase().includes(search.toLowerCase())
-    );
+    const rows = list.filter((p) => {
+      if (isHostLegal) {
+        const isHost =
+          (p as CmsLegalPageRecord).portal === "host" ||
+          p.slug === "host-terms-of-use" ||
+          p.slug === "host-compliance-policy";
+        if (!isHost) return false;
+      } else if (kind === "legal-pages") {
+        const isHost =
+          (p as CmsLegalPageRecord).portal === "host" ||
+          p.slug === "host-terms-of-use" ||
+          p.slug === "host-compliance-policy";
+        if (isHost) return false;
+      }
+      if (!search.trim()) return true;
+      return (
+        p.title.en.toLowerCase().includes(search.toLowerCase()) ||
+        p.title.ar.includes(search) ||
+        p.slug.toLowerCase().includes(search.toLowerCase())
+      );
+    });
     const cols: TableColumn<CmsLegalPageRecord>[] = [
       {
         key: "title",
@@ -1098,25 +1219,63 @@ export function CmsCollectionsModule({
         ),
       },
       { key: "slug", label: "Slug", render: (p) => <span className="font-mono text-gray-500">/{p.slug}</span> },
+      ...(isLegal
+        ? [
+            {
+              key: "portal",
+              label: "Portal",
+              render: (p: CmsLegalPageRecord) => {
+                const portal = p.portal || "both";
+                const cls =
+                  portal === "host"
+                    ? "bg-purple-100 text-purple-700 dark:bg-purple-500/20 dark:text-purple-300"
+                    : portal === "guest"
+                      ? "bg-blue-100 text-blue-700 dark:bg-blue-500/20 dark:text-blue-300"
+                      : "bg-slate-100 text-slate-700 dark:bg-slate-700/40 dark:text-slate-300";
+                return (
+                  <span className={`inline-flex px-2 py-0.5 rounded-full text-[11px] font-semibold uppercase ${cls}`}>
+                    {portal}
+                  </span>
+                );
+              },
+            } satisfies TableColumn<CmsLegalPageRecord>,
+          ]
+        : []),
       { key: "showSection", label: "Show Section", render: (p) => <BoolIcon value={p.showSection} /> },
       { key: "updatedAt", label: "Updated At", render: (p) => <span className="text-gray-500" suppressHydrationWarning>{p.updatedAt ? String(p.updatedAt).slice(0, 10) : "—"}</span> },
     ];
     return (
       <CollectionTableShell
-        title={isLegal ? (isAr ? "الصفحات القانونية (Legal Pages)" : "Legal Pages") : isAr ? "صفحات الأعمال (Business Pages)" : "Business Pages"}
+        title={
+          isHostLegal
+            ? isAr
+              ? "شروط وسياسات المضيف (Host Terms & Policies)"
+              : "Host Terms & Policies"
+            : isLegal
+              ? isAr
+                ? "الصفحات القانونية (Legal Pages)"
+                : "Legal Pages"
+              : isAr
+                ? "صفحات الأعمال (Business Pages)"
+                : "Business Pages"
+        }
         searchPlaceholder="Search by Title or Slug"
         searchValue={search}
         onSearchChange={setSearch}
         onCreateNew={() => {
           setEditing({
-            id: `${isLegal ? "legal" : "biz"}-${Date.now()}`,
+            id: `${isHostLegal ? "leg-host" : isLegal ? "legal" : "biz"}-${Date.now()}`,
             title: { en: "", ar: "" },
             slug: "",
+            ...(isLegal ? { portal: isHostLegal ? "host" : "guest" } : {}),
             content: { en: "<h2>Overview</h2><p>Page content...</p>", ar: "<h2>نظرة عامة</h2><p>محتوى الصفحة...</p>" },
             showSection: true,
             metaTitle: { en: "", ar: "" },
             metaDescription: { en: "", ar: "" },
-            canonicalUrl: "",
+            canonicalUrl: {
+              en: isHostLegal ? "https://business.qafnest.com/en/terms" : "https://qafnest.com/en/policies",
+              ar: isHostLegal ? "https://business.qafnest.com/ar/terms" : "https://qafnest.com/ar/policies",
+            },
             updatedAt: new Date().toISOString(),
           });
           setIsNew(true);

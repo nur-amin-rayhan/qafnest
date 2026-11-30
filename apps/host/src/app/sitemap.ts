@@ -7,6 +7,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   const publicRoutes = [
     { ar: `${baseUrl}/ar`, en: `${baseUrl}/en`, priority: 1.0 },
+    { ar: `${baseUrl}/ar/terms`, en: `${baseUrl}/en/terms`, priority: 0.7 },
+    { ar: `${baseUrl}/ar/faq`, en: `${baseUrl}/en/faq`, priority: 0.8 },
+    { ar: `${baseUrl}/ar/contact`, en: `${baseUrl}/en/contact`, priority: 0.8 },
     { ar: `${baseUrl}/ar/login`, en: `${baseUrl}/en/login`, priority: 0.7 },
   ];
 

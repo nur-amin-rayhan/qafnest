@@ -7,6 +7,7 @@
         "ar": "منصة قاف نست هي منصة إلكترونية سعودية مرخصة من وزارة السياحة (ترخيص رقم 73102999) تعمل كوسيط تقني يربط الضيوف بالمضيفين المعتمدين لحجز الشاليهات والفلل والاستراحات والشقق والمزارع والمخيمات، مع ضمان توثيق الهوية وأمان المدفوعات والفوترة الضريبية.",
         "en": "QafNest is an electronic vacation rental platform licensed by the Saudi Ministry of Tourism (License #73102999) connecting Guests with verified Hosts across chalets, villas, resorts (istirahat), apartments, farms, and desert camps. QafNest acts strictly as an authorized digital intermediary ensuring identity verification, secure payments, and compliant tax invoicing."
       },
+      "portal": "both",
       "enabled": true,
       "category": "booking",
       "question": {
@@ -22,6 +23,7 @@
         "ar": "لا يُعد أي حجز مؤكداً نهائياً إلا بعد سداد قيمة الحجز إلكترونياً عبر وسائل الدفع المتاحة في المنصة. وبمجرد إتمام السداد يظهر الحجز فوراً في صفحة 'حجوزاتي' متضمناً التفاصيل والفاتورة الرسمية.",
         "en": "No booking is confirmed until the required payment or deposit is completed electronically through supported channels. Once paid, your booking is confirmed immediately—open 'My Bookings' anytime to inspect status, stay details, and your official receipt."
       },
+      "portal": "both",
       "enabled": true,
       "category": "booking",
       "question": {
@@ -37,6 +39,7 @@
         "ar": "التزاماً بلوائح وزارة السياحة والضوابط الأمنية في المملكة، يتم التحقق من هوية النزيل عبر المنصات الوطنية المعتمدة (نفاذ ويقين) وتأكيد رقم الجوال لضمان بيئة إقامة آمنة وموثوقة للضيوف والمضيفين.",
         "en": "Under Saudi hospitality and public security regulations, guest and host identities are validated via trusted national registries (Elm Yaqeen and Nafath) alongside mobile OTP confirmation to keep residential stays safe for families and property owners."
       },
+      "portal": "both",
       "enabled": true,
       "category": "booking",
       "question": {
@@ -52,6 +55,7 @@
         "ar": "تُحدد أوقات الدخول والخروج من قِبل المضيف وتظهر بوضوح في صفحة العقار قبل الدفع (وعادة تكون الساعة ١٦:٠٠ للدخول و١٢:٠٠ ظهراً للمغادرة). في حال تأخرك عن موعد الوصول، يجب التواصل مباشرة مع المضيف لإبلاغه مسبقاً.",
         "en": "Check-in and check-out times are set per property on the listing details page (commonly 16:00 check-in and 12:00 noon check-out unless stated otherwise). If your arrival is delayed beyond the scheduled entry window, you must contact the Host directly in advance—failing to arrive without notice remains subject to our non-refundable policy."
       },
+      "portal": "both",
       "enabled": true,
       "category": "booking",
       "question": {
@@ -67,6 +71,7 @@
         "ar": "قبل إتمام الحجز يمكنك الاستفسار عبر خيارات التواصل في صفحة الوحدة. وبعد تأكيد الحجز، انتقل إلى 'حجوزاتي' لعرض بيانات التواصل مع المضيف وموقع العقار وإحداثيات الوصول بدقة.",
         "en": "Before booking, use the inquiry options available on the unit page. After confirmation, visit 'My Bookings', open your reservation card, and view Host contact details alongside directions/location coordinates to navigate smoothly to the property."
       },
+      "portal": "both",
       "enabled": true,
       "category": "booking",
       "question": {
@@ -82,6 +87,7 @@
         "ar": "تختلف قيمة مبلغ التأمين من وحدة لأخرى وتُعرض بوضوح في تفاصيل العقار، ويُسلّم مبلغ التأمين غالباً للمضيف مباشرة عند الوصول وقبل استلام الوحدة. عند المغادرة يقوم المضيف بفحص العقار وإعادة كامل التأمين فوراً ما لم توجد تلفيات أو مخالفات.",
         "en": "Security deposit amounts vary by unit and are displayed transparently on the property page. Where applicable, the deposit is typically paid directly on-site to the Host (or their representative) prior to entry. Upon checkout, the Host inspects the property condition and returns the deposit in full provided there are no damages or policy violations."
       },
+      "portal": "both",
       "enabled": true,
       "category": "deposit",
       "question": {
@@ -97,6 +103,7 @@
         "ar": "في العقارات المزودة بخدمة الدخول الذاتي، يقوم المضيف بتعيين رمز القفل الذكي الخاص بك يدوياً بعد تأكيد الدفع ليظهر مباشرة في صفحة 'حجوزاتي' قبل موعد الدخول.",
         "en": "For units offering Keyless Self Check-In, once payment is confirmed the Host manually configures your personal Smart Lock PIN, which appears inside 'My Bookings' prior to arrival. Simply enter this code on the unit door keypad."
       },
+      "portal": "both",
       "enabled": true,
       "category": "smartlock",
       "question": {
@@ -112,6 +119,7 @@
         "ar": "نعم، في عقارات الدخول الذاتي يمكنك الوصول في أي ساعة بعد موعد الدخول المحدد فور تزويدك برمز القفل الذكي من المضيف، مع ضرورة تنبيه المضيف مسبقاً بموعد وصولك المتأخر.",
         "en": "Yes. Keyless Entry listings allow arrival anytime after your scheduled check-in hour once your Host assigns your access PIN, provided you notify the Host beforehand of your late arrival time."
       },
+      "portal": "both",
       "enabled": true,
       "category": "smartlock",
       "question": {
@@ -127,6 +135,7 @@
         "ar": "لا يمكن إلغاء الحجز أو تأجيله. بمجرد إتمام السداد عبر قاف نست يصبح الحجز نهائياً وغير قابل للاسترداد (٠٪)، لذا يرجى مراجعة التواريخ والشروط بدقة قبل الدفع. وتتعامل إدارة العمليات مباشرة مع الحالات النادرة الموثقة لتعذر تسليم الوحدة من قِبل المضيف.",
         "en": "The reservation cannot be cancelled or postponed. Once payment is completed on QafNest, reservations are strictly final and non-refundable (0%). Please verify dates, guest capacity, and house rules before payment. Exceptional verified cases of Host-side unit unavailability are handled directly by QafNest Operations."
       },
+      "portal": "both",
       "enabled": true,
       "category": "cancellations",
       "question": {
@@ -142,6 +151,7 @@
         "ar": "يلتزم الضيف بالمحافظة على نظافة ومحتويات الوحدة والالتزام بالذوق العام، ويتحمل المسؤولية المادية عن أي تلفيات مباشرة، حيث تُخصم من مبلغ التأمين أو تُسوى عبر فواتير برنامج حماية المضيف الموثقة.",
         "en": "Guests must maintain cleanliness, observe quiet hours/family rules, and protect property contents. Any verified direct damages or missing items caused during the stay are assessed against the security deposit or billed to the Guest via formal damage settlement links under QafNest's Host Protection framework."
       },
+      "portal": "both",
       "enabled": true,
       "category": "deposit",
       "question": {
@@ -157,6 +167,7 @@
         "ar": "ندعم الدفع الإلكتروني الآمن عبر بطاقات مدى، فيزا، ماستركارد، أبل باي (Apple Pay)، STC Pay، سداد/التحويل البنكي للحجوزات الهاتفية، وخدمات التقسيط المتوافقة مع الشريعة عبر تابي وتمارا عند توفرها.",
         "en": "QafNest supports Mada, Visa, Mastercard, Apple Pay, STC Pay, SADAD / direct Saudi bank wire transfers for helpline bookings, and Sharia-compliant installment plans via Tabby and Tamara where enabled at checkout."
       },
+      "portal": "both",
       "enabled": true,
       "category": "payments",
       "question": {
@@ -172,6 +183,7 @@
         "ar": "نعم، تشمل الأسعار الإجمالية عند الدفع ضريبة القيمة المضافة ١٥٪ بكل شفافية دون رسوم خفية، وتستطيع استعراض وطباعة فاتورتك الضريبية المعتمدة من هيئة الزكاة المزودة برمز QR من صفحة 'حجوزاتي'.",
         "en": "Yes. All final checkout totals transparently display applicable 15% VAT in accordance with ZATCA regulations. You can view and print your Phase-2 compliant e-invoice containing the encrypted TLV QR code directly from 'My Bookings'."
       },
+      "portal": "both",
       "enabled": true,
       "category": "payments",
       "question": {
@@ -187,6 +199,7 @@
         "ar": "يمكن للمالك أو المستثمر المفوض تسجيل عقاره المفروش والجاهز بصور واقعية ورقم ترخيص وزارة السياحة عبر بوابة المضيفين. تُحول المستحقات الصافية بعد عمولة المنصة إلى حساب الآيبان السعودي المعتمد خلال ٢٤ إلى ٤٨ ساعة من التسوية، كما يغطي برنامج حماية المضيف التلفيات المباشرة الموثقة بالصور والفواتير خلال ٤٨ ساعة من المغادرة.",
         "en": "Owners or authorized sublessors with a valid Ministry of Tourism license can list furnished, clean properties with real photos via the Host Portal (in English & Arabic). Net earnings (after standard platform commission & VAT) transfer to the Host's verified Saudi IBAN within 24–48 hours of stay settlement, and confirmed stays qualify for Host Protection if damage proof (photos/videos and repair invoices) is submitted within 48 hours of checkout."
       },
+      "portal": "both",
       "enabled": true,
       "category": "hosts",
       "question": {
@@ -202,6 +215,7 @@
         "ar": "فريق خدمة العملاء متاح على مدار الساعة عبر الاتصال والواتساب على الرقم 0576707709 أو البريد الإلكتروني support@qafnest.com لمساعدة الضيوف والمضيفين وإتمام حجوزات الهاتف الفورية.",
         "en": "Our support team is available 24/7 via phone and WhatsApp on 0576707709 or email at support@qafnest.com to help verify bookings, coordinate arrival issues, assist Hosts, or arrange helpline reservations."
       },
+      "portal": "both",
       "enabled": true,
       "category": "helpline",
       "question": {
@@ -209,6 +223,102 @@
         "en": "How can Guests or Hosts reach Customer Support for urgent assistance?"
       },
       "updatedAt": "2026-03-31T00:00:00.000Z"
+    },
+    {
+      "id": "host-faq-1",
+      "order": 15,
+      "answer": {
+        "ar": "يجب على المضيف توثيق الهوية الوطنية أو الإقامة عبر نفاذ، وتوفير تصريح إقامة سياحية سارٍ من وزارة السياحة السعودية، وربط حساب آيبان سعودي موثق لاستلام المستحقات المالية.",
+        "en": "Hosts must verify their Saudi National ID or Iqama via Nafath, provide an active Saudi Ministry of Tourism accommodation permit (or eligible private hospitality registration), and link a verified Saudi IBAN for automated payouts."
+      },
+      "portal": "host",
+      "enabled": true,
+      "category": "onboarding",
+      "question": {
+        "ar": "ما المستندات والتصاريح المطلوبة لإدراج عقار على منصة أعمال قاف نست؟",
+        "en": "What documents and permits are required to list a property on QafNest Business?"
+      },
+      "updatedAt": "2026-11-30T13:06:43.171Z"
+    },
+    {
+      "id": "host-faq-2",
+      "order": 16,
+      "answer": {
+        "ar": "يتم تحويل المستحقات تلقائياً عبر نظام سريع (ساما) خلال 24 ساعة من تسجيل دخول الضيف بنجاح، بعد خصم رسوم المنصة وضريبة القيمة المضافة. يمكنك متابعة جميع التحويلات وتحميل الكشوفات من لوحة المالية للمضيف.",
+        "en": "Payouts are released automatically via SAMA SARIE within 24 hours after the guest successfully checks in, minus the transparent platform service fee and applicable VAT. You can track all settlements and download statements directly from your Host Financials dashboard."
+      },
+      "portal": "host",
+      "enabled": true,
+      "category": "payouts",
+      "question": {
+        "ar": "متى وكيف يستلم المضيف مستحقاته المالية من الحجوزات؟",
+        "en": "When and how do Hosts receive booking payouts?"
+      },
+      "updatedAt": "2026-11-30T13:06:43.171Z"
+    },
+    {
+      "id": "host-faq-3",
+      "order": 17,
+      "answer": {
+        "ar": "من لوحة تحكم المضيف ضمن قسم العقارات والتوافر، يمكنك تحديد أسعار المواسم وعطلة نهاية الأسبوع، وإغلاق التواريخ غير المتاحة فوراً، والاختيار بين الحجز الفوري أو الحجز بموافقة المضيف لكل وحدة.",
+        "en": "From your Host Dashboard under Properties & Availability, you can set custom weekend or seasonal rates, block maintenance dates in real time, and choose between Instant Booking or Host Approval per listing."
+      },
+      "portal": "host",
+      "enabled": true,
+      "category": "calendar",
+      "question": {
+        "ar": "كيف أدير الأسعار الموسمية والتواريخ المغلقة ونظام الحجز الفوري أو بالطلب؟",
+        "en": "How do I manage seasonal pricing, blocked dates, and instant vs. request bookings?"
+      },
+      "updatedAt": "2026-11-30T13:06:43.171Z"
+    },
+    {
+      "id": "host-faq-4",
+      "order": 18,
+      "answer": {
+        "ar": "يتم التحقق من هوية كل ضيف قبل الوصول. ويمكن للمضيف تحديد مبلغ تأمين مسترد والإبلاغ عن أي أضرار موثقة بالصور خلال 24 ساعة من المغادرة لمراجعتها ضمن برنامج حماية المضيف.",
+        "en": "Every guest is identity-verified before check-in. Hosts can require an on-site or pre-authorized security deposit and report property incidents with photo evidence within 24 hours of check-out for priority review under the Host Protection Program."
+      },
+      "portal": "host",
+      "enabled": true,
+      "category": "protection",
+      "question": {
+        "ar": "كيف يعمل برنامج حماية المضيف ومبلغ التأمين؟",
+        "en": "How does the Host Protection Program and security deposit work?"
+      },
+      "updatedAt": "2026-11-30T13:06:43.171Z"
+    },
+    {
+      "id": "host-faq-5",
+      "order": 19,
+      "answer": {
+        "ar": "الحجوزات المؤكدة التزام تعاقدي. قد يترتب على الإلغاء غير المبرر من طرف المضيف رسوم تعويض لإعادة تسكين الضيف، وتأثير على تصنيف العقار وظهوره في نتائج البحث.",
+        "en": "Confirmed bookings are binding commitments. Unjustified host cancellations may incur a relocation fee to cover guest re-accommodation, affect Superhost eligibility, and temporarily pause listing visibility."
+      },
+      "portal": "host",
+      "enabled": true,
+      "category": "cancellations",
+      "question": {
+        "ar": "ما الإجراء المتبع في حال إلغاء المضيف لحجز مؤكد؟",
+        "en": "What happens if a Host cancels a confirmed booking?"
+      },
+      "updatedAt": "2026-11-30T13:06:43.171Z"
+    },
+    {
+      "id": "host-faq-6",
+      "order": 20,
+      "answer": {
+        "ar": "تصدر منصة قاف نست فواتير ضريبية متوافقة مع هيئة الزكاة والضريبة والجمارك تلقائياً. وللوحدات المزودة بأقفال ذكية، يتم توليد وإرسال رمز الدخول المؤقت للضيف الموثق قبل موعد الوصول.",
+        "en": "QafNest automatically generates ZATCA-compliant tax invoices for platform fees and bookings. For properties with smart locks, dynamic check-in PINs are synced and delivered to verified guests prior to arrival."
+      },
+      "portal": "host",
+      "enabled": true,
+      "category": "compliance",
+      "question": {
+        "ar": "كيف تتم معالجة فواتير زاتكا الضريبية ورموز الأقفال الذكية؟",
+        "en": "How are ZATCA VAT invoices and smart-lock access codes handled?"
+      },
+      "updatedAt": "2026-11-30T13:06:43.171Z"
     }
   ],
   "media": [],
@@ -408,8 +518,8 @@
   ],
   "globals": {
     "gtm": {
-      "gtmId": "GTM-TRLJXWXD",
-      "enabled": false
+      "gtmId": "GTM-QAFNEST1",
+      "enabled": true
     },
     "aboutUs": {
       "content": {
@@ -426,7 +536,10 @@
         "ar": "عن قاف نست | منصة حجز الشاليهات والفلل في السعودية",
         "en": "About QafNest | Tech-Driven Vacation Rentals in KSA"
       },
-      "canonicalUrl": "https://qafnest.com/en/about",
+      "canonicalUrl": {
+        "ar": "https://qafnest.com/ar/about",
+        "en": "https://qafnest.com/en/about"
+      },
       "metaDescription": {
         "ar": "تعرف على قاف نست، المنصة السعودية الرائدة لحجز الشاليهات والفلل والمنتجعات الخاصة.",
         "en": "Learn about QafNest, Saudi Arabia's leading verified vacation rental platform for chalets, villas, and resorts."
@@ -435,8 +548,7 @@
     "siteSeo": {
       "robots": {
         "noIndex": false,
-        "noFollow": false,
-        "customRules": "User-Agent: *\nAllow: /\nAllow: /ar/\nAllow: /en/\nDisallow: /api/\nDisallow: /auth/\nDisallow: /my-bookings\nDisallow: /ar/my-bookings\nDisallow: /en/my-bookings\nDisallow: /account\nDisallow: /ar/account\nDisallow: /en/account\nDisallow: /wishlist\nDisallow: /ar/wishlist\nDisallow: /en/wishlist\nDisallow: /*?*payment=*\n\nSitemap: https://www.qafnest.com/sitemap.xml"
+        "noFollow": false
       },
       "twitter": {
         "card": "summary_large_image",
@@ -461,7 +573,7 @@
       "openGraph": {
         "url": "https://qafnest.com",
         "type": "website",
-        "image": "",
+        "image": "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=1200&q=80",
         "title": {
           "ar": "قاف نست - إقامات خاصة مختارة في جميع أنحاء المملكة",
           "en": "QafNest - Curated Private Stays Across Saudi Arabia"
@@ -981,6 +1093,7 @@
         "ar": "تراخيص المضيفين ومعايير الامتثال والسلامة",
         "en": "Host Licensing & Compliance Policy"
       },
+      "portal": "host",
       "content": {
         "ar": "<div class=\"policy-rich-content space-y-8\">\n  <div class=\"policy-welcome-box p-6 rounded-2xl bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200/60 dark:border-amber-800/30\">\n    <div class=\"flex items-center gap-3 mb-2\">\n      <span class=\"inline-flex items-center justify-center w-8 h-8 rounded-xl bg-amber-700 text-white text-sm font-bold\">🏛️</span>\n      <h3 class=\"text-base sm:text-lg font-bold text-amber-900 dark:text-amber-300\">ميثاق تميز المضيفين والامتثال لمعايير وزارة السياحة</h3>\n    </div>\n    <p class=\"text-sm leading-relaxed text-slate-700 dark:text-slate-300\">\n      المضيف في قاف نست هو شريك نجاح وسفير لكرم الضيافة السعودية. وضعنا هذا الدليل لترسيخ أعلى معايير الجودة، السلامة، والنظافة، بما يتطابق بالكامل مع متطلبات وزارة السياحة والجهات التنظيمية في المملكة.\n    </p>\n  </div>\n\n  <section class=\"space-y-4\">\n    <div class=\"flex items-center gap-3\">\n      <span class=\"flex items-center justify-center w-7 h-7 rounded-lg bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300 font-bold text-xs\">١</span>\n      <h3 class=\"text-lg font-bold text-slate-900 dark:text-white\">التراخيص السياحية والتوثيق النظامي</h3>\n    </div>\n    <p class=\"text-sm leading-relaxed text-slate-700 dark:text-slate-300\">\n      يلتزم كل مضيف بالحصول على <strong>تصريح مرافق الضيافة الخاص</strong> الصادر عن وزارة السياحة قبل تفعيل إعلان العقار، مع التأكد من مطابقة السجل التجاري أو صك الملكية الإلكتروني الموثق عبر منصة إحكام أو الهيئة العامة للعقار.\n    </p>\n  </section>\n\n  <section class=\"space-y-4\">\n    <div class=\"flex items-center gap-3\">\n      <span class=\"flex items-center justify-center w-7 h-7 rounded-lg bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300 font-bold text-xs\">٢</span>\n      <h3 class=\"text-lg font-bold text-slate-900 dark:text-white\">معايير السلامة واشتراطات الدفاع المدني</h3>\n    </div>\n    <ul class=\"list-disc ps-6 space-y-2 text-sm text-slate-700 dark:text-slate-300\">\n      <li><strong>أجهزة كشف الدخان:</strong> تركيب أجهزة إنذار وكشف دخان نشطة ومختبرة في جميع غرف النوم والصالات الرئيسية والممرات.</li>\n      <li><strong>طفايات الحريق والحقيبة الطبية:</strong> توفير طفاية حريق بودرة جافة متعددة الأغراض سارية الصلاحية وحقيبة إسعافات أولية مجهزة.</li>\n      <li><strong>سلامة المسابح والأطفال:</strong> تركيب سياج أمان محكم ومغلق حول المسابح الخاصة لمنع حوادث الغرق، مع توفير أطواق نجاة معتمدة.</li>\n      <li><strong>الأقفال الذكية المعتمدة:</strong> فحص بطاريات الأقفال الذكية دورياً لضمان الدخول السلس دون انقطاع.</li>\n    </ul>\n  </section>\n\n  <section class=\"space-y-4\">\n    <div class=\"flex items-center gap-3\">\n      <span class=\"flex items-center justify-center w-7 h-7 rounded-lg bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300 font-bold text-xs\">٣</span>\n      <h3 class=\"text-lg font-bold text-slate-900 dark:text-white\">معايير النظافة الفندقية والتعقيم الشامل</h3>\n    </div>\n    <p class=\"text-sm leading-relaxed text-slate-700 dark:text-slate-300\">\n      يلتزم المضيف بإجراء نظافة وتطهير شامل للعقار قبل كل وصول، وتوفير مفارش وأغطية أسرّة مغسولة ومغلفة فندقياً، وتوفير أدوات استحمام ومياه صالحة للاستخدام، وضمان كفاءة أجهزة التكييف والتبريد في كافة أرجاء العقار.\n    </p>\n  </section>\n\n  <section class=\"space-y-4\">\n    <div class=\"flex items-center gap-3\">\n      <span class=\"flex items-center justify-center w-7 h-7 rounded-lg bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300 font-bold text-xs\">٤</span>\n      <h3 class=\"text-lg font-bold text-slate-900 dark:text-white\">صرف المستحقات المالية عبر سريع والامتثال الضريبي</h3>\n    </div>\n    <p class=\"text-sm leading-relaxed text-slate-700 dark:text-slate-300\">\n      تُحول صافي مستحقات المضيف عبر نظام سريع التابع للبنك المركزي السعودي خلال ٢٤ ساعة من تسجيل دخول الضيف، مع إصدار كشف تسوية مالي دقيق واحتساب ضريبة القيمة المضافة ١٥٪ وفق متطلبات المرحلة الثانية لهيئة الزكاة والضريبة والجمارك (زاتكا).\n    </p>\n  </section>\n</div>",
         "en": "<div class=\"policy-rich-content space-y-8\">\n  <div class=\"policy-welcome-box p-6 rounded-2xl bg-amber-50/60 dark:bg-amber-950/20 border border-amber-200/60 dark:border-amber-800/30\">\n    <div class=\"flex items-center gap-3 mb-2\">\n      <span class=\"inline-flex items-center justify-center w-8 h-8 rounded-xl bg-amber-700 text-white text-sm font-bold\">🏛️</span>\n      <h3 class=\"text-base sm:text-lg font-bold text-amber-900 dark:text-amber-300\">Host Excellence Charter & Ministry Compliance Standards</h3>\n    </div>\n    <p class=\"text-sm leading-relaxed text-slate-700 dark:text-slate-300\">\n      Hosts on QafNest are essential partners and ambassadors of Saudi hospitality. This framework establishes rigorous quality, hygiene, and safety benchmarks aligned with Ministry of Tourism regulations across the Kingdom.\n    </p>\n  </div>\n\n  <section class=\"space-y-4\">\n    <div class=\"flex items-center gap-3\">\n      <span class=\"flex items-center justify-center w-7 h-7 rounded-lg bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300 font-bold text-xs\">1</span>\n      <h3 class=\"text-lg font-bold text-slate-900 dark:text-white\">Ministry of Tourism Short-Term Rental Licensing</h3>\n    </div>\n    <p class=\"text-sm leading-relaxed text-slate-700 dark:text-slate-300\">\n      Every host is legally required to hold an active <strong>Private Hospitality Facility Permit</strong> issued by the Saudi Ministry of Tourism before listing activation, backed by verified title deeds or certified sub-lease documentation.\n    </p>\n  </section>\n\n  <section class=\"space-y-4\">\n    <div class=\"flex items-center gap-3\">\n      <span class=\"flex items-center justify-center w-7 h-7 rounded-lg bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300 font-bold text-xs\">2</span>\n      <h3 class=\"text-lg font-bold text-slate-900 dark:text-white\">Life Safety & Civil Defense Mandates</h3>\n    </div>\n    <ul class=\"list-disc ps-6 space-y-2 text-sm text-slate-700 dark:text-slate-300\">\n      <li><strong>Smoke & Heat Detectors:</strong> Operational and inspected smoke alarms installed in all bedrooms, living areas, and corridors.</li>\n      <li><strong>Fire Extinguishers & First Aid:</strong> Valid multi-purpose ABC dry powder fire extinguishers and certified first-aid kits visibly accessible.</li>\n      <li><strong>Swimming Pool Child Protection:</strong> Secure, locked perimeter safety fences around private swimming pools to protect children.</li>\n      <li><strong>Smart Lock Reliability:</strong> Verified functional digital smart lock hardware with battery redundancy.</li>\n    </ul>\n  </section>\n\n  <section class=\"space-y-4\">\n    <div class=\"flex items-center gap-3\">\n      <span class=\"flex items-center justify-center w-7 h-7 rounded-lg bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300 font-bold text-xs\">3</span>\n      <h3 class=\"text-lg font-bold text-slate-900 dark:text-white\">Professional Turnover Sanitation & Cleanliness</h3>\n    </div>\n    <p class=\"text-sm leading-relaxed text-slate-700 dark:text-slate-300\">\n      Hosts commit to comprehensive turnover cleaning prior to every check-in, providing fresh, professionally laundered linens, sealed bathroom amenities, working air conditioning, and continuous clean water utility supply.\n    </p>\n  </section>\n\n  <section class=\"space-y-4\">\n    <div class=\"flex items-center gap-3\">\n      <span class=\"flex items-center justify-center w-7 h-7 rounded-lg bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-300 font-bold text-xs\">4</span>\n      <h3 class=\"text-lg font-bold text-slate-900 dark:text-white\">Host Payouts via SAMA SARIE & ZATCA Tax Compliance</h3>\n    </div>\n    <p class=\"text-sm leading-relaxed text-slate-700 dark:text-slate-300\">\n      Net host disbursements are processed automatically via the Saudi Central Bank (SAMA SARIE) to verified Saudi IBAN accounts within 24 hours of guest check-in, supported by transparent statements and 15% ZATCA Phase 2 tax reporting.\n    </p>\n  </section>\n</div>"
@@ -991,7 +1104,10 @@
       },
       "updatedAt": "2026-11-24T13:42:12.498Z",
       "showSection": true,
-      "canonicalUrl": "https://qafnest.com/ar/policies#host-compliance-policy",
+      "canonicalUrl": {
+        "ar": "https://business.qafnest.com/ar/terms#host-compliance-policy",
+        "en": "https://business.qafnest.com/en/terms#host-compliance-policy"
+      },
       "metaDescription": {
         "ar": "إرشادات تراخيص وزارة السياحة لمضيفي قاف نست.",
         "en": "Saudi Ministry of Tourism licensing guidelines for QafNest hosts."
@@ -1018,6 +1134,33 @@
       "metaDescription": {
         "ar": "تعرف على كيفية استخدام قاف نست لملفات تعريف الارتباط للأمان والتفضيلات وتحسين الأداء.",
         "en": "Learn how QafNest uses cookies and browser storage for security, preferences, and analytics."
+      }
+    },
+    {
+      "id": "leg-host-terms",
+      "slug": "host-terms-of-use",
+      "title": {
+        "ar": "شروط استخدام منصة المضيفين",
+        "en": "Host Terms of Use"
+      },
+      "portal": "host",
+      "content": {
+        "ar": "<h2>١. القبول وأهلية المضيف</h2>\n<p>تنظم شروط الاستخدام هذه دخولك واستخدامك لبوابة المضيفين وأعمال قاف نست (<strong>business.qafnest.com</strong>). بتسجيل حساب مضيف أو نشر أي وحدة عقارية، فإنك تقر بأهليتك النظامية لتأجير الوحدة داخل المملكة العربية السعودية وحصولك على التصاريح السارية من وزارة السياحة والجهات البلدية المختصة.</p>\n<h2>٢. دقة الإعلان والتوافر والتسعير</h2>\n<ul>\n<li><strong>التمثيل الصادق:</strong> يجب أن تعكس الصور والمرافق والموقع الجغرافي وقوانين العقار والقدرة الاستيعابية الواقع الفعلي للوحدة بدقة دائمة.</li>\n<li><strong>سلامة التقويم:</strong> يلتزم المضيف بتحديث جدول التوافر باستمرار، ويتحمل تبعات الحجوزات المزدوجة أو الإلغاء الناتج عن عدم تحديث التقويم.</li>\n<li><strong>وضوح الأسعار:</strong> يجب الإفصاح المسبق عن السعر الليلي وأي رسوم تنظيف أو مبلغ تأمين مسترد قبل تأكيد الحجز.</li>\n</ul>\n<h2>٣. العمولات والتحويلات المالية والامتثال الضريبي</h2>\n<p>تحصّل قاف نست مدفوعات الضيوف عبر بوابات الدفع السعودية المرخصة، وتحوّل صافي مستحقات المضيف إلى حساب الآيبان السعودي الموثق عبر نظام سريع (ساما) خلال 24 ساعة من تسجيل دخول الضيف، بعد خصم عمولة المنصة وضريبة القيمة المضافة (15%) على رسوم الخدمة وفق أنظمة هيئة الزكاة والضريبة والجمارك.</p>\n<h2>٤. إلغاء المضيف وإعادة تسكين الضيف</h2>\n<p>بمجرد تأكيد الحجز، يصبح المضيف ملزماً بتسليم الوحدة في الموعد المحدد. وفي حال الإلغاء دون قوة قاهرة موثقة أو تعذر تسليم الوحدة، يحق لقاف نست خصم تكلفة إعادة تسكين الضيف من المستحقات المستقبلية أو تعليق الإعلان.</p>\n<h2>٥. السلامة والدخول الذكي وبرنامج حماية المضيف</h2>\n<p>يلتزم المضيف بتوفير اشتراطات السلامة ونظافة الوحدة وجاهزية وسائل الدخول. ويجب رفع مطالبات الأضرار ضمن برنامج حماية المضيف مرفقة بالصور الموثقة خلال 24 ساعة من المغادرة وقبل دخول الضيف التالي.</p>\n<h2>٦. حماية البيانات والقانون الواجب التطبيق</h2>\n<p>يُحظر استخدام بيانات الضيوف لأي غرض خارج نطاق تنفيذ الإقامة المؤكدة، وذلك وفق نظام حماية البيانات الشخصية السعودي (PDPL). وتخضع هذه الشروط لأنظمة المملكة العربية السعودية، وتختص محاكم مدينة الرياض بالنظر في أي نزاع ينشأ عنها.</p>",
+        "en": "<h2>1. Acceptance &amp; Host Eligibility</h2>\n<p>These Host Terms of Use govern your access to and use of the QafNest Business / Host Portal (<strong>business.qafnest.com</strong>). By registering a host account or publishing a property listing, you confirm that you are legally authorized to lease the property in the Kingdom of Saudi Arabia and hold all valid permits required by the Saudi Ministry of Tourism and local municipalities.</p>\n<h2>2. Listing Accuracy, Availability &amp; Pricing</h2>\n<ul>\n<li><strong>Truthful Representation:</strong> Photos, amenities, location coordinates, house rules, and capacity limits must accurately reflect the property at all times.</li>\n<li><strong>Calendar Integrity:</strong> Hosts must keep availability calendars up to date. Double bookings or stale availability resulting in guest displacement are subject to host-default penalties.</li>\n<li><strong>Transparent Pricing:</strong> Nightly rates, cleaning fees, and refundable security deposits must be clearly disclosed prior to booking confirmation.</li>\n</ul>\n<h2>3. Commissions, Payouts &amp; ZATCA Compliance</h2>\n<p>QafNest collects guest payments through licensed Saudi payment gateways (Mada, Visa, Mastercard, Apple Pay, STC Pay, Tabby, Tamara) and settles net host earnings to your verified Saudi IBAN via SAMA SARIE within 24 hours after guest check-in, less applicable platform commission and 15% VAT on service fees in compliance with ZATCA regulations.</p>\n<h2>4. Host Cancellations &amp; Guest Relocation</h2>\n<p>Once a reservation is confirmed, the Host is obligated to honor the booking. If a Host cancels without verified force majeure or fails to grant access at check-in, QafNest may deduct relocation costs from future payouts and suspend or delist the property.</p>\n<h2>5. Safety, Smart Access &amp; Host Protection</h2>\n<p>Hosts must maintain operational fire-safety equipment, clean linens, and working access mechanisms (including smart-lock PINs where enabled). Damage claims under the Host Protection Program must be submitted with timestamped photo evidence within 24 hours of check-out and before the next guest arrives.</p>\n<h2>6. Data Protection &amp; Governing Law</h2>\n<p>Guest personal data shared with Hosts may only be used to fulfill the confirmed stay in compliance with the Saudi Personal Data Protection Law (PDPL). These Terms are governed by the laws of the Kingdom of Saudi Arabia, with disputes subject to the competent courts in Riyadh.</p>"
+      },
+      "metaTitle": {
+        "ar": "شروط استخدام المضيفين | أعمال قاف نست",
+        "en": "Host Terms of Use | QafNest Business"
+      },
+      "updatedAt": "2026-11-30T13:07:42.514Z",
+      "showSection": true,
+      "canonicalUrl": {
+        "ar": "https://business.qafnest.com/ar/terms",
+        "en": "https://business.qafnest.com/en/terms"
+      },
+      "metaDescription": {
+        "ar": "شروط الاستخدام المنظمة لإدراج العقارات والتحويلات المالية والإلغاء والامتثال على أعمال قاف نست.",
+        "en": "Terms of Use governing property listings, payouts, cancellations, and compliance on QafNest Business."
       }
     }
   ],

@@ -273,7 +273,12 @@ export default function FaqMasterContainer({ initialCms }: FaqMasterContainerPro
   // Merge CMS FAQs if present
   const allFaqs = useMemo<FaqItem[]>(() => {
     const cmsFaqs: FaqItem[] = (cmsWorkspace?.faqs || [])
-      .filter((f) => f.enabled !== false && (f.question?.en || f.question?.ar))
+      .filter(
+        (f) =>
+          f.enabled !== false &&
+          f.portal !== "host" &&
+          (f.question?.en || f.question?.ar)
+      )
       .sort((a, b) => Number(a.order || 0) - Number(b.order || 0))
       .map((f) => {
         const qLower = `${f.question?.en || ""} ${f.answer?.en || ""}`.toLowerCase();

@@ -131,6 +131,7 @@ export function CmsBlogsModule({
         metaDescriptionAr: "",
         keywords: ["QafNest", "Saudi Arabia"],
         canonicalUrl: "",
+        canonicalUrlAr: "",
         ogImage: "",
       },
     };
@@ -150,7 +151,18 @@ export function CmsBlogsModule({
         metaDescriptionEn: blog.seo?.metaDescriptionEn || "",
         metaDescriptionAr: blog.seo?.metaDescriptionAr || "",
         keywords: Array.isArray(blog.seo?.keywords) ? blog.seo.keywords : [],
-        canonicalUrl: blog.seo?.canonicalUrl || "",
+        canonicalUrl: blog.seo?.canonicalUrl
+          ? blog.seo.canonicalUrl.includes("/en/") || blog.seo.canonicalUrl.includes("/ar/")
+            ? blog.seo.canonicalUrl.replace(/\/ar(\/|$)/, "/en$1")
+            : `${ECOSYSTEM_URLS.guest}/en/blog/${blog.slug}`
+          : `${ECOSYSTEM_URLS.guest}/en/blog/${blog.slug}`,
+        canonicalUrlAr: blog.seo?.canonicalUrlAr
+          ? blog.seo.canonicalUrlAr
+          : blog.seo?.canonicalUrl
+            ? blog.seo.canonicalUrl.includes("/ar/") || blog.seo.canonicalUrl.includes("/en/")
+              ? blog.seo.canonicalUrl.replace(/\/en(\/|$)/, "/ar$1")
+              : `${ECOSYSTEM_URLS.guest}/ar/blog/${blog.slug}`
+            : `${ECOSYSTEM_URLS.guest}/ar/blog/${blog.slug}`,
         ogImage: blog.seo?.ogImage || "",
       },
     };
@@ -211,7 +223,9 @@ export function CmsBlogsModule({
         draft.seo.metaDescriptionAr.trim() || draft.excerptAr.trim() || resolvedTitleAr,
       keywords: parsedKeywords.length > 0 ? parsedKeywords : ["QafNest", "Saudi Arabia"],
       canonicalUrl:
-        (draft.seo.canonicalUrl || "").trim() || `${ECOSYSTEM_URLS.guest}/blog/${resolvedSlug}`,
+        (draft.seo.canonicalUrl || "").trim() || `${ECOSYSTEM_URLS.guest}/en/blog/${resolvedSlug}`,
+      canonicalUrlAr:
+        (draft.seo.canonicalUrlAr || "").trim() || `${ECOSYSTEM_URLS.guest}/ar/blog/${resolvedSlug}`,
       ogImage: (draft.seo.ogImage || "").trim() || draft.coverImage || "",
     };
 
@@ -692,14 +706,21 @@ export function CmsBlogsModule({
                   />
                 </div>
                 <div className="space-y-1">
-                  <label className="text-xs font-medium">Canonical URL</label>
+                  <label className="text-xs font-medium">Canonical URL ({locale.toUpperCase()})</label>
                   <input
-                    value={draft.seo.canonicalUrl}
+                    dir="ltr"
+                    value={isAr ? draft.seo.canonicalUrlAr || "" : draft.seo.canonicalUrl || ""}
                     onChange={(e) =>
-                      setDraft({ ...draft, seo: { ...draft.seo, canonicalUrl: e.target.value } })
+                      setDraft({
+                        ...draft,
+                        seo: {
+                          ...draft.seo,
+                          ...(isAr ? { canonicalUrlAr: e.target.value } : { canonicalUrl: e.target.value }),
+                        },
+                      })
                     }
-                    placeholder={`${ECOSYSTEM_URLS.guest}/blog/${draft.slug || "slug"}`}
-                    className={inputCls}
+                    placeholder={`${ECOSYSTEM_URLS.guest}/${locale}/blog/${draft.slug || "slug"}`}
+                    className={`${inputCls} font-mono text-xs`}
                   />
                 </div>
               </div>

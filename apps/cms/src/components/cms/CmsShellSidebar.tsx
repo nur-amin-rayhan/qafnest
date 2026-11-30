@@ -113,6 +113,15 @@ export function CmsShellSidebar({
       ],
     },
     {
+      key: "host-portal",
+      titleEn: "Host Portal (Business)",
+      titleAr: "بوابة المضيفين (الأعمال)",
+      items: [
+        { id: "host-legal-pages", labelEn: "Host Terms & Policies", labelAr: "شروط وسياسات المضيف", icon: Scale, badge: counts["host-legal-pages"] },
+        { id: "host-faqs", labelEn: "Host FAQs", labelAr: "أسئلة المضيفين الشائعة", icon: HelpCircle, badge: counts["host-faqs"] },
+      ],
+    },
+    {
       key: "global",
       titleEn: "Global",
       titleAr: "الإعدادات العامة",

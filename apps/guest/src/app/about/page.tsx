@@ -28,7 +28,18 @@ export async function generateMetadata(): Promise<Metadata> {
   const about = cms.globals.aboutUs;
   const seo = cms.globals.siteSeo;
   const resolvedBaseUrl = seo?.openGraph?.url?.trim() || baseUrl;
-  const { canonical, alternates } = getSeoAlternates("/about", lang, resolvedBaseUrl);
+  const { canonical: defaultCanonical, alternates } = getSeoAlternates("/about", lang, resolvedBaseUrl);
+  const cmsCanonicalRaw = about?.canonicalUrl;
+  const cmsCanonical =
+    cmsCanonicalRaw && typeof cmsCanonicalRaw === "object"
+      ? cmsCanonicalRaw[lang]?.trim()
+      : typeof cmsCanonicalRaw === "string"
+        ? (lang === "ar"
+            ? cmsCanonicalRaw.trim().replace(/\/en(\/|$)/, "/ar$1")
+            : cmsCanonicalRaw.trim().replace(/\/ar(\/|$)/, "/en$1"))
+        : "";
+  const canonical = cmsCanonical || defaultCanonical;
+  const mergedAlternates = { ...alternates, canonical };
 
   const fallbackTitle =
     lang === "ar"
@@ -47,7 +58,7 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(resolvedBaseUrl),
     title,
     description,
-    alternates,
+    alternates: mergedAlternates,
     robots: {
       index: !about?.noIndex,
       follow: !about?.noIndex,
