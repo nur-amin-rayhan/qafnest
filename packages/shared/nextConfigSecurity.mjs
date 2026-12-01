@@ -51,7 +51,7 @@ export function getAllowedImageRemotePatterns() {
   return patterns;
 }
 
-export function buildContentSecurityPolicy() {
+export function buildContentSecurityPolicy(nonce = "") {
   const isProd = process.env.NODE_ENV === "production";
 
   let customSupabaseOrigin = "";
@@ -74,10 +74,14 @@ export function buildContentSecurityPolicy() {
     ? ""
     : " http://localhost:* http://127.0.0.1:* ws://localhost:* ws://127.0.0.1:*";
   const scriptEval = isProd ? "" : " 'unsafe-eval'";
+  const scriptSrc =
+    isProd && nonce
+      ? `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' https://www.googletagmanager.com https://www.google-analytics.com https://apis.google.com https://www.gstatic.com https://www.google.com https://challenges.cloudflare.com`
+      : `script-src 'self' 'unsafe-inline'${scriptEval} https://www.googletagmanager.com https://www.google-analytics.com https://apis.google.com https://www.gstatic.com https://www.google.com https://challenges.cloudflare.com`;
 
-  return [
+  const directives = [
     "default-src 'self'",
-    `script-src 'self' 'unsafe-inline'${scriptEval} https://www.googletagmanager.com https://www.google-analytics.com https://apis.google.com https://www.gstatic.com https://www.google.com https://challenges.cloudflare.com`,
+    scriptSrc,
     "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
     "font-src 'self' data: https://fonts.gstatic.com",
     "img-src 'self' data: blob: https:" + (isProd ? "" : " http://localhost:* http://127.0.0.1:*"),
@@ -88,7 +92,14 @@ export function buildContentSecurityPolicy() {
     "object-src 'none'",
     "base-uri 'self'",
     "frame-ancestors 'none'",
-  ].join("; ");
+  ];
+
+  if (isProd && nonce) {
+    directives.push("require-trusted-types-for 'script'");
+    directives.push("trusted-types default nextjs#bundler goog#html gtm#html");
+  }
+
+  return directives.join("; ");
 }
 
 export function getGlobalSecurityHeaders() {
@@ -99,16 +110,14 @@ export function getGlobalSecurityHeaders() {
     { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
     { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
     { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=(self)" },
-    { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
     { key: "X-DNS-Prefetch-Control", value: "off" },
-    { key: "Cross-Origin-Opener-Policy", value: "same-origin-allow-popups" },
     { key: "Content-Security-Policy", value: buildContentSecurityPolicy() },
   ];
 
   if (isProd) {
     headers.push({
       key: "Strict-Transport-Security",
-      value: "max-age=31536000; includeSubDomains",
+      value: "max-age=63072000; includeSubDomains; preload",
     });
   }
 

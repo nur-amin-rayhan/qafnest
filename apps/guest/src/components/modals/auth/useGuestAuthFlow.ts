@@ -126,6 +126,18 @@ export function useGuestAuthFlow({
     const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "";
     if (!siteKey || typeof window === "undefined") return;
 
+    if (
+      !(window as unknown as { turnstile?: unknown }).turnstile &&
+      !document.getElementById("cloudflare-turnstile-lazy")
+    ) {
+      const script = document.createElement("script");
+      script.id = "cloudflare-turnstile-lazy";
+      script.src = "https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit";
+      script.async = true;
+      script.defer = true;
+      document.head.appendChild(script);
+    }
+
     let checkInterval: NodeJS.Timeout;
     const initTurnstile = () => {
       const turnstile = (

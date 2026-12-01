@@ -2,6 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 import { createServerClient } from "@supabase/ssr";
 import { getSupabaseConfig, isSupabaseConfigured } from "@/lib/supabase/config";
 import { verifyPortalSessionTokenEdge } from "@qafnest/shared/portalSessionEdge";
+import { buildContentSecurityPolicy } from "@qafnest/shared/nextConfigSecurity.mjs";
 
 const PROTECTED_PREFIXES = [
   "/admin",
@@ -298,7 +299,12 @@ export async function middleware(request: NextRequest) {
   }
 
   // For localized pages, internally rewrite to internalPath with active locale while preserving refreshed Supabase cookies
+  let nonce = "";
   if (!isApi) {
+    const nonceBytes = new Uint8Array(16);
+    crypto.getRandomValues(nonceBytes);
+    nonce = btoa(String.fromCharCode(...Array.from(nonceBytes)));
+
     const rewriteUrl = request.nextUrl.clone();
     rewriteUrl.pathname = internalPath;
     rewriteUrl.searchParams.set("lang", activeLocale);
@@ -306,6 +312,7 @@ export async function middleware(request: NextRequest) {
     const requestHeaders = new Headers(request.headers);
     requestHeaders.set("x-qafnest-locale", activeLocale);
     requestHeaders.set("x-qafnest-pathname", internalPath);
+    requestHeaders.set("x-nonce", nonce);
 
     const pendingCookies = response.cookies.getAll();
     const rewriteResponse = NextResponse.rewrite(rewriteUrl, {
@@ -317,6 +324,7 @@ export async function middleware(request: NextRequest) {
       rewriteResponse.cookies.set(c);
     }
     response = rewriteResponse;
+    response.headers.set("Content-Security-Policy", buildContentSecurityPolicy(nonce));
   }
 
   response.cookies.set("qafnest_lang", activeLocale, {

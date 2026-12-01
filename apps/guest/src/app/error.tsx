@@ -15,10 +15,10 @@ export default function GuestError({
   }, [error]);
 
   return (
-    <div className="min-h-[60vh] flex flex-col items-center justify-center px-6 py-16 text-center">
-      <h2 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">
+    <main className="min-h-[60vh] flex flex-col items-center justify-center px-6 py-16 text-center">
+      <h1 className="text-2xl font-bold text-slate-900 dark:text-white mb-2">
         Something went wrong
-      </h2>
+      </h1>
       <p className="text-sm text-slate-600 dark:text-slate-400 mb-6 max-w-md">
         Please try refreshing the page or return to the homepage.
       </p>
@@ -37,6 +37,6 @@ export default function GuestError({
           Go home
         </Link>
       </div>
-    </div>
+    </main>
   );
 }

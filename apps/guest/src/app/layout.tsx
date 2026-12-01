@@ -148,6 +148,7 @@ export default async function RootLayout({
     getServerPublicCmsWorkspace(),
   ]);
   const headerLang = reqHeaders.get("x-qafnest-locale");
+  const nonce = reqHeaders.get("x-nonce") || undefined;
   const rawLang = headerLang || cookieStore.get("qafnest_lang")?.value;
   const initialLang: "ar" | "en" = rawLang === "en" ? "en" : "ar";
   const initialDir = initialLang === "ar" ? "rtl" : "ltr";
@@ -185,28 +186,28 @@ export default async function RootLayout({
 
         <script
           type="application/ld+json"
+          nonce={nonce}
+          suppressHydrationWarning
           dangerouslySetInnerHTML={{ __html: safeJsonLdStringify(orgJsonLd) }}
         />
         <script
           id="qafnest-preferences"
+          nonce={nonce}
+          suppressHydrationWarning
           dangerouslySetInnerHTML={{
-            __html: `try { const root = document.documentElement; const p = window.location.pathname; const pathLang = p === '/ar' || p.startsWith('/ar/') ? 'ar' : (p === '/en' || p.startsWith('/en/') ? 'en' : null); const lang = pathLang || localStorage.getItem('qafnest_lang'); const theme = localStorage.getItem('qafnest_theme') || (root.classList.contains('light') ? 'light' : 'dark'); if (lang === 'ar' || lang === 'en') { root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr'; root.classList.toggle('rtl', lang === 'ar'); localStorage.setItem('qafnest_lang', lang); } if (theme === 'light') { root.classList.add('light'); root.classList.remove('dark'); document.cookie = 'qafnest_theme=light; path=/; max-age=31536000; SameSite=Lax'; } else { root.classList.add('dark'); root.classList.remove('light'); document.cookie = 'qafnest_theme=dark; path=/; max-age=31536000; SameSite=Lax'; } } catch {}`,
+            __html: `try { if (window.trustedTypes && window.trustedTypes.createPolicy && !window.trustedTypes.defaultPolicy) { window.trustedTypes.createPolicy('default', { createHTML: function(s) { return s; }, createScriptURL: function(s) { return s; }, createScript: function(s) { return s; } }); } const root = document.documentElement; const p = window.location.pathname; const pathLang = p === '/ar' || p.startsWith('/ar/') ? 'ar' : (p === '/en' || p.startsWith('/en/') ? 'en' : null); const lang = pathLang || localStorage.getItem('qafnest_lang'); const theme = localStorage.getItem('qafnest_theme') || (root.classList.contains('light') ? 'light' : 'dark'); if (lang === 'ar' || lang === 'en') { root.lang = lang; root.dir = lang === 'ar' ? 'rtl' : 'ltr'; root.classList.toggle('rtl', lang === 'ar'); localStorage.setItem('qafnest_lang', lang); } if (theme === 'light') { root.classList.add('light'); root.classList.remove('dark'); document.cookie = 'qafnest_theme=light; path=/; max-age=31536000; SameSite=Lax'; } else { root.classList.add('dark'); root.classList.remove('light'); document.cookie = 'qafnest_theme=dark; path=/; max-age=31536000; SameSite=Lax'; } } catch {}`,
           }}
         />
         {gtmId && (
           <Script
             id="qafnest-gtm-head"
+            nonce={nonce}
             strategy="lazyOnload"
             dangerouslySetInnerHTML={{
               __html: `(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src='https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);})(window,document,'script','dataLayer','${gtmId}');`,
             }}
           />
         )}
-        <Script
-          id="cloudflare-turnstile"
-          src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit"
-          strategy="lazyOnload"
-        />
       </head>
       <body
         className="font-body relative min-h-screen selection:bg-violet-500/30"

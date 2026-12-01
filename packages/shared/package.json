@@ -44,7 +44,8 @@
     "./supabaseKvStore": "./supabaseKvStore.ts",
     "./portalSessionEdge": "./portalSessionEdge.ts",
     "./portalRegistryStore": "./portalRegistryStore.ts",
-    "./rateLimiter": "./rateLimiter.ts"
+    "./rateLimiter": "./rateLimiter.ts",
+    "./nextConfigSecurity.mjs": "./nextConfigSecurity.mjs"
   },
   "dependencies": {
     "isomorphic-dompurify": "^4.9.0",

@@ -1,0 +1,13 @@
+# QafNest
+
+> QafNest is a Ministry of Tourism licensed (#73102999) vacation rental marketplace in Saudi Arabia for private chalets, luxury villas, rural farms, and desert camps.
+
+## Key Pages
+- [Home (Arabic)](https://www.qafnest.com/ar)
+- [Home (English)](https://www.qafnest.com/en)
+- [Search Stays](https://www.qafnest.com/en/search)
+- [Blog & Destination Guides](https://www.qafnest.com/en/blog)
+- [About QafNest](https://www.qafnest.com/en/about)
+- [Policies & Terms](https://www.qafnest.com/en/policies)
+- [FAQ](https://www.qafnest.com/en/faq)
+- [Contact Support](https://www.qafnest.com/en/contact)

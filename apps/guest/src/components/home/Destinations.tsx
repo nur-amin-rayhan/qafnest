@@ -2,6 +2,7 @@
 
 import { useRef, useMemo } from "react";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 import { MapPin, ChevronLeft, ChevronRight, CalendarDays } from "lucide-react";
 import { DESTINATIONS, Destination, normalizeCityId } from "@/data/properties";
 import { useApp } from "@/context/AppContext";
@@ -143,12 +144,12 @@ export default function Destinations() {
                     /* Standard City Photo Avatar (supports uploaded CMS / Supabase / external URLs) */
                     <div className="w-full h-full rounded-full overflow-hidden relative bg-purple-100 dark:bg-purple-950/40">
                       {dest.image ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img
+                        <Image
                           src={dest.image}
                           alt={language === "ar" ? (dest.nameAr || dest.name) : dest.name}
-                          loading="lazy"
-                          className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500"
+                          fill
+                          sizes="80px"
+                          className="object-cover group-hover:scale-110 transition-transform duration-500"
                         />
                       ) : (
                         <div className="w-full h-full flex items-center justify-center text-purple-600 font-bold text-xs">
