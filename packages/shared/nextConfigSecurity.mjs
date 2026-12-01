@@ -127,6 +127,7 @@ export function applySharedWebpackConfig(config, sharedPath) {
   config.resolve.alias = {
     ...config.resolve.alias,
     "@qafnest/shared": sharedPath,
+    "is-generator-function": `${sharedPath}/shims/is-generator-function.js`,
   };
   const prevIgnored = config.watchOptions?.ignored;
   const extraGlobs = ["**/packages/shared/data/**", "**/.qafnest-*.json"];

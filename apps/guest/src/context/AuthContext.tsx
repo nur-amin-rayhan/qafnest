@@ -217,9 +217,20 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     }
   }, [fetchProfile]);
 
+  const isDevUserRecord = useCallback(
+    (targetUser?: User | null) =>
+      process.env.NODE_ENV !== "production" &&
+      Boolean(
+        targetUser &&
+          (targetUser.id === (process.env.NEXT_PUBLIC_DEV_GUEST_ID || "00000000-0000-0000-0000-000000000001") ||
+            targetUser.app_metadata?.provider === "dev" ||
+            targetUser.email === (process.env.DEV_GUEST_EMAIL || process.env.NEXT_PUBLIC_DEV_GUEST_EMAIL || "guest.dev@qafnest.com"))
+      ),
+    []
+  );
+
   useEffect(() => {
     let mounted = true;
-    let unsubscribeFirebase: (() => void) | undefined;
 
     const syncFirebaseUser = () => {
       if (!isFirebaseConfigured()) return false;
@@ -234,15 +245,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       } catch {}
       return false;
     };
-
-    const isDevUserRecord = (targetUser?: User | null) =>
-      process.env.NODE_ENV !== "production" &&
-      Boolean(
-        targetUser &&
-          (targetUser.id === (process.env.NEXT_PUBLIC_DEV_GUEST_ID || "00000000-0000-0000-0000-000000000001") ||
-            targetUser.app_metadata?.provider === "dev" ||
-            targetUser.email === (process.env.DEV_GUEST_EMAIL || process.env.NEXT_PUBLIC_DEV_GUEST_EMAIL || "guest.dev@qafnest.com"))
-      );
 
     const initializeAuth = async () => {
       try {
@@ -302,47 +304,6 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     void initializeAuth();
 
-    if (isFirebaseConfigured()) {
-      try {
-        const fbAuth = getFirebaseAuth();
-        unsubscribeFirebase = onAuthStateChanged(fbAuth, (fbUser) => {
-          if (!mounted || hasSupabaseSessionRef.current) return;
-          if (fbUser) {
-            const mapped = mapFirebaseUser(fbUser);
-            updateSessionStable(null);
-            updateUserAndProfile(mapped.user, mapped.profile);
-            void fbUser.getIdToken().then(async (token) => {
-              if (syncedCookieUserRef.current !== fbUser.uid) {
-                syncedCookieUserRef.current = fbUser.uid;
-                await syncSessionCookie(token);
-              }
-              await fetchProfile(fbUser.uid, mapped.user, () => mounted, null);
-              const bonusRes = await claimWelcomeBonus({ accessToken: token });
-              if (!bonusRes.status || bonusRes.status !== 401) {
-                claimedWelcomeUserRef.current = fbUser.uid;
-              }
-            });
-          } else if (!hasSupabaseSessionRef.current) {
-            const cached = getCachedAuth();
-            const isDevUser = isDevUserRecord(userRef.current) || isDevUserRecord(cached?.user);
-            if (isDevUser) {
-              setLoading(false);
-              return;
-            }
-            if (syncedCookieUserRef.current !== null) {
-              syncedCookieUserRef.current = null;
-              void syncSessionCookie(false);
-            }
-            updateSessionStable(null);
-            updateUserAndProfile(null, null);
-          }
-          setLoading(false);
-        });
-      } catch (err) {
-        console.warn("Firebase Auth listener notice:", err);
-      }
-    }
-
     const { data: { subscription } } = supabase.auth.onAuthStateChange(
       async (event, newSession) => {
         if (!mounted || event === "INITIAL_SESSION") return;
@@ -388,9 +349,64 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     return () => {
       mounted = false;
       subscription.unsubscribe();
+    };
+  }, [supabase, fetchProfile, updateUserAndProfile, updateSessionStable, isDevUserRecord]);
+
+  useEffect(() => {
+    const shouldAttachFirebase =
+      authModalOpen ||
+      Boolean(getCachedAuth()) ||
+      (typeof document !== "undefined" && document.cookie.includes(`${SESSION_COOKIE_KEY}=`));
+
+    if (!isFirebaseConfigured() || !shouldAttachFirebase) return;
+
+    let mounted = true;
+    let unsubscribeFirebase: (() => void) | undefined;
+
+    try {
+      const fbAuth = getFirebaseAuth();
+      unsubscribeFirebase = onAuthStateChanged(fbAuth, (fbUser) => {
+        if (!mounted || hasSupabaseSessionRef.current) return;
+        if (fbUser) {
+          const mapped = mapFirebaseUser(fbUser);
+          updateSessionStable(null);
+          updateUserAndProfile(mapped.user, mapped.profile);
+          void fbUser.getIdToken().then(async (token) => {
+            if (syncedCookieUserRef.current !== fbUser.uid) {
+              syncedCookieUserRef.current = fbUser.uid;
+              await syncSessionCookie(token);
+            }
+            await fetchProfile(fbUser.uid, mapped.user, () => mounted, null);
+            const bonusRes = await claimWelcomeBonus({ accessToken: token });
+            if (!bonusRes.status || bonusRes.status !== 401) {
+              claimedWelcomeUserRef.current = fbUser.uid;
+            }
+          });
+        } else if (!hasSupabaseSessionRef.current) {
+          const cached = getCachedAuth();
+          const isDevUser = isDevUserRecord(userRef.current) || isDevUserRecord(cached?.user);
+          if (isDevUser) {
+            setLoading(false);
+            return;
+          }
+          if (syncedCookieUserRef.current !== null) {
+            syncedCookieUserRef.current = null;
+            void syncSessionCookie(false);
+          }
+          updateSessionStable(null);
+          updateUserAndProfile(null, null);
+        }
+        setLoading(false);
+      });
+    } catch (err) {
+      console.warn("Firebase Auth listener notice:", err);
+    }
+
+    return () => {
+      mounted = false;
       unsubscribeFirebase?.();
     };
-  }, [supabase, fetchProfile, updateUserAndProfile, updateSessionStable]);
+  }, [authModalOpen, fetchProfile, updateUserAndProfile, updateSessionStable, isDevUserRecord]);
 
   const signOut = async () => {
     setAuthModalOpen(false);
