@@ -129,6 +129,12 @@ export function applySharedWebpackConfig(config, sharedPath) {
     "@qafnest/shared": sharedPath,
     "is-generator-function": `${sharedPath}/shims/is-generator-function.js`,
   };
+  config.module = config.module || {};
+  config.module.rules = config.module.rules || [];
+  config.module.rules.push({
+    test: /node_modules[\\/]next[\\/]dist[\\/]compiled[\\/](assert|util)[\\/]/,
+    use: [`${sharedPath}/shims/strip-generator-eval-loader.cjs`],
+  });
   const prevIgnored = config.watchOptions?.ignored;
   const extraGlobs = ["**/packages/shared/data/**", "**/.qafnest-*.json"];
   let nextIgnored;

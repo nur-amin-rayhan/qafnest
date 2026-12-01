@@ -234,6 +234,10 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
     const syncFirebaseUser = () => {
       if (!isFirebaseConfigured()) return false;
+      const hasPotentialFirebaseSession =
+        Boolean(getCachedAuth()) ||
+        (typeof document !== "undefined" && document.cookie.includes(`${SESSION_COOKIE_KEY}=`));
+      if (!hasPotentialFirebaseSession) return false;
       try {
         const fbAuth = getFirebaseAuth();
         if (fbAuth.currentUser) {
