@@ -76,7 +76,7 @@ export function buildContentSecurityPolicy(nonce = "") {
   const scriptEval = isProd ? "" : " 'unsafe-eval'";
   const scriptSrc =
     isProd && nonce
-      ? `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' https://www.googletagmanager.com https://www.google-analytics.com https://apis.google.com https://www.gstatic.com https://www.google.com https://challenges.cloudflare.com`
+      ? `script-src 'self' 'nonce-${nonce}' 'strict-dynamic' 'unsafe-inline' https://www.googletagmanager.com https://www.google-analytics.com https://apis.google.com https://www.gstatic.com https://www.google.com https://challenges.cloudflare.com`
       : `script-src 'self' 'unsafe-inline'${scriptEval} https://www.googletagmanager.com https://www.google-analytics.com https://apis.google.com https://www.gstatic.com https://www.google.com https://challenges.cloudflare.com`;
 
   const directives = [
@@ -93,11 +93,6 @@ export function buildContentSecurityPolicy(nonce = "") {
     "base-uri 'self'",
     "frame-ancestors 'none'",
   ];
-
-  if (isProd && nonce) {
-    directives.push("require-trusted-types-for 'script'");
-    directives.push("trusted-types default nextjs#bundler goog#html gtm#html");
-  }
 
   return directives.join("; ");
 }

@@ -15,6 +15,9 @@ export default function GlobalError({
 
   return (
     <html lang="ar" dir="rtl">
+      <head>
+        <title>QafNest</title>
+      </head>
       <body className="min-h-screen flex items-center justify-center bg-[#06060B] text-white px-6">
         <main className="max-w-md text-center space-y-4">
           <h1 className="text-2xl font-bold">Something went wrong</h1>
