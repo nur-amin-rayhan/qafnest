@@ -45,9 +45,17 @@
     "./portalSessionEdge": "./portalSessionEdge.ts",
     "./portalRegistryStore": "./portalRegistryStore.ts",
     "./rateLimiter": "./rateLimiter.ts",
+    "./redisClient": "./redisClient.ts",
+    "./r2Storage": "./r2Storage.ts",
+    "./youtubeService": "./youtubeService.ts",
+    "./notificationStore": "./notificationStore.ts",
+    "./notificationDispatcher": "./notificationDispatcher.ts",
     "./nextConfigSecurity.mjs": "./nextConfigSecurity.mjs"
   },
   "dependencies": {
+    "@aws-sdk/client-s3": "^3.1183.0",
+    "@aws-sdk/s3-request-presigner": "^3.1183.0",
+    "@upstash/redis": "^1.41.1",
     "isomorphic-dompurify": "^4.9.0",
     "nodemailer": "^10.5.0"
   },

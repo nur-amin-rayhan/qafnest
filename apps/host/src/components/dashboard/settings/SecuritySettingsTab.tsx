@@ -275,6 +275,29 @@ export function SecuritySettingsTab({
         onSignOutOtherSessions={onSignOutOtherSessions}
         t={t}
       />
+
+      {/* 4. Official YouTube Channel OAuth Integration Card */}
+      <div className="rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-[#111019] p-6 shadow-sm">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="space-y-1">
+            <h3 className="text-sm font-black text-slate-900 dark:text-white">
+              {t("YouTube Video Tour Channel (OAuth 2.0)", "ربط قناة يوتيوب لجولات الفيديو (OAuth 2.0)")}
+            </h3>
+            <p className="text-xs text-slate-500 dark:text-slate-400 font-medium">
+              {t(
+                "Authorize QafNest's official YouTube upload integration to publish property walkthrough videos.",
+                "تفويض ربط قناة قاف نست الرسمية على يوتيوب لرفع فيديوهات جولات العقارات."
+              )}
+            </p>
+          </div>
+          <a
+            href="/api/auth/youtube/connect?start=1"
+            className="inline-flex items-center justify-center rounded-xl bg-[#4F2396] px-4 py-2.5 text-xs font-black text-white shadow-sm hover:bg-[#3B1973] transition shrink-0"
+          >
+            {t("Connect with Google OAuth", "الربط عبر Google OAuth")}
+          </a>
+        </div>
+      </div>
     </div>
   );
 }

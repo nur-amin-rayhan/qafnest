@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { checkRateLimit } from "@qafnest/shared/rateLimiter";
+import { checkDistributedRateLimit } from "@qafnest/shared/rateLimiter";
 import {
   extractClientIp,
   normalizeDeviceId,
@@ -32,7 +32,7 @@ export async function POST(request: Request) {
     console.warn("[authSignupGuard] Blocklist check warning:", err);
   }
 
-  const rl = checkRateLimit(`signup-guard:${clientIp}`, 20, 15 * 60_000);
+  const rl = await checkDistributedRateLimit(`signup-guard:${clientIp}`, 20, 15 * 60_000);
   if (!rl.allowed) {
     return NextResponse.json(
       { allowed: false, code: "rate_limited", message: "Too many security checks. Please wait." },
@@ -93,7 +93,7 @@ export async function POST(request: Request) {
     // 3. OTP-Specific Rate Limiting and Auto-IP Blocking
     if (body.mode === "otp" && body.phone) {
       // Max 4 OTP requests per 10 minutes per IP
-      const otpRl = checkRateLimit(`otp-flood:${clientIp}`, 4, 10 * 60_000);
+      const otpRl = await checkDistributedRateLimit(`otp-flood:${clientIp}`, 4, 10 * 60_000);
       if (!otpRl.allowed) {
         // Auto-block abusive IP
         blockIpAddress(

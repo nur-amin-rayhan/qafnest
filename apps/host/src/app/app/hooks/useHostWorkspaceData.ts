@@ -150,9 +150,27 @@ export function useHostWorkspaceData(userId: string | undefined, lang: "ar" | "e
         });
       }
 
-      if (Array.isArray(data.notifications)) {
-        setNotifications(data.notifications);
-      }
+      const portalNotifPromise = fetch("/api/host/notifications", {
+        headers,
+        cache: "no-store",
+      })
+        .then((r) => (r.ok ? r.json() : null))
+        .catch(() => null);
+
+      const portalNotifData = await portalNotifPromise;
+      const portalMapped: HostNotification[] = Array.isArray(portalNotifData?.items)
+        ? portalNotifData.items.map((item: any) => ({
+            id: String(item.id),
+            event_type: item.eventType,
+            title: item.titleEn || item.titleAr || "Notification",
+            body: item.bodyEn || item.bodyAr || "",
+            is_read: Boolean(item.read),
+            created_at: item.createdAt || new Date().toISOString(),
+          }))
+        : [];
+
+      const dbNotifs: HostNotification[] = Array.isArray(data.notifications) ? data.notifications : [];
+      setNotifications([...portalMapped, ...dbNotifs]);
     } catch (err) {
       console.warn("Notice: Live host data sync fallback:", err);
     }
@@ -222,14 +240,24 @@ export function useHostWorkspaceData(userId: string | undefined, lang: "ar" | "e
       );
       try {
         const authHeaders = await getHostRequestHeaders(userId);
-        await fetch("/api/host/dashboard", {
-          method: "PATCH",
-          headers: {
-            "Content-Type": "application/json",
-            ...authHeaders,
-          },
-          body: JSON.stringify({ notificationId, hostId: userId }),
-        });
+        await Promise.all([
+          fetch("/api/host/dashboard", {
+            method: "PATCH",
+            headers: {
+              "Content-Type": "application/json",
+              ...authHeaders,
+            },
+            body: JSON.stringify({ notificationId, hostId: userId }),
+          }),
+          fetch("/api/host/notifications", {
+            method: "PATCH",
+            headers: {
+              "Content-Type": "application/json",
+              ...authHeaders,
+            },
+            body: JSON.stringify({ id: notificationId }),
+          }),
+        ]);
       } catch {}
     },
     [userId]
@@ -238,14 +266,24 @@ export function useHostWorkspaceData(userId: string | undefined, lang: "ar" | "e
   const handleMarkAllNotificationsRead = async () => {
     if (!userId) return;
     const authHeaders = await getHostRequestHeaders(userId);
-    await fetch("/api/host/dashboard", {
-      method: "PATCH",
-      headers: {
-        "Content-Type": "application/json",
-        ...authHeaders,
-      },
-      body: JSON.stringify({ markAllRead: true, hostId: userId }),
-    });
+    await Promise.all([
+      fetch("/api/host/dashboard", {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          ...authHeaders,
+        },
+        body: JSON.stringify({ markAllRead: true, hostId: userId }),
+      }),
+      fetch("/api/host/notifications", {
+        method: "PATCH",
+        headers: {
+          "Content-Type": "application/json",
+          ...authHeaders,
+        },
+        body: JSON.stringify({ markAll: true }),
+      }),
+    ]);
     setNotifications((prev) => prev.map((n) => ({ ...n, is_read: true })));
   };
 

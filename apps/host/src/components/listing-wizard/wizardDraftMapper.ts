@@ -128,6 +128,7 @@ export function mapPropertyToWizardDraft(
     bathroomAmenities: matchedBathroomAmenities,
     propertyAmenities: matchGroup(propertyAmenityIds),
     propertyFeatures: matchGroup(propertyFeatureIds),
+    videos: Array.isArray(p.videos) ? p.videos.filter((v: unknown): v is string => typeof v === "string" && Boolean(v.trim())) : [],
   };
 
   const photos = Array.isArray(p.images)

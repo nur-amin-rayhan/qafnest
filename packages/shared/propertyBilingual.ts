@@ -50,7 +50,7 @@ export function isMissingBilingualColumnError(error: unknown): boolean {
 export function stripBilingualColumns<T extends Record<string, unknown>>(payload: T): Record<string, unknown> {
   const cleaned: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(payload)) {
-    if (!ALL_META_COLUMN_SET.has(key)) {
+    if (!ALL_META_COLUMN_SET.has(key) && key !== "videos") {
       cleaned[key] = value;
     }
   }
@@ -102,6 +102,16 @@ export interface ExternalHostMeta {
   reviewed_at: string;
   reviewed_by: string;
   bilingual?: BilingualPropertyMeta;
+  videos?: string[];
+}
+
+function normalizeVideosArray(input: unknown): string[] | undefined {
+  if (!Array.isArray(input)) return undefined;
+  const cleaned = input
+    .filter((v): v is string => typeof v === "string")
+    .map((v) => v.trim())
+    .filter(Boolean);
+  return cleaned.length > 0 ? cleaned : undefined;
 }
 
 function normalizeBilingualMeta(input: unknown): BilingualPropertyMeta | undefined {
@@ -172,6 +182,7 @@ export function parseExternalHostMeta(externalHostId: unknown): ExternalHostMeta
         result.reviewed_by = parsed.reviewed_by.trim();
       }
       result.bilingual = normalizeBilingualMeta(parsed.bilingual);
+      result.videos = normalizeVideosArray(parsed.videos);
       return result;
     } catch {
       // Fallback to legacy plain text string
@@ -191,6 +202,7 @@ export function serializeExternalHostMeta(options: {
   baseRaw?: unknown;
   review?: ExternalHostReviewMeta | null;
   bilingual?: BilingualPropertyMeta | null;
+  videos?: string[] | null;
 }): string | null {
   const base = parseExternalHostMeta(options.baseRaw);
   const nextObj: Record<string, unknown> = {};
@@ -228,6 +240,16 @@ export function serializeExternalHostMeta(options: {
     nextObj.bilingual = nextBilingual;
   }
 
+  const nextVideos =
+    options.videos === null
+      ? undefined
+      : options.videos !== undefined
+        ? normalizeVideosArray(options.videos)
+        : base.videos;
+  if (nextVideos && nextVideos.length > 0) {
+    nextObj.videos = nextVideos;
+  }
+
   return Object.keys(nextObj).length > 0 ? JSON.stringify(nextObj) : null;
 }
 
@@ -242,17 +264,24 @@ export function extractExtendedLocationToExternalMeta<T extends Record<string, u
 ): Record<string, unknown> {
   const cleaned: Record<string, unknown> = {};
   for (const [key, value] of Object.entries(payload)) {
-    if (!EXTENDED_META_COLUMN_SET.has(key)) {
+    if (!EXTENDED_META_COLUMN_SET.has(key) && key !== "videos") {
       cleaned[key] = value;
     }
   }
   const extendedMeta = normalizeExtendedMetaOnly(payload);
+  const explicitVideos =
+    "videos" in payload
+      ? Array.isArray(payload.videos)
+        ? normalizeVideosArray(payload.videos) ?? null
+        : null
+      : undefined;
   const serializedMeta = serializeExternalHostMeta({
     baseRaw: options?.existingExternalHostId ?? payload.external_host_id,
     review: options?.clearReview ? null : undefined,
     bilingual: extendedMeta ?? undefined,
+    videos: explicitVideos,
   });
-  if (serializedMeta !== null || options?.clearReview) {
+  if (serializedMeta !== null || options?.clearReview || explicitVideos === null) {
     cleaned.external_host_id = serializedMeta;
   }
   return cleaned;
@@ -275,10 +304,17 @@ export function stripBilingualColumnsWithFallback<T extends Record<string, unkno
     ...(baseExtended || {}),
     ...payload,
   });
+  const explicitVideos =
+    "videos" in payload
+      ? Array.isArray(payload.videos)
+        ? normalizeVideosArray(payload.videos) ?? null
+        : null
+      : undefined;
   const serializedMeta = serializeExternalHostMeta({
     baseRaw: options?.existingExternalHostId ?? payload.external_host_id,
     review: options?.clearReview ? null : undefined,
     bilingual: bilingualMeta ?? null,
+    videos: explicitVideos,
   });
   cleaned.external_host_id = serializedMeta;
   return cleaned;
@@ -290,7 +326,7 @@ export function stripBilingualColumnsWithFallback<T extends Record<string, unkno
  */
 export function extractBilingualPropertyFields<T extends Record<string, unknown>>(
   row: T
-): T & Partial<Record<BilingualPropertyColumn, string | null>> {
+): T & Partial<Record<BilingualPropertyColumn, string | null>> & { videos?: string[] } {
   const meta = parseExternalHostMeta(row.external_host_id);
   const enriched: Record<string, unknown> = { ...row };
   for (const col of ALL_PROPERTY_META_COLUMNS) {
@@ -303,5 +339,11 @@ export function extractBilingualPropertyFields<T extends Record<string, unknown>
       enriched[col] = null;
     }
   }
-  return enriched as T & Partial<Record<BilingualPropertyColumn, string | null>>;
+  const nativeVideos = normalizeVideosArray(row.videos);
+  if (nativeVideos && nativeVideos.length > 0) {
+    enriched.videos = nativeVideos;
+  } else if (meta.videos && meta.videos.length > 0) {
+    enriched.videos = meta.videos;
+  }
+  return enriched as T & Partial<Record<BilingualPropertyColumn, string | null>> & { videos?: string[] };
 }

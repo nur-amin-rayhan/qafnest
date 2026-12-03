@@ -11,7 +11,9 @@ import {
   Sparkles,
   DollarSign,
   Loader2,
+  Send,
 } from "lucide-react";
+import { getHostRequestHeaders } from "@/lib/hostPropertyActions";
 import type { HostNotificationSettings, BaseTabProps } from "./types";
 
 interface NotificationPreferencesTabProps extends BaseTabProps {
@@ -27,6 +29,11 @@ export function NotificationPreferencesTab({
   isSaving,
 }: NotificationPreferencesTabProps) {
   const [form, setForm] = useState<HostNotificationSettings>(notifications);
+  const [testing, setTesting] = useState(false);
+  const [testResult, setTestResult] = useState<{
+    message: string;
+    delivery?: Record<string, string>;
+  } | null>(null);
 
   const toggle = async (key: keyof HostNotificationSettings) => {
     const nextVal = !form[key];
@@ -34,10 +41,83 @@ export function NotificationPreferencesTab({
     if (key === "pushAlerts" && nextVal) {
       try {
         const { requestPushNotificationToken } = await import("@/lib/firebase/messaging");
-        await requestPushNotificationToken();
+        const token = await requestPushNotificationToken();
+        if (token) {
+          const authHeaders = await getHostRequestHeaders();
+          await fetch("/api/host/notifications", {
+            method: "POST",
+            headers: { "Content-Type": "application/json", ...authHeaders },
+            body: JSON.stringify({ action: "register_token", token }),
+          });
+        }
       } catch (err) {
-        console.warn("[Host Push] Failed to request token:", err);
+        console.warn("[Host Push] Failed to request/register token:", err);
       }
+    }
+  };
+
+  const handleSendTest = async () => {
+    setTesting(true);
+    setTestResult(null);
+    try {
+      await onSave(form);
+      if (form.pushAlerts) {
+        try {
+          const { requestPushNotificationToken } = await import("@/lib/firebase/messaging");
+          const token = await requestPushNotificationToken();
+          if (token) {
+            const regHeaders = await getHostRequestHeaders();
+            await fetch("/api/host/notifications", {
+              method: "POST",
+              headers: { "Content-Type": "application/json", ...regHeaders },
+              body: JSON.stringify({ action: "register_token", token }),
+            });
+          }
+        } catch {}
+      }
+      const authHeaders = await getHostRequestHeaders();
+      const res = await fetch("/api/host/notifications", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", ...authHeaders },
+        body: JSON.stringify({ action: "test" }),
+      });
+      const json = (await res.json()) as {
+        success?: boolean;
+        item?: { delivery?: Record<string, string> };
+      };
+      if (res.ok && json.success) {
+        if (
+          form.pushAlerts &&
+          typeof window !== "undefined" &&
+          "Notification" in window &&
+          Notification.permission === "granted"
+        ) {
+          new Notification(
+            lang === "ar" ? "اختبار إشعارات المضيف · قاف نست" : "Host Notification Test · QafNest",
+            {
+              body:
+                lang === "ar"
+                  ? "قنوات التنبيه الخاصة بحسابك متصلة وتعمل بنجاح."
+                  : "Your Host alert channels are connected and working.",
+              icon: "/favicon.ico",
+            }
+          );
+        }
+        setTestResult({
+          message: t("Test notification dispatched!", "تم إرسال الإشعار التجريبي بنجاح!"),
+          delivery: json.item?.delivery,
+        });
+      } else {
+        setTestResult({
+          message: t("Could not dispatch test notification.", "تعذر إرسال الإشعار التجريبي."),
+        });
+      }
+    } catch {
+      setTestResult({
+        message: t("Network error while testing notifications.", "حدث خطأ أثناء اختبار الإشعارات."),
+      });
+    } finally {
+      setTesting(false);
     }
   };
 
@@ -220,7 +300,39 @@ export function NotificationPreferencesTab({
         </div>
 
         {/* 3. Action Footer */}
-        <div className="mt-8 flex items-center justify-end border-t border-slate-100 dark:border-slate-800 pt-5">
+        {testResult && (
+          <div className="mt-6 rounded-xl border border-violet-200 dark:border-violet-800/60 bg-violet-50/70 dark:bg-violet-950/30 p-3.5 text-xs space-y-2">
+            <p className="font-bold text-[#4F2396] dark:text-violet-300">{testResult.message}</p>
+            {testResult.delivery && (
+              <div className="flex flex-wrap gap-2">
+                {Object.entries(testResult.delivery).map(([channel, status]) => (
+                  <span
+                    key={channel}
+                    className={`px-2 py-0.5 rounded-md font-semibold text-[11px] ${
+                      status === "sent"
+                        ? "bg-emerald-100 text-emerald-800 dark:bg-emerald-950/60 dark:text-emerald-300"
+                        : "bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300"
+                    }`}
+                  >
+                    {channel}: {status}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+        )}
+
+        <div className="mt-8 flex flex-wrap items-center justify-end gap-3 border-t border-slate-100 dark:border-slate-800 pt-5">
+          <button
+            type="button"
+            disabled={testing || isSaving}
+            onClick={handleSendTest}
+            className="inline-flex items-center justify-center gap-2 rounded-2xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 px-5 py-3.5 text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 transition cursor-pointer disabled:opacity-50"
+          >
+            {testing ? <Loader2 size={15} className="animate-spin" /> : <Send size={15} />}
+            <span>{t("Send Test Alert", "إرسال تنبيه تجريبي")}</span>
+          </button>
+
           <button
             type="submit"
             disabled={isSaving}

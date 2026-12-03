@@ -12,6 +12,7 @@ import { ECOSYSTEM_URLS } from "@qafnest/shared";
 import { getNavMenuItems, NavMenuItem } from "./navbar/navConstants";
 import NavUserDropdown from "./navbar/NavUserDropdown";
 import NavMobileMenu from "./navbar/NavMobileMenu";
+import GuestNotificationBell from "./GuestNotificationBell";
 
 export default function Navbar() {
   const {
@@ -238,6 +239,7 @@ export default function Navbar() {
           </button>
 
           {/* User Profile or Sign In */}
+          {mounted && user && <GuestNotificationBell />}
           {mounted && user ? (
             <NavUserDropdown
               accountName={accountName}

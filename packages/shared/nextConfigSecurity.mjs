@@ -12,6 +12,7 @@ const BASE_IMAGE_PATTERNS = [
   { protocol: "https", hostname: "img.mpay.samsung.com" },
   { protocol: "https", hostname: "api.qrserver.com" },
   { protocol: "https", hostname: "tile.openstreetmap.org" },
+  { protocol: "https", hostname: "i.ytimg.com" },
   { protocol: "https", hostname: "qafnest.com" },
   { protocol: "https", hostname: "*.qafnest.com" },
 ];
@@ -86,7 +87,7 @@ export function buildContentSecurityPolicy(nonce = "") {
     "font-src 'self' data: https://fonts.gstatic.com",
     "img-src 'self' data: blob: https:" + (isProd ? "" : " http://localhost:* http://127.0.0.1:*"),
     `connect-src 'self' https://*.supabase.co wss://*.supabase.co${customSupabaseOrigin}${customSupabaseWs} https://*.googleapis.com https://identitytoolkit.googleapis.com https://securetoken.googleapis.com https://*.google.com https://accounts.google.com https://www.googletagmanager.com https://www.google-analytics.com https://*.firebaseio.com wss://*.firebaseio.com https://*.firebaseapp.com https://challenges.cloudflare.com https://*.myfatoorah.com https://api.myfatoorah.com https://apitest.myfatoorah.com https://nominatim.openstreetmap.org https://photon.komoot.io https://geocode.arcgis.com https://tile.openstreetmap.org${devConnect}`,
-    "frame-src 'self' https://challenges.cloudflare.com https://www.google.com https://maps.google.com https://accounts.google.com https://*.firebaseapp.com https://*.myfatoorah.com",
+    "frame-src 'self' https://challenges.cloudflare.com https://www.google.com https://maps.google.com https://accounts.google.com https://*.firebaseapp.com https://*.myfatoorah.com https://www.youtube-nocookie.com https://www.youtube.com",
     "worker-src 'self' blob:",
     "form-action 'self' https://*.myfatoorah.com",
     "object-src 'none'",

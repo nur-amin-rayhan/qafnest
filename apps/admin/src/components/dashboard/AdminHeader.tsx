@@ -102,6 +102,9 @@ export default function AdminHeader({
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [notificationsOpen, setNotificationsOpen] = useState(false);
   const [readIds, setReadIds] = useState<string[]>([]);
+  const [portalNotifs, setPortalNotifs] = useState<
+    Array<{ id: string; titleEn: string; titleAr: string; bodyEn: string; bodyAr: string; read: boolean; url: string }>
+  >([]);
   const [mobileSearchOpen, setMobileSearchOpen] = useState(false);
   const [submittingSearch, setSubmittingSearch] = useState(false);
   const searchContainerRef = useRef<HTMLDivElement>(null);
@@ -118,6 +121,20 @@ export default function AdminHeader({
     } catch {
       // Ignore storage restrictions
     }
+
+    const loadAdminNotifs = async () => {
+      try {
+        const res = await fetch("/api/admin/notifications", { cache: "no-store" });
+        if (!res.ok) return;
+        const data = await res.json();
+        if (Array.isArray(data?.items)) {
+          setPortalNotifs(data.items);
+        }
+      } catch {}
+    };
+    void loadAdminNotifs();
+    const timer = window.setInterval(() => void loadAdminNotifs(), 30_000);
+    return () => window.clearInterval(timer);
   }, []);
 
   // Close search/notification dropdowns on outside click or Escape key
@@ -206,6 +223,27 @@ export default function AdminHeader({
 
   const notifications = useMemo<AdminNotificationItem[]>(() => {
     const list: AdminNotificationItem[] = [];
+
+    // 0. Live Portal Push / Event Notifications
+    for (const item of portalNotifs.slice(0, 6)) {
+      list.push({
+        id: item.id,
+        kind: "booking",
+        title: lang === "ar" ? item.titleAr : item.titleEn,
+        subtitle: lang === "ar" ? item.bodyAr : item.bodyEn,
+        badge: t("Live Alert", "تنبيه مباشر"),
+        tone: "emerald",
+        icon: "notifications",
+        onSelect: () => {
+          void fetch("/api/admin/notifications", {
+            method: "PATCH",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ id: item.id }),
+          }).catch(() => {});
+          onNavigateTab?.("bookings-and-reservations");
+        },
+      });
+    }
 
     // 1. Overdue & Urgent 24h Host Payouts
     for (const p of urgentPayoutQueue.slice(0, 4)) {
@@ -338,13 +376,18 @@ export default function AdminHeader({
     }
 
     return list;
-  }, [urgentPayoutQueue, deletionRequests, properties, bookings, lang, t, onNavigateTab, onSelectProperty, onSelectBooking, onOpenNotificationTarget]);
+  }, [portalNotifs, urgentPayoutQueue, deletionRequests, properties, bookings, lang, t, onNavigateTab, onSelectProperty, onSelectBooking, onOpenNotificationTarget]);
 
   const unreadCount = notifications.filter((n) => !readIds.includes(n.id)).length;
 
   const markAllNotificationsRead = () => {
     const merged = Array.from(new Set([...readIds, ...notifications.map((n) => n.id)]));
     persistReadIds(merged);
+    void fetch("/api/admin/notifications", {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ markAll: true }),
+    }).catch(() => {});
   };
 
   const handleSearchSubmit = (e: React.FormEvent) => {

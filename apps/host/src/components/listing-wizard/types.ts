@@ -55,6 +55,7 @@ export interface WizardDraft {
   bathroomAmenities: string[];
   propertyAmenities: string[];
   propertyFeatures: string[];
+  videos: string[];
   description: string;
   descriptionAr: string;
   step: number;
@@ -99,6 +100,7 @@ export const INITIAL_DRAFT: WizardDraft = {
   bathroomAmenities: [],
   propertyAmenities: [],
   propertyFeatures: [],
+  videos: [],
   description: "",
   descriptionAr: "",
   step: 0,

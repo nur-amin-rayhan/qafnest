@@ -4,6 +4,7 @@ import type { calculatePricingBreakdown } from "@/lib/services/pricing";
 import { persistBookingToDatabase } from "@/lib/services/checkoutHelpers";
 import { recordCouponUsage } from "@/lib/services/couponService";
 import { dispatchBookingZatcaInvoice } from "@/lib/services/zatcaReportingHelper";
+import { notifyBookingConfirmed } from "./checkoutNotifications";
 import { getFirebaseGuestProfile } from "@/lib/services/firebaseGuestProfileStore";
 import { DEFAULT_SAUDI_IDENTITY_CONFIG } from "@qafnest/shared/saudiIdentityConfig";
 import {
@@ -273,6 +274,18 @@ export async function executeDirectWalletCheckout(params: {
     buyerName: params.guestName || "Valued Guest Customer",
     propertyTitle: params.propTitle || "Vacation Rental Accommodation",
     paymentMethod: "wallet",
+  });
+
+  void notifyBookingConfirmed({
+    dbClient: params.dbClient,
+    bookingRef: params.bookingRef,
+    propertyId: params.resolvedDbPropertyId,
+    propertyTitle: params.propTitle,
+    guestUserId: params.effectiveUserId,
+    guestName: params.guestName,
+    checkIn: params.checkIn,
+    checkOut: params.checkOut,
+    totalPrice: params.totalPrice,
   });
 
   return NextResponse.json({

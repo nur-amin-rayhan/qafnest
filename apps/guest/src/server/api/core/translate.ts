@@ -1,13 +1,13 @@
 import { NextResponse } from "next/server";
 import { translateText, isArabicText } from "@/lib/services/translationService";
-import { checkRateLimit } from "@qafnest/shared/rateLimiter";
+import { checkDistributedRateLimit } from "@qafnest/shared/rateLimiter";
 import { extractClientIp } from "@qafnest/shared/signupSecurityStore";
 
 const MAX_TRANSLATE_CHARS = 5000;
 
 export async function POST(request: Request) {
   const clientIp = extractClientIp(request);
-  const rl = checkRateLimit(`translate:${clientIp}`, 30, 60_000);
+  const rl = await checkDistributedRateLimit(`translate:${clientIp}`, 30, 60_000);
   if (!rl.allowed) {
     return NextResponse.json(
       { error: "Too many translation requests. Please slow down." },

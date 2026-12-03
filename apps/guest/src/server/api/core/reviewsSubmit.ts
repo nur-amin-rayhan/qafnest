@@ -284,6 +284,47 @@ export async function POST(request: Request) {
       console.warn("Notice: Could not update aggregate property rating:", aggErr);
     }
 
+    void (async () => {
+      try {
+        const { dispatchPortalNotification } = await import("@qafnest/shared/notificationDispatcher");
+        const { data: propRow } = await adminClient
+          .from("properties")
+          .select("host_id, title")
+          .eq("id", resolvedPropertyId)
+          .maybeSingle();
+        const hostId = propRow?.host_id ? String(propRow.host_id) : "";
+        const propTitle = propRow?.title ? String(propRow.title) : "Property";
+
+        const tasks: Array<Promise<unknown>> = [
+          dispatchPortalNotification({
+            portal: "admin",
+            userId: "all",
+            eventType: "review",
+            titleEn: `New Guest Review (${rating}/5)`,
+            titleAr: `تقييم جديد من ضيف (${rating}/5)`,
+            bodyEn: `A guest submitted a ${rating}-star review for ${propTitle}.`,
+            bodyAr: `أضاف ضيف تقييماً بدرجة ${rating} نجوم لعقار ${propTitle}.`,
+            url: "/reviews",
+          }),
+        ];
+        if (hostId) {
+          tasks.push(
+            dispatchPortalNotification({
+              portal: "host",
+              userId: hostId,
+              eventType: "review",
+              titleEn: `New ${rating}★ Guest Review`,
+              titleAr: `تقييم جديد (${rating}★) من ضيف`,
+              bodyEn: `A guest rated ${propTitle} ${rating}/5. Tap to read and reply.`,
+              bodyAr: `قيّم أحد الضيوف عقارك ${propTitle} بـ ${rating}/5. اضغط لقراءة التقييم والرد.`,
+              url: "/en/app/reviews",
+            })
+          );
+        }
+        await Promise.all(tasks);
+      } catch {}
+    })();
+
     return NextResponse.json({ success: true, reviewId: insertedReview?.id }, { status: 201 });
   } catch (error) {
     console.error("Review submission exception:", error);

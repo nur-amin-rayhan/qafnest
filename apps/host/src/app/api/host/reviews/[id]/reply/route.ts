@@ -111,6 +111,27 @@ export async function POST(
       return NextResponse.json({ code: "update_failed", message: "Failed to save review reply." }, { status: 500 });
     }
 
+    const guestTargetId =
+      (updated as { guest_id?: string | null; auth_subject?: string | null } | null)?.guest_id ||
+      (updated as { guest_id?: string | null; auth_subject?: string | null } | null)?.auth_subject;
+    if (guestTargetId) {
+      void (async () => {
+        try {
+          const { dispatchPortalNotification } = await import("@qafnest/shared/notificationDispatcher");
+          await dispatchPortalNotification({
+            portal: "guest",
+            userId: String(guestTargetId),
+            eventType: "review_reply",
+            titleEn: "Host Replied to Your Review",
+            titleAr: "رد المضيف على تقييمك",
+            bodyEn: replyText,
+            bodyAr: replyText,
+            url: "/en/my-bookings",
+          });
+        } catch {}
+      })();
+    }
+
     return NextResponse.json({
       success: true,
       review: updated,

@@ -1,3 +1,5 @@
+import { getRedisClient } from "./redisClient";
+
 /**
  * Bounded sliding-window in-memory rate limiter for API abuse prevention.
  */
@@ -47,4 +49,32 @@ export function checkRateLimit(
     remaining: Math.max(0, limit - existing.count),
     retryAfterSeconds: Math.max(1, Math.ceil((existing.resetAt - now) / 1000)),
   };
+}
+
+export async function checkDistributedRateLimit(
+  key: string,
+  limit: number,
+  windowMs: number
+): Promise<{ allowed: boolean; remaining: number; retryAfterSeconds: number }> {
+  const client = getRedisClient();
+  if (!client) {
+    return checkRateLimit(key, limit, windowMs);
+  }
+
+  try {
+    const redisKey = `qafnest:rl:${key}`;
+    const count = await client.incr(redisKey);
+    if (count === 1) {
+      await client.pexpire(redisKey, Math.max(1000, windowMs));
+    }
+    const pttl = await client.pttl(redisKey);
+    const retryAfterSeconds = Math.max(1, Math.ceil((pttl > 0 ? pttl : windowMs) / 1000));
+    return {
+      allowed: count <= limit,
+      remaining: Math.max(0, limit - count),
+      retryAfterSeconds,
+    };
+  } catch {
+    return checkRateLimit(key, limit, windowMs);
+  }
 }

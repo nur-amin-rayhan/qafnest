@@ -7,6 +7,7 @@ import { StepDescriptionForm } from "./photos/StepDescriptionForm";
 import { FeaturedCoverPhotoCard } from "./photos/FeaturedCoverPhotoCard";
 import { PhotoGalleryGrid } from "./photos/PhotoGalleryGrid";
 import { PhotoRequirementsChecklist } from "./photos/PhotoRequirementsChecklist";
+import { PropertyVideoUploadSection } from "./photos/PropertyVideoUploadSection";
 
 interface StepPhotosDescriptionProps {
   step: number;
@@ -147,6 +148,14 @@ export function StepPhotosDescription({
           movePhoto={movePhoto}
           removePhoto={removePhoto}
           handleAddPhotos={handleAddPhotos}
+          t={t}
+        />
+
+        {/* 2B. PROPERTY VIDEO TOUR (YOUTUBE AUTO-UPLOAD / IN-APP PLAYBACK) */}
+        <PropertyVideoUploadSection
+          videos={draft.videos || []}
+          propertyTitle={draft.title || draft.titleAr || ""}
+          onChangeVideos={(nextVideos) => updateDraft("videos", nextVideos)}
           t={t}
         />
 

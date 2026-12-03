@@ -39,6 +39,8 @@ packages/shared/data/signup-security.json
 packages/shared/data/portal-accounts.json
 packages/shared/data/firebase-guest-profiles.json
 packages/shared/data/host-settings.json
+packages/shared/data/notifications-store.json
+.tmp.driveupload/
 
 # vercel
 .vercel

@@ -4,12 +4,12 @@ import {
   persistContactInquiriesStore,
   submitContactInquiry,
 } from "@qafnest/shared/contactInquiriesStore";
-import { checkRateLimit } from "@qafnest/shared/rateLimiter";
+import { checkDistributedRateLimit } from "@qafnest/shared/rateLimiter";
 import { extractClientIp } from "@qafnest/shared/signupSecurityStore";
 
 export async function POST(request: NextRequest) {
   const clientIp = extractClientIp(request);
-  const rl = checkRateLimit(`host-contact:${clientIp}`, 5, 15 * 60_000);
+  const rl = await checkDistributedRateLimit(`host-contact:${clientIp}`, 5, 15 * 60_000);
   if (!rl.allowed) {
     return NextResponse.json(
       {

@@ -352,7 +352,7 @@ export async function PATCH(request: NextRequest) {
     .from("properties")
     .update(updatePayload)
     .eq("id", body.id)
-    .select("id, status, is_approved, external_host_id")
+    .select("id, title, host_id, status, is_approved, external_host_id")
     .single();
 
   if (error) {
@@ -361,6 +361,41 @@ export async function PATCH(request: NextRequest) {
       { code: "property_status_update_failed", message: "Failed to update property status." },
       { status: 500 }
     );
+  }
+
+  if (data?.host_id && (body.status === "approved" || body.status === "rejected")) {
+    void (async () => {
+      try {
+        const { dispatchPortalNotification } = await import("@qafnest/shared/notificationDispatcher");
+        const hostId = String(data.host_id);
+        let hostEmail: string | null = null;
+        let hostPhone: string | null = null;
+        if (/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(hostId)) {
+          const { data: userRes } = await supabase.auth.admin.getUserById(hostId);
+          hostEmail = userRes?.user?.email || null;
+          hostPhone = userRes?.user?.phone || null;
+        }
+        const propTitle = String(data.title || "Property");
+        const isApproved = body.status === "approved";
+
+        await dispatchPortalNotification({
+          portal: "host",
+          userId: hostId,
+          eventType: "admin_alert",
+          titleEn: isApproved ? `Listing Approved & Live · ${propTitle}` : `Listing Review Update · ${propTitle}`,
+          titleAr: isApproved ? `تمت الموافقة على العقار · ${propTitle}` : `تحديث مراجعة العقار · ${propTitle}`,
+          bodyEn: isApproved
+            ? `Congratulations! "${propTitle}" is approved and live for guest bookings.`
+            : `Your listing "${propTitle}" requires revisions: ${feedbackText || "Please check compliance details."}`,
+          bodyAr: isApproved
+            ? `تهانينا! تمت الموافقة على "${propTitle}" وأصبح متاحاً للحجز الآن.`
+            : `يتطلب عقارك "${propTitle}" تعديلات: ${feedbackText || "يرجى مراجعة بيانات الترخيص."}`,
+          url: "/en/app/properties",
+          recipientEmail: hostEmail,
+          recipientPhone: hostPhone,
+        });
+      } catch {}
+    })();
   }
 
   const { admin_feedback, rejection_reason, reviewed_at, reviewed_by } = parseExternalHostMeta(

@@ -242,6 +242,7 @@ export async function PUT(
       living_rooms_count: body.living_rooms_count !== undefined && body.living_rooms_count !== null ? Number(body.living_rooms_count) : 0,
       area_sqm: body.area_sqm !== undefined && body.area_sqm !== null ? Number(body.area_sqm) : 0,
       images: Array.isArray(body.images) ? body.images : [],
+      ...(Array.isArray(body.videos) ? { videos: body.videos } : {}),
       features: Array.isArray(body.features) ? body.features : [],
       has_pool: Boolean(body.has_pool),
       self_checkin: Boolean(body.self_checkin),

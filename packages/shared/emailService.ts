@@ -267,3 +267,163 @@ export function buildInquiryAutoReplyHtml(params: {
 </html>
   `.trim();
 }
+
+export function buildPortalNotificationEmailHtml(params: {
+  portal: "guest" | "host" | "admin";
+  eventType: string;
+  titleEn: string;
+  titleAr: string;
+  bodyEn: string;
+  bodyAr: string;
+  actionUrl: string;
+}): string {
+  const portalLabel =
+    params.portal === "host"
+      ? "Host Partner Portal"
+      : params.portal === "admin"
+      ? "Admin Operations"
+      : "Guest Portal";
+
+  const eventLabelMap: Record<string, string> = {
+    new_booking: "Booking Confirmation",
+    booking_cancelled: "Booking Cancellation",
+    guest_message: "Guest Message",
+    payout: "Payout Update",
+    review: "Guest Review",
+    review_reply: "Host Reply",
+    admin_alert: "Platform Alert",
+    system_test: "System Verification",
+  };
+  const eventBadge = eventLabelMap[params.eventType] || "Notification";
+
+  const ctaLabelMap: Record<string, string> = {
+    new_booking: "View Booking · عرض الحجز",
+    booking_cancelled: "View Booking Status · عرض حالة الحجز",
+    review: "View Review · عرض التقييم",
+    review_reply: "View Reply · عرض الرد",
+    admin_alert:
+      params.portal === "admin"
+        ? "Review in Admin · مراجعة في لوحة الإدارة"
+        : "Manage Listing · إدارة العقار",
+  };
+  const ctaLabel = ctaLabelMap[params.eventType] || "Open QafNest · فتح قاف نست";
+
+  const guestSiteUrl = (
+    process.env.NEXT_PUBLIC_GUEST_URL ||
+    process.env.NEXT_PUBLIC_APP_URL ||
+    "https://www.qafnest.com"
+  ).replace(/\/$/, "");
+
+  const formatRtlWithLtrTokens = (text: string) =>
+    escapeHtml(text).replace(
+      /(\d{4}-\d{2}-\d{2}(?:\s*[–-]\s*\d{4}-\d{2}-\d{2})?|#[A-Za-z0-9_-]+)/g,
+      '<span dir="ltr" style="unicode-bidi:isolate;display:inline-block;">$1</span>'
+    );
+
+  return `
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>${escapeHtml(params.titleEn)} | ${escapeHtml(params.titleAr)}</title>
+</head>
+<body style="margin:0;padding:0;background-color:#f8fafc;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;color:#1e293b;">
+  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background-color:#f8fafc;padding:36px 16px;">
+    <tr>
+      <td align="center">
+        <table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="max-width:600px;background-color:#ffffff;border:1px solid #e2e8f0;border-radius:16px;overflow:hidden;box-shadow:0 4px 12px rgba(15,23,42,0.05);">
+
+          <!-- Brand Header -->
+          <tr>
+            <td style="background-color:#3B1973;padding:24px 32px;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0">
+                <tr>
+                  <td style="font-size:24px;font-weight:800;color:#ffffff;letter-spacing:-0.5px;">
+                    Qaf<span style="color:#c084fc;">Nest</span>
+                  </td>
+                  <td align="right">
+                    <span style="display:inline-block;background-color:rgba(255,255,255,0.14);color:#f3e8ff;font-size:11px;font-weight:700;letter-spacing:0.6px;text-transform:uppercase;padding:5px 10px;border-radius:999px;">
+                      ${escapeHtml(portalLabel)}
+                    </span>
+                  </td>
+                </tr>
+              </table>
+              <div style="margin-top:14px;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.8px;color:#e9d5ff;">
+                ${escapeHtml(eventBadge)}
+              </div>
+              <div style="margin-top:4px;font-size:20px;font-weight:700;line-height:1.35;color:#ffffff;">
+                ${escapeHtml(params.titleEn)}
+              </div>
+            </td>
+          </tr>
+
+          <!-- English Body -->
+          <tr>
+            <td style="padding:28px 32px 12px;">
+              <p style="margin:0;font-size:15px;line-height:1.65;color:#334155;">
+                ${escapeHtml(params.bodyEn)}
+              </p>
+            </td>
+          </tr>
+
+          <!-- Arabic RTL Card -->
+          <tr>
+            <td style="padding:10px 32px 24px;">
+              <table role="presentation" width="100%" cellspacing="0" cellpadding="0" dir="rtl" style="background-color:#faf5ff;border:1px solid #e9d5ff;border-right:4px solid #4F2396;border-radius:12px;">
+                <tr>
+                  <td style="padding:18px 20px;text-align:right;font-family:'Tajawal','IBM Plex Sans Arabic','Segoe UI',Arial,sans-serif;">
+                    <div style="font-size:16px;font-weight:700;color:#3b0764;margin:0 0 6px;">
+                      ${formatRtlWithLtrTokens(params.titleAr)}
+                    </div>
+                    <p style="margin:0;font-size:14px;line-height:1.7;color:#475569;">
+                      ${formatRtlWithLtrTokens(params.bodyAr)}
+                    </p>
+                  </td>
+                </tr>
+              </table>
+            </td>
+          </tr>
+
+          <!-- Primary CTA Button -->
+          <tr>
+            <td align="center" style="padding:4px 32px 28px;">
+              <table role="presentation" cellspacing="0" cellpadding="0">
+                <tr>
+                  <td align="center" style="background-color:#4F2396;border-radius:10px;">
+                    <a href="${escapeHtml(params.actionUrl)}" target="_blank" style="display:inline-block;padding:13px 28px;font-size:14px;font-weight:700;color:#ffffff;text-decoration:none;border-radius:10px;">
+                      ${escapeHtml(ctaLabel)}
+                    </a>
+                  </td>
+                </tr>
+              </table>
+              <div style="margin-top:12px;font-size:11px;color:#94a3b8;word-break:break-all;">
+                Direct link: <a href="${escapeHtml(params.actionUrl)}" target="_blank" style="color:#6d28d9;text-decoration:underline;">${escapeHtml(params.actionUrl)}</a>
+              </div>
+            </td>
+          </tr>
+
+          <!-- Support & Footer -->
+          <tr>
+            <td style="background-color:#f8fafc;border-top:1px solid #e2e8f0;padding:20px 32px;text-align:center;font-size:12px;color:#64748b;line-height:1.6;">
+              <div style="margin-bottom:8px;">
+                <a href="${escapeHtml(guestSiteUrl)}" target="_blank" style="color:#4F2396;text-decoration:none;font-weight:600;">QafNest.com</a>
+                &nbsp;&bull;&nbsp;
+                <a href="mailto:support@qafnest.com" style="color:#4F2396;text-decoration:none;font-weight:600;">support@qafnest.com</a>
+                &nbsp;&bull;&nbsp;
+                <a href="tel:+966576707709" style="color:#4F2396;text-decoration:none;font-weight:600;">+966 57 670 7709</a>
+              </div>
+              <div style="font-size:11px;color:#94a3b8;">
+                QafNest Technologies &bull; Riyadh &amp; Jeddah, Kingdom of Saudi Arabia
+              </div>
+            </td>
+          </tr>
+
+        </table>
+      </td>
+    </tr>
+  </table>
+</body>
+</html>
+  `.trim();
+}

@@ -14,6 +14,7 @@ import {
 import {
   dispatchBookingZatcaInvoice,
 } from "@/lib/services/zatcaReportingHelper";
+import { notifyBookingConfirmed } from "./checkoutNotifications";
 import {
   getBookingFinancialSnapshot,
   hydrateBookingFinancialsStore,
@@ -500,6 +501,19 @@ async function handleCallback(request: NextRequest) {
                 buyerName: invoiceData.CustomerName || "Valued Guest",
                 propertyTitle: resolvedPropTitle,
                 paymentMethod: paymentVerification.effectiveGatewayLabel,
+              });
+
+              void notifyBookingConfirmed({
+                dbClient,
+                bookingRef,
+                propertyId: bookingRecord.property_id,
+                propertyTitle: resolvedPropTitle,
+                guestUserId: bookingRecord.guest_id || bookingRecord.auth_subject,
+                guestName: invoiceData.CustomerName,
+                guestEmail: invoiceData.CustomerEmail,
+                checkIn: bookingRecord.check_in,
+                checkOut: bookingRecord.check_out,
+                totalPrice: paymentVerification.totalConfirmedAmount,
               });
 
               try {

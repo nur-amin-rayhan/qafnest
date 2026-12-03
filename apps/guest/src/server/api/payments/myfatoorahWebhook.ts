@@ -10,6 +10,7 @@ import {
   refundSettledWalletSplit,
 } from "@/lib/services/walletService";
 import { dispatchBookingZatcaInvoice } from "@/lib/services/zatcaReportingHelper";
+import { notifyBookingConfirmed } from "./checkoutNotifications";
 import {
   getBookingFinancialSnapshot,
   hydrateBookingFinancialsStore,
@@ -508,6 +509,19 @@ export async function POST(request: NextRequest) {
             buyerName: invoiceData.CustomerName || "Valued Guest",
             propertyTitle: resolvedPropTitle,
             paymentMethod: paymentVerification.effectiveGatewayLabel,
+          });
+
+          void notifyBookingConfirmed({
+            dbClient,
+            bookingRef: existingBooking.booking_reference || bookingRef,
+            propertyId: existingBooking.property_id,
+            propertyTitle: resolvedPropTitle,
+            guestUserId: existingBooking.guest_id || existingBooking.auth_subject,
+            guestName: invoiceData.CustomerName,
+            guestEmail: invoiceData.CustomerEmail,
+            checkIn: existingBooking.check_in,
+            checkOut: existingBooking.check_out,
+            totalPrice: paymentVerification.totalConfirmedAmount,
           });
         }
 

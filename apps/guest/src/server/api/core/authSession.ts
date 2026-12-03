@@ -141,7 +141,7 @@ export async function POST(request: NextRequest) {
       email,
       name,
     },
-    3600
+    86400
   );
 
   if (!signedToken) {
@@ -157,7 +157,7 @@ export async function POST(request: NextRequest) {
     sameSite: "lax",
     secure: process.env.NODE_ENV === "production",
     path: "/",
-    maxAge: 3600,
+    maxAge: 86400,
   });
   return response;
 }

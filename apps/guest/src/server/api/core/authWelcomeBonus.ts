@@ -6,7 +6,7 @@ import {
   getServerPlatformFeeConfig,
   hydratePlatformFeeConfig,
 } from "@qafnest/shared/platformFeeStore";
-import { checkRateLimit } from "@qafnest/shared/rateLimiter";
+import { checkDistributedRateLimit } from "@qafnest/shared/rateLimiter";
 import {
   extractClientIp,
   normalizeDeviceId,
@@ -19,7 +19,7 @@ import {
 
 export async function POST(request: Request) {
   const ip = extractClientIp(request);
-  const rl = checkRateLimit(`welcome:${ip}`, 10, 15 * 60_000);
+  const rl = await checkDistributedRateLimit(`welcome:${ip}`, 10, 15 * 60_000);
   if (!rl.allowed) {
     return NextResponse.json(
       { code: "rate_limited", message: "Too many requests." },

@@ -213,6 +213,62 @@ export async function POST(
     });
   } catch {}
 
+  void (async () => {
+    try {
+      const { dispatchPortalNotification } = await import("@qafnest/shared/notificationDispatcher");
+      const propTitle = Array.isArray(booking.properties)
+        ? booking.properties[0]?.title
+        : (booking.properties as { title?: string } | null)?.title;
+      const hostId = (booking as { host_id?: string | null }).host_id || "";
+      const guestUserId =
+        (booking as { guest_id?: string | null }).guest_id ||
+        (booking as { auth_subject?: string | null }).auth_subject ||
+        authUser.id;
+
+      const tasks: Array<Promise<unknown>> = [
+        dispatchPortalNotification({
+          portal: "guest",
+          userId: guestUserId,
+          eventType: "booking_cancelled",
+          titleEn: `Booking Cancelled · #${ref}`,
+          titleAr: `تم إلغاء الحجز · #${ref}`,
+          bodyEn: `Your reservation at ${propTitle || "Property"} has been cancelled.`,
+          bodyAr: `تم إلغاء حجزك في ${propTitle || "العقار"}.`,
+          url: "/en/my-bookings",
+          recipientEmail: authUser.email,
+          recipientPhone: authUser.phone,
+        }),
+        dispatchPortalNotification({
+          portal: "admin",
+          userId: "all",
+          eventType: "booking_cancelled",
+          titleEn: `Booking Cancelled · #${ref}`,
+          titleAr: `إلغاء حجز · #${ref}`,
+          bodyEn: `${propTitle || "Property"} · Refund ${quote.refundAmount} SAR.`,
+          bodyAr: `${propTitle || "العقار"} · مبلغ الاسترداد ${quote.refundAmount} ر.س.`,
+          url: "/bookings",
+        }),
+      ];
+
+      if (hostId) {
+        tasks.push(
+          dispatchPortalNotification({
+            portal: "host",
+            userId: hostId,
+            eventType: "booking_cancelled",
+            titleEn: `Reservation Cancelled · #${ref}`,
+            titleAr: `تم إلغاء حجز · #${ref}`,
+            bodyEn: `Booking #${ref} at ${propTitle || "your property"} was cancelled.`,
+            bodyAr: `تم إلغاء الحجز #${ref} في ${propTitle || "عقارك"}.`,
+            url: "/en/app/reservations",
+          })
+        );
+      }
+
+      await Promise.all(tasks);
+    } catch {}
+  })();
+
   return NextResponse.json({
     success: true,
     message: `Booking #${ref} has been cancelled successfully.`,

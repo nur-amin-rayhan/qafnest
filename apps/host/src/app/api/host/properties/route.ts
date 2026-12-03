@@ -48,6 +48,7 @@ const ALLOWED_PROPERTY_KEYS = [
   "bathrooms_count",
   "living_rooms_count",
   "images",
+  "videos",
   "features",
   "self_checkin",
   "has_pool",
@@ -201,6 +202,44 @@ export async function POST(request: NextRequest) {
       console.error("Property creation error in Supabase:", error);
       return NextResponse.json({ code: "property_insert_failed", message: "Failed to create property." }, { status: 500 });
     }
+
+    void (async () => {
+      try {
+        const { dispatchPortalNotification } = await import("@qafnest/shared/notificationDispatcher");
+        const adminEmail =
+          process.env.ADMIN_ALERT_EMAIL ||
+          process.env.ADMIN_EMAIL ||
+          process.env.RESEND_FROM_EMAIL ||
+          "support@qafnest.com";
+        const propTitle = data?.title || String(payload.title).trim();
+
+        await Promise.all([
+          dispatchPortalNotification({
+            portal: "host",
+            userId: authUser.id,
+            eventType: "admin_alert",
+            titleEn: `Listing Submitted for Review · ${propTitle}`,
+            titleAr: `تم إرسال العقار للمراجعة · ${propTitle}`,
+            bodyEn: `Your property "${propTitle}" has been submitted and is pending admin approval.`,
+            bodyAr: `تم استلام عقارك "${propTitle}" وهو الآن قيد المراجعة من فريق قاف نست.`,
+            url: "/en/app/properties",
+            recipientEmail: authUser.email,
+            recipientPhone: authUser.phone,
+          }),
+          dispatchPortalNotification({
+            portal: "admin",
+            userId: "all",
+            eventType: "admin_alert",
+            titleEn: `New Property Pending Approval · ${propTitle}`,
+            titleAr: `عقار جديد بانتظار الموافقة · ${propTitle}`,
+            bodyEn: `A host submitted "${propTitle}" for compliance review and approval.`,
+            bodyAr: `أضاف مضيف عقاراً جديداً "${propTitle}" بانتظار المراجعة والاعتماد.`,
+            url: "/properties",
+            recipientEmail: adminEmail,
+          }),
+        ]);
+      } catch {}
+    })();
 
     return NextResponse.json({ success: true, property: data }, { status: 201 });
   } catch (err: unknown) {

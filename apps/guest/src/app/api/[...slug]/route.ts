@@ -16,6 +16,7 @@ import * as couponsActiveRoute from "@/server/api/core/couponsActive";
 import * as couponsValidateRoute from "@/server/api/core/couponsValidate";
 import * as hostsPublicRoute from "@/server/api/core/hostsPublic";
 import * as invoicesZatcaRoute from "@/server/api/core/invoicesZatca";
+import * as notificationsRoute from "@/server/api/core/notifications";
 import * as platformFeesRoute from "@/server/api/core/platformFees";
 import * as profileRoute from "@/server/api/core/profile";
 import * as profilePhoneRoute from "@/server/api/core/profilePhone";
@@ -53,6 +54,7 @@ const CORE_ROUTES: Record<string, RouteModule> = {
   "coupons/validate": couponsValidateRoute,
   "hosts/public": hostsPublicRoute,
   "invoices/zatca": invoicesZatcaRoute,
+  notifications: notificationsRoute,
   "platform/fees": platformFeesRoute,
   profile: profileRoute,
   "profile/phone": profilePhoneRoute,

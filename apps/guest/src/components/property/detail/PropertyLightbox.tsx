@@ -3,6 +3,7 @@
 import React, { useEffect } from "react";
 import Image from "next/image";
 import { X, ChevronLeft, ChevronRight } from "lucide-react";
+import { buildYouTubeEmbedUrl } from "@qafnest/shared/youtubeService";
 
 interface PropertyLightboxProps {
   lightboxIndex: number | null;
@@ -146,14 +147,34 @@ export default function PropertyLightbox({
               <X className="h-5 w-5" />
             </button>
           </div>
-          <video
-            key={videos[videoIndex]}
-            src={videos[videoIndex]}
-            controls
-            autoPlay
-            playsInline
-            className="max-h-[78vh] w-full max-w-5xl rounded-2xl bg-black"
-          />
+          {(() => {
+            const currentVid = videos[videoIndex];
+            const ytEmbed = buildYouTubeEmbedUrl(currentVid);
+            if (ytEmbed) {
+              return (
+                <div className="aspect-video w-full max-w-5xl overflow-hidden rounded-2xl bg-black shadow-2xl">
+                  <iframe
+                    key={currentVid}
+                    src={`${ytEmbed}&autoplay=1`}
+                    title={`${title} — Video Tour ${videoIndex + 1}`}
+                    className="h-full w-full border-0"
+                    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                    allowFullScreen
+                  />
+                </div>
+              );
+            }
+            return (
+              <video
+                key={currentVid}
+                src={currentVid}
+                controls
+                autoPlay
+                playsInline
+                className="max-h-[78vh] w-full max-w-5xl rounded-2xl bg-black"
+              />
+            );
+          })()}
           {videos.length > 1 && (
             <div className="mt-4 flex gap-3">
               <button

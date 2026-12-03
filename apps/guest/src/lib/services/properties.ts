@@ -64,6 +64,7 @@ type PropertyRow = {
   is_approved: boolean;
   host_id?: string | null;
   external_host_id?: string | null;
+  videos?: string[] | null;
 };
 
 function titleCase(value: string) {
@@ -123,6 +124,7 @@ function fromRow(rawRow: PropertyRow): Property {
     specs,
     image: images[0] || "",
     images,
+    videos: Array.isArray(row.videos) && row.videos.length > 0 ? row.videos : undefined,
     features: row.features && row.features.length > 0 ? row.features : [],
     basePrice: Number(row.base_price),
     weekendPrice: row.weekend_price ? Number(row.weekend_price) : undefined,
