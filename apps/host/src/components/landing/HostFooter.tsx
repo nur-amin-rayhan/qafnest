@@ -290,12 +290,34 @@ export function HostFooter({ t }: HostFooterProps) {
 
         {/* Band 3: Bottom Copyright & Purple Social Badges */}
         <div className="flex flex-col-reverse items-center justify-between gap-4 pt-5 text-xs text-slate-500 dark:text-slate-400 sm:flex-row">
-          <p>
-            {t(
-              `All Rights Reserved © ${new Date().getFullYear()} QafNest`,
-              `جميع الحقوق محفوظة © ${new Date().getFullYear()} قاف نست`
-            )}
-          </p>
+          <div className="flex flex-wrap items-center justify-center gap-3 sm:justify-start">
+            <p>
+              {t(
+                `All Rights Reserved © ${new Date().getFullYear()} QafNest`,
+                `جميع الحقوق محفوظة © ${new Date().getFullYear()} قاف نست`
+              )}
+            </p>
+            <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">
+              ·
+            </span>
+            <Link
+              href={`/${t("en", "ar")}/terms`}
+              className="transition hover:text-[#4F2396] dark:hover:text-purple-400 underline-offset-4 hover:underline"
+            >
+              {t("Host Terms of Use", "شروط استخدام المضيفين")}
+            </Link>
+            <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">
+              ·
+            </span>
+            <a
+              href={`${ECOSYSTEM_URLS.guest}/${t("en", "ar")}/privacy-policy`}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="transition hover:text-[#4F2396] dark:hover:text-purple-400 underline-offset-4 hover:underline"
+            >
+              {t("Privacy Policy", "سياسة الخصوصية")}
+            </a>
+          </div>
           <div className="flex w-full items-center justify-center gap-2.5 border-b border-gray-200 dark:border-slate-800 pb-4 sm:w-auto sm:justify-end sm:border-b-0 sm:pb-0">
             {SOCIAL_LINKS.map((item) => (
               <HostSocialIcon key={item.name} name={item.name} href={item.href} />

@@ -231,12 +231,31 @@ export default function Footer() {
           </ul>
         </div>
 
-        {/* Band 3: Bottom Copyright */}
+        {/* Band 3: Bottom Copyright & Direct Legal Links */}
         <div
           suppressHydrationWarning
-          className="flex flex-col items-center justify-between gap-4 pt-5 text-xs text-[#6b7280] dark:text-gray-400 sm:flex-row"
+          className="flex flex-col items-center justify-between gap-3 pt-5 text-xs text-[#6b7280] dark:text-gray-400 sm:flex-row"
         >
           <p suppressHydrationWarning>{t.footer.rights}</p>
+          <div className="flex flex-wrap items-center gap-4" suppressHydrationWarning>
+            <Link
+              href={localizePath("/privacy-policy", language)}
+              className="transition hover:text-[#4F2396] dark:hover:text-violet-300 underline-offset-4 hover:underline"
+              suppressHydrationWarning
+            >
+              {label("Privacy Policy", "سياسة الخصوصية")}
+            </Link>
+            <span aria-hidden="true" className="text-gray-300 dark:text-white/20">
+              ·
+            </span>
+            <Link
+              href={localizePath("/terms-and-conditions", language)}
+              className="transition hover:text-[#4F2396] dark:hover:text-violet-300 underline-offset-4 hover:underline"
+              suppressHydrationWarning
+            >
+              {label("Terms & Conditions", "الشروط والأحكام")}
+            </Link>
+          </div>
         </div>
       </div>
     </footer>

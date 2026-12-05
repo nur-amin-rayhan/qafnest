@@ -140,7 +140,15 @@ export async function middleware(request: NextRequest) {
 
   if (!isApi && !isAr && !isEn && pathname !== "/") {
     const rawLang = request.cookies.get("qafnest_lang")?.value;
-    const targetLocale = rawLang === "en" ? "en" : "ar";
+    const isLegalPath =
+      pathname === "/privacy-policy" ||
+      pathname === "/privacy" ||
+      pathname === "/terms-and-conditions" ||
+      pathname === "/terms" ||
+      pathname === "/policies";
+    const acceptLang = request.headers.get("accept-language") || "";
+    const prefersEnglish = !rawLang && isLegalPath && /^en\b/i.test(acceptLang.trim());
+    const targetLocale = rawLang === "en" || prefersEnglish ? "en" : "ar";
     // Serve root `/` directly in the default locale without a 307 redirect chain
     if (pathname !== "/" || targetLocale === "en") {
       const redirectUrl = new URL(

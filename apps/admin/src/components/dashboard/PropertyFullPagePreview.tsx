@@ -50,6 +50,7 @@ export function PropertyFullPagePreview({
   }, [adminLang]);
   const [activeTab, setActiveTab] = useState<TabType>("specification");
   const [lightboxIndex, setLightboxIndex] = useState<number | null>(null);
+  const [videoIndex, setVideoIndex] = useState<number | null>(null);
 
   // Reservation simulation state
   const [nights, setNights] = useState(2);
@@ -86,8 +87,9 @@ export function PropertyFullPagePreview({
     };
   }, [isOpen]);
 
-  // Images setup
+  // Images & Videos setup
   const images = (property?.images && property.images.length > 0 ? property.images : []).filter(Boolean);
+  const videos = (property?.videos && property.videos.length > 0 ? property.videos : []).filter(Boolean);
 
   // Preserve admin system language and direction on exit
   const handleExitPreview = useCallback(() => {
@@ -103,6 +105,7 @@ export function PropertyFullPagePreview({
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
+        if (lightboxIndex !== null || videoIndex !== null) return;
         handleExitPreview();
       }
     };
@@ -116,7 +119,7 @@ export function PropertyFullPagePreview({
         }
       } catch {}
     };
-  }, [adminLang, adminDir, handleExitPreview]);
+  }, [adminLang, adminDir, handleExitPreview, lightboxIndex, videoIndex]);
 
   if (!isOpen || !property) return null;
 
@@ -171,7 +174,7 @@ export function PropertyFullPagePreview({
 
   return (
     <div
-      className={`fixed inset-y-0 end-0 start-0 lg:start-64 xl:start-72 z-[45] overflow-y-auto bg-white text-gray-900 dark:bg-[#08070D] dark:text-gray-100 ${
+      className={`fixed inset-y-0 end-0 start-0 xl:start-64 z-[45] overflow-y-auto bg-white text-gray-900 dark:bg-[#08070D] dark:text-gray-100 ${
         lang === "ar" ? "rtl" : "ltr"
       }`}
       dir={lang === "ar" ? "rtl" : "ltr"}
@@ -301,17 +304,21 @@ export function PropertyFullPagePreview({
           unitReference={unitReference}
           capacity={capacity}
           areaSqm={areaSqm}
+          videosCount={videos.length}
           isUnpublished={isUnpublished}
           lang={lang}
           t={t}
         />
 
-        {/* 4. Full Hero Photo Gallery & Lightbox */}
+        {/* 4. Full Hero Photo & Video Tour Gallery & Lightbox */}
         <PreviewGallery
           images={images}
+          videos={videos}
           title={title}
           lightboxIndex={lightboxIndex}
           setLightboxIndex={setLightboxIndex}
+          videoIndex={videoIndex}
+          setVideoIndex={setVideoIndex}
           t={t}
         />
 

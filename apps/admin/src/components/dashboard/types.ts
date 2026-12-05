@@ -51,6 +51,7 @@ export interface PropertyItem {
   is_approved?: boolean;
   status?: "approved" | "pending" | "rejected" | "suspended";
   images?: string[];
+  videos?: string[];
   features?: string[];
   specs?: string;
   capacity?: number;

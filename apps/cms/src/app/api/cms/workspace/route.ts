@@ -2,6 +2,10 @@ import { NextRequest, NextResponse } from "next/server";
 import { hydrateSharedJsonFile, persistSharedJsonFile } from "@qafnest/shared/serverJsonStore";
 import { isAdminRequest } from "@/lib/adminApi";
 import { createDefaultCmsWorkspace } from "@/data/cmsWorkspaceDefaults";
+import {
+  pullSupabaseAdminUsersIntoCms,
+  pushCmsUsersToSupabase,
+} from "@/lib/supabase/userSync";
 import type { CmsWorkspaceData } from "@/types/cms";
 
 export const dynamic = "force-dynamic";
@@ -27,7 +31,15 @@ function upgradeLegacyLegalPages(
     const isLegacyStub =
       enHtml.length < 260 &&
       LEGACY_LEGAL_PLACEHOLDERS.some((stub) => enHtml.includes(stub));
-    if (isLegacyStub) {
+    const needsGoogleYoutubeUpgrade =
+      ((page.slug === "privacy-policy" || page.slug === "privacy") &&
+        (!enHtml.includes("policies.google.com/privacy") || !enHtml.includes("youtube.upload"))) ||
+      ((page.slug === "terms-and-conditions" || page.slug === "terms") &&
+        !enHtml.includes("youtube.com/t/terms")) ||
+      (page.slug === "host-terms-of-use" &&
+        (!enHtml.includes("youtube.com/t/terms") || !enHtml.includes("policy-welcome-box")));
+
+    if (isLegacyStub || needsGoogleYoutubeUpgrade) {
       return {
         ...page,
         title: def.title,
@@ -167,6 +179,7 @@ export async function GET(request: NextRequest) {
       () => createDefaultCmsWorkspace()
     );
     const workspace = mergeWithDefaults(raw);
+    workspace.users = deduplicateUsers(await pullSupabaseAdminUsersIntoCms(workspace.users));
     return NextResponse.json(
       { success: true, workspace },
       { headers: { "Cache-Control": "no-store, max-age=0" } }
@@ -187,12 +200,16 @@ export async function PUT(request: NextRequest) {
       WORKSPACE_FILE,
       () => createDefaultCmsWorkspace()
     );
+    const incomingPayload = body.workspace || (body as Partial<CmsWorkspaceData>);
+    if (Array.isArray(incomingPayload?.users)) {
+      await pushCmsUsersToSupabase(incomingPayload.users);
+    }
     const merged = mergeWithDefaults({
       ...existing,
-      ...(body.workspace || body),
+      ...incomingPayload,
       globals: {
         ...(existing?.globals || {}),
-        ...(body.workspace?.globals || (body as Partial<CmsWorkspaceData>).globals || {}),
+        ...(incomingPayload?.globals || {}),
       } as CmsWorkspaceData["globals"],
     });
     await persistSharedJsonFile(WORKSPACE_FILE, merged);

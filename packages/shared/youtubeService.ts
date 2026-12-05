@@ -43,6 +43,12 @@ export function buildYouTubeEmbedUrl(input?: string | null): string | null {
   return `https://www.youtube-nocookie.com/embed/${id}?rel=0&modestbranding=1&playsinline=1`;
 }
 
+export function getYouTubeThumbnailUrl(input?: string | null): string | null {
+  const id = extractYouTubeVideoId(input);
+  if (!id) return null;
+  return `https://i.ytimg.com/vi/${id}/hqdefault.jpg`;
+}
+
 export async function getYouTubeAccessToken(): Promise<string> {
   const clientId = (process.env.YOUTUBE_CLIENT_ID || "").trim();
   const clientSecret = (process.env.YOUTUBE_CLIENT_SECRET || "").trim();

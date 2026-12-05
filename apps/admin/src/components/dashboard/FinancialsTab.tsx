@@ -355,7 +355,7 @@ export function FinancialsTab({}: FinancialsTabProps) {
             )}
 
             {/* Search Input */}
-            <div className="relative min-w-[240px] sm:min-w-[280px]">
+            <div className="relative w-full sm:w-auto sm:min-w-[260px]">
               <Search size={16} className="absolute inset-y-0 start-3 my-auto text-slate-400 dark:text-slate-500" />
               <input
                 type="text"

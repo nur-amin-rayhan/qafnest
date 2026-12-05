@@ -94,9 +94,15 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       ? `احجز ${title} في ${location} عبر منصة قاف نست. استمتع بإقامة فاخرة، دخول ذاتي ذكي، وتقسيط ميسر بدون فوائد.`
       : `Book ${title} in ${location} on QAFNEST. Enjoy premium vacation stays, smart-lock check-in, and interest-free installments.`;
 
+  const keywords =
+    lang === "ar"
+      ? `${title}, ${location}, حجز شاليهات ${location}, فلل للايجار اليومي ${location}, قاف نست`
+      : `${title}, ${location}, vacation rental ${location}, luxury chalet ${location}, QAFNEST`;
+
   return {
     title: metaTitle,
     description: metaDescription,
+    keywords,
     alternates,
     openGraph: {
       title: metaTitle,

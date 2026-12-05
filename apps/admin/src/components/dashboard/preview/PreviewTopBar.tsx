@@ -1,7 +1,7 @@
 "use client";
 
 import React from "react";
-import { ArrowLeft, Check, ExternalLink, X } from "lucide-react";
+import { ArrowLeft, Check, ExternalLink, MessageSquareWarning, X } from "lucide-react";
 import { PropertyItem } from "../types";
 import { ECOSYSTEM_URLS } from "@qafnest/shared";
 
@@ -104,7 +104,7 @@ export function PreviewTopBar({
             className="inline-flex items-center gap-1.5 rounded-xl bg-status-terracotta hover:bg-rose-700 px-3 sm:px-4 py-1.5 text-xs font-bold text-white shadow-md shadow-rose-700/30 transition active:scale-95 cursor-pointer shrink-0"
             title={t("طلب تعديلات من المضيف", "Request revisions from host")}
           >
-            <span className="material-symbols-outlined text-[15px] shrink-0">rate_review</span>
+            <MessageSquareWarning className="h-3.5 w-3.5 shrink-0" />
             <span className="hidden sm:inline">{t("طلب تعديلات", "Request Changes")}</span>
           </button>
         )}

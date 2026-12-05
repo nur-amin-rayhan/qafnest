@@ -1,8 +1,9 @@
 "use client";
 
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
-import { Maximize2 } from "lucide-react";
+import { Film, Maximize2, Play } from "lucide-react";
+import { getYouTubeThumbnailUrl } from "@qafnest/shared/youtubeService";
 
 interface PropertyGalleryProps {
   images: string[];
@@ -21,15 +22,31 @@ export default function PropertyGallery({
   onOpenVideo,
   anchorLabel,
 }: PropertyGalleryProps) {
-  const extraImages = images.slice(1, 5);
-  const hasExtras = extraImages.length > 0;
-  const gridTemplateClass = hasExtras ? "md:grid-cols-[1.15fr_1fr]" : "md:grid-cols-1";
+  const [videoThumbError, setVideoThumbError] = useState(false);
+
+  useEffect(() => {
+    setVideoThumbError(false);
+  }, [videos]);
+
+  const videoList = videos?.filter(Boolean) ?? [];
+  const hasVideos = videoList.length > 0;
+  const maxExtraPhotos = hasVideos ? 3 : 4;
+  const extraImages = images.slice(1, 1 + maxExtraPhotos);
+  const totalRightTiles = (hasVideos ? 1 : 0) + extraImages.length;
+  const hasRightPanel = totalRightTiles > 0;
+  const remainingPhotosCount = Math.max(0, images.length - (1 + extraImages.length));
+
+  const gridTemplateClass = hasRightPanel ? "md:grid-cols-[1.15fr_1fr]" : "md:grid-cols-1";
   const rightGridClass =
-    extraImages.length === 1
+    totalRightTiles === 1
       ? "grid-cols-1 grid-rows-1"
-      : extraImages.length === 2
+      : totalRightTiles === 2
       ? "grid-cols-1 grid-rows-2"
       : "grid-cols-2 grid-rows-2";
+
+  const ytThumb = hasVideos ? getYouTubeThumbnailUrl(videoList[0]) : null;
+  const usingYtThumb = Boolean(ytThumb && !videoThumbError);
+  const videoPoster = usingYtThumb ? ytThumb! : images[1] || images[0];
 
   return (
     <section aria-label={anchorLabel("Property photos", "صور العقار")} className="relative mt-6">
@@ -48,7 +65,7 @@ export default function PropertyGallery({
               alt={title}
               fill
               priority
-              sizes={hasExtras ? "(max-width: 768px) 100vw, 55vw" : "100vw"}
+              sizes={hasRightPanel ? "(max-width: 768px) 100vw, 55vw" : "100vw"}
               className="object-cover transition duration-500 group-hover:scale-[1.03]"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-80" />
@@ -67,26 +84,79 @@ export default function PropertyGallery({
                 images.length === 1 ? "عرض الصورة" : `عرض كل الصور (${images.length})`
               )}
             </button>
-            {videos?.length ? (
+            {hasVideos ? (
               <button
                 type="button"
                 onClick={() => onOpenVideo(0)}
                 className="inline-flex items-center gap-2 rounded-2xl border border-white/25 bg-black/70 px-4 py-2.5 text-xs font-extrabold uppercase tracking-wider text-white shadow-lg backdrop-blur-md transition hover:bg-violet-700 hover:border-violet-400 cursor-pointer"
               >
-                <span aria-hidden="true" className="flex h-4 w-4 items-center justify-center rounded-full bg-white text-[9px] text-gray-900">
-                  ▶
+                <span aria-hidden="true" className="flex h-4 w-4 items-center justify-center rounded-full bg-white text-gray-900">
+                  <Play className="h-2.5 w-2.5 fill-current translate-x-[0.5px]" />
                 </span>
-                {anchorLabel("Show all videos", `عرض الفيديوهات (${videos.length})`)}
+                {anchorLabel(
+                  videoList.length > 1 ? `Show all videos (${videoList.length})` : "Watch video tour",
+                  `عرض الفيديوهات (${videoList.length})`
+                )}
               </button>
             ) : null}
           </div>
         </div>
 
-        {hasExtras && (
+        {hasRightPanel && (
           <div className={`hidden h-full gap-2.5 md:grid ${rightGridClass}`}>
+            {hasVideos && videoPoster && (
+              <button
+                type="button"
+                onClick={() => onOpenVideo(0)}
+                className={`group relative h-full min-h-[215px] overflow-hidden rounded-2xl bg-[#120d1d] text-left cursor-pointer ring-1 ring-inset ring-white/10 ${
+                  totalRightTiles === 3 ? "col-span-2" : ""
+                }`}
+                aria-label={anchorLabel("Watch property video tour", "مشاهدة جولة الفيديو للعقار")}
+              >
+                <Image
+                  src={videoPoster}
+                  alt={anchorLabel(`${title} video tour`, `${title} جولة فيديو`)}
+                  fill
+                  unoptimized={usingYtThumb}
+                  sizes="(max-width: 1024px) 50vw, 30vw"
+                  onError={() => setVideoThumbError(true)}
+                  className="object-cover transition duration-500 group-hover:scale-[1.05] brightness-[0.82] group-hover:brightness-90"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/25 to-black/20" />
+
+                <div className="absolute top-3 left-3 rtl:left-auto rtl:right-3 inline-flex items-center gap-1.5 rounded-full border border-white/20 bg-black/55 px-2.5 py-1 text-[10px] font-extrabold uppercase tracking-wider text-white backdrop-blur-md">
+                  <Film className="h-3 w-3 text-[#FF9750]" />
+                  <span>
+                    {anchorLabel(
+                      videoList.length > 1 ? `Video Tour (${videoList.length})` : "Video Tour",
+                      videoList.length > 1 ? `جولة فيديو (${videoList.length})` : "جولة فيديو"
+                    )}
+                  </span>
+                </div>
+
+                <div className="absolute inset-0 flex items-center justify-center">
+                  <span className="flex h-13 w-13 items-center justify-center rounded-full bg-white/95 text-[#4F2396] shadow-2xl ring-4 ring-white/25 transition duration-300 group-hover:scale-110 group-hover:bg-[#FF9750] group-hover:text-white">
+                    <Play className="h-5 w-5 fill-current translate-x-0.5" />
+                  </span>
+                </div>
+
+                <div className="absolute bottom-3 left-3.5 right-3.5 flex items-center justify-between gap-2 text-white">
+                  <div className="min-w-0">
+                    <p className="truncate text-xs font-extrabold tracking-wide">
+                      {anchorLabel("Watch property tour", "شاهد جولة العقار")}
+                    </p>
+                    <p className="truncate text-[10px] font-medium text-white/75">
+                      {anchorLabel("HD Video • In-app player", "فيديو عالي الدقة • داخل التطبيق")}
+                    </p>
+                  </div>
+                </div>
+              </button>
+            )}
+
             {extraImages.map((image, idx) => {
               const targetIdx = idx + 1;
-              const isSpanFullRow = extraImages.length === 3 && idx === 0;
+              const isSpanFullRow = !hasVideos && totalRightTiles === 3 && idx === 0;
+              const isLastVisiblePhoto = idx === extraImages.length - 1;
               return (
                 <button
                   type="button"
@@ -105,9 +175,9 @@ export default function PropertyGallery({
                     className="object-cover transition duration-500 group-hover:scale-[1.04]"
                   />
                   <div className="absolute inset-0 bg-black/0 transition group-hover:bg-black/10" />
-                  {idx === 3 && images.length > 5 && (
+                  {isLastVisiblePhoto && remainingPhotosCount > 0 && (
                     <span className="absolute inset-0 flex items-center justify-center bg-black/55 text-base font-extrabold text-white backdrop-blur-[2px]">
-                      +{images.length - 5} {anchorLabel("photos", "صور")}
+                      +{remainingPhotosCount} {anchorLabel("photos", "صور")}
                     </span>
                   )}
                 </button>

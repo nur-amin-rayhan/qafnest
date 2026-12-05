@@ -217,7 +217,7 @@ export function AdminCalendarControlPanel({
             setSelectedPropertyId(e.target.value);
             setSelectedDateIso(null);
           }}
-          className="h-10 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 text-xs font-semibold text-slate-900 dark:text-slate-100 outline-none focus:ring-1 focus:ring-[#4F2396] cursor-pointer min-w-[260px]"
+          className="h-10 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 text-xs font-semibold text-slate-900 dark:text-slate-100 outline-none focus:ring-1 focus:ring-[#4F2396] cursor-pointer w-full sm:w-auto sm:min-w-[260px] max-w-full"
         >
           {properties.map((p) => (
             <option key={p.id} value={p.id}>

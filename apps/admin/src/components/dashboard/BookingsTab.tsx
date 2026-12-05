@@ -179,8 +179,8 @@ export function BookingsTab({
 
           {/* Ledger Table Container */}
           <div className="w-full overflow-hidden bg-white dark:bg-[#0E0D16] rounded-xl border border-slate-200/90 dark:border-slate-800 shadow-xs mb-6">
-            {/* Desktop Table */}
-            <div className="hidden lg:block w-full overflow-x-auto">
+            {/* Desktop Table (xl+) */}
+            <div className="hidden xl:block w-full overflow-x-auto">
               <table className="table-fixed w-full min-w-[860px] border-collapse text-start">
                 <colgroup>
                   <col style={{ width: "27%" }} />
@@ -234,8 +234,8 @@ export function BookingsTab({
               </table>
             </div>
 
-            {/* Mobile & Tablet Card Layout (< lg) */}
-            <div className="block lg:hidden w-full divide-y divide-slate-100 dark:divide-slate-800">
+            {/* Mobile & Tablet Card Layout (< xl) */}
+            <div className="block xl:hidden w-full divide-y divide-slate-100 dark:divide-slate-800">
               {filteredBookings.length === 0 ? (
                 <div className="py-12 text-center text-slate-400 text-xs">
                   {t("No reservations found in this view.", "لا توجد حجوزات في هذا العرض.")}

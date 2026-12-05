@@ -563,18 +563,32 @@ export default function AdminHeader({
     <>
       <header
         dir={dir}
-        className="fixed top-0 start-0 lg:start-64 end-0 h-16 bg-white/95 dark:bg-[#0E0D16]/95 backdrop-blur-xl z-30 border-b border-[#E5E7EB] dark:border-slate-800 flex items-center justify-between px-3 sm:px-5 lg:px-6 transition-all duration-300 gap-2 sm:gap-3"
+        className="fixed top-0 start-0 xl:start-64 end-0 h-16 bg-white/95 dark:bg-[#0E0D16]/95 backdrop-blur-xl z-30 border-b border-[#E5E7EB] dark:border-slate-800 flex items-center justify-between px-3 sm:px-5 xl:px-6 transition-all duration-300 gap-2 sm:gap-3"
       >
-        {/* Start: Mobile Hamburger + Mobile Search Trigger + Desktop/Tablet Flex Search Bar */}
+        {/* Start: Mobile/Tablet Hamburger + Brand + Search */}
         <div ref={searchContainerRef} className="relative flex items-center gap-2 flex-1 min-w-0 max-w-sm xl:max-w-lg">
-          {/* Mobile Hamburger Button */}
+          {/* Mobile & Tablet Hamburger Button (< xl) */}
           <button
             type="button"
             onClick={() => setMobileSidebarOpen(true)}
-            className="lg:hidden w-8 h-8 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 flex items-center justify-center shrink-0 cursor-pointer transition-colors"
+            className="xl:hidden w-8 h-8 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 flex items-center justify-center shrink-0 cursor-pointer transition-colors"
             title={t("Open Menu", "فتح القائمة")}
+            aria-label={t("Open Menu", "فتح القائمة")}
           >
             <Menu size={18} />
+          </button>
+
+          {/* Brand Badge on Mobile & Tablet (< xl when fixed sidebar is hidden) */}
+          <button
+            type="button"
+            onClick={() => onNavigateTab?.("dashboard-overview")}
+            className="xl:hidden inline-flex items-center gap-1.5 text-[18px] sm:text-[19px] font-black tracking-[-0.05em] text-[#4F2396] dark:text-white shrink-0 select-none pe-1 cursor-pointer"
+            aria-label={t("Go to Dashboard", "الانتقال للوحة التحكم")}
+          >
+            <span dir="ltr">
+              Qaf<span className="text-[#7c3aed] dark:text-violet-300">Nest</span>
+              <span className="text-[#FF9750]">.</span>
+            </span>
           </button>
 
           {/* Mobile Search Toggle (< sm screens) */}
@@ -636,11 +650,12 @@ export default function AdminHeader({
           <button
             type="button"
             onClick={toggleLang}
-            className="inline-flex items-center gap-1.5 h-8 px-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium transition-colors cursor-pointer shrink-0 shadow-2xs"
+            className="inline-flex items-center gap-1.5 h-8 px-2 sm:px-2.5 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 text-xs font-medium transition-colors cursor-pointer shrink-0 shadow-2xs"
             title={lang === "ar" ? "Switch to English" : "التبديل إلى العربية"}
           >
             <Globe size={14} strokeWidth={1.5} className="shrink-0 text-slate-500 dark:text-slate-400" />
-            <span className="text-[11px] sm:text-xs">{lang === "ar" ? "English" : "العربية"}</span>
+            <span className="sm:hidden text-[11px] font-semibold">{lang === "ar" ? "EN" : "AR"}</span>
+            <span className="hidden sm:inline text-xs">{lang === "ar" ? "English" : "العربية"}</span>
           </button>
 
           {/* Dark / Light Mode Switcher */}
@@ -668,11 +683,11 @@ export default function AdminHeader({
             </button>
           )}
 
-          {/* Refresh Button */}
+          {/* Refresh Button (available in Menu drawer on < sm) */}
           <button
             type="button"
             onClick={onRefresh}
-            className="w-8 h-8 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 flex items-center justify-center transition-colors cursor-pointer shrink-0"
+            className="hidden sm:flex w-8 h-8 rounded-lg border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 items-center justify-center transition-colors cursor-pointer shrink-0"
             title={t("Refresh data", "تحديث البيانات")}
           >
             <RefreshCw size={14} strokeWidth={1.5} className={loading ? "animate-spin" : ""} />
@@ -871,7 +886,7 @@ export default function AdminHeader({
               type="button"
               onClick={onSignOut}
               title={t("Sign out", "تسجيل الخروج")}
-              className="w-8 h-8 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 flex items-center justify-center transition-colors cursor-pointer shrink-0"
+              className="hidden sm:flex w-8 h-8 rounded-lg text-slate-400 hover:text-rose-600 hover:bg-rose-50 dark:hover:bg-rose-950/40 items-center justify-center transition-colors cursor-pointer shrink-0"
             >
               <LogOut size={15} strokeWidth={1.5} />
             </button>

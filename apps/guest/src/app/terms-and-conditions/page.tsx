@@ -1,10 +1,68 @@
-import { redirect } from "next/navigation";
+import React from "react";
+import type { Metadata } from "next";
 import { cookies, headers } from "next/headers";
-import { localizePath } from "@/lib/localization/localeHelper";
+import Navbar from "@/components/common/Navbar";
+import Footer from "@/components/common/Footer";
+import StandalonePolicyChapterView from "@/components/policies/StandalonePolicyChapterView";
+import { getServerPublicCmsWorkspace } from "@/lib/cms/serverCmsWorkspace";
+import { getSeoAlternates } from "@/lib/localization/localeHelper";
 
-export default async function TermsRedirect() {
-  const [cookieStore, reqHeaders] = await Promise.all([cookies(), headers()]);
+export const dynamic = "force-dynamic";
+
+const baseUrl =
+  process.env.NEXT_PUBLIC_GUEST_URL ||
+  process.env.NEXT_PUBLIC_SITE_URL ||
+  (process.env.NODE_ENV === "production" ? "https://qafnest.com" : "http://localhost:3000");
+
+export async function generateMetadata(): Promise<Metadata> {
+  const [cookieStore, reqHeaders, cms] = await Promise.all([
+    cookies(),
+    headers(),
+    getServerPublicCmsWorkspace(),
+  ]);
+
   const rawLang = reqHeaders.get("x-qafnest-locale") || cookieStore.get("qafnest_lang")?.value;
-  const lang = rawLang === "en" ? "en" : "ar";
-  redirect(localizePath("/policies#terms-and-conditions", lang));
+  const lang: "ar" | "en" = rawLang === "en" ? "en" : "ar";
+
+  const seo = cms.globals.siteSeo;
+  const resolvedBaseUrl = seo?.openGraph?.url?.trim() || baseUrl;
+  const { canonical, alternates } = getSeoAlternates("/terms-and-conditions", lang, resolvedBaseUrl);
+
+  const title =
+    lang === "ar"
+      ? "الشروط والأحكام العامة | قاف نست"
+      : "Terms & Conditions of Use | QafNest";
+
+  const description =
+    lang === "ar"
+      ? "الشروط والأحكام الرسمية لمنصة قاف نست، حوكمة الحجوزات، ترخيص وزارة السياحة، وشروط خدمة YouTube."
+      : "Official QafNest Terms & Conditions of Use covering bookings, Saudi Ministry of Tourism compliance, and YouTube Terms of Service.";
+
+  return {
+    metadataBase: new URL(resolvedBaseUrl),
+    title,
+    description,
+    alternates,
+    robots: { index: true, follow: true },
+    openGraph: {
+      title,
+      description,
+      url: canonical,
+      siteName: "QafNest",
+      locale: lang === "ar" ? "ar_SA" : "en_US",
+      type: "article",
+    },
+  };
+}
+
+export default async function TermsAndConditionsPage() {
+  const cms = await getServerPublicCmsWorkspace();
+
+  return (
+    <div className="min-h-screen bg-[#FAFAFC] dark:bg-[#07060A] text-slate-900 dark:text-slate-100 flex flex-col justify-between selection:bg-[#4F2396]/20 scroll-smooth">
+      <Navbar />
+      <StandalonePolicyChapterView slug="terms-and-conditions" initialCms={cms} />
+      <Footer />
+    </div>
+  );
 }

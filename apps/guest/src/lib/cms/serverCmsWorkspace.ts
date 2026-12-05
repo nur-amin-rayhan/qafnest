@@ -360,6 +360,112 @@ export const DEFAULT_PUBLIC_FAQS: PublicCmsFaq[] = [
 
 ];
 
+const GOOGLE_PRIVACY_APPEND_EN = `
+  <section class="space-y-4">
+    <div class="flex items-center gap-3">
+      <span class="flex items-center justify-center w-7 h-7 rounded-lg bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-300 font-bold text-xs">YT</span>
+      <h3 class="text-lg font-bold text-slate-900 dark:text-white">Google User Data &amp; YouTube API Services Disclosure</h3>
+    </div>
+    <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+      <strong>How Our Application Uses Google User Data:</strong> QafNest integrates YouTube API Services and requests the Google OAuth scope <code>https://www.googleapis.com/auth/youtube.upload</code> strictly on our backend servers to upload property walkthrough and tour videos (submitted by verified Hosts on the QafNest Host Portal) directly to QafNest&apos;s own official corporate YouTube channel as unlisted videos, and to embed those videos on QafNest property listing pages for Guests to view. QafNest does <strong>not</strong> request OAuth access to external Guests&apos; or Hosts&apos; personal Google or YouTube accounts, and never reads, collects, modifies, or deletes any external user&apos;s private Google or YouTube account data.
+    </p>
+    <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+      <strong>With Whom We Share, Transfer, or Disclose Google User Data:</strong> QafNest does <strong>not</strong> sell, rent, license, trade, transfer, or disclose Google user data or OAuth credentials to any third parties, advertisers, data brokers, or external analytics services. Property video files and listing metadata (video title, property description, and unlisted privacy status) are transmitted exclusively to <strong>Google LLC / YouTube</strong> via YouTube API Services solely to host and stream property tour videos on QafNest listing pages. Use of YouTube API Services is governed by the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="text-emerald-700 dark:text-emerald-300 underline font-semibold">Google Privacy Policy</a> (http://www.google.com/policies/privacy). QafNest&apos;s use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer" class="text-emerald-700 dark:text-emerald-300 underline font-semibold">Google API Services User Data Policy</a>, including the Limited Use requirements. Authorized account administrators may revoke access at any time via the <a href="https://security.google.com/settings/security/permissions" target="_blank" rel="noopener noreferrer" class="text-emerald-700 dark:text-emerald-300 underline font-semibold">Google Security Settings page</a>.
+    </p>
+  </section>`;
+
+const GOOGLE_PRIVACY_APPEND_AR = `
+  <section class="space-y-4">
+    <div class="flex items-center gap-3">
+      <span class="flex items-center justify-center w-7 h-7 rounded-lg bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-300 font-bold text-xs">YT</span>
+      <h3 class="text-lg font-bold text-slate-900 dark:text-white">إفصاح بيانات مستخدمي Google وخدمات YouTube API</h3>
+    </div>
+    <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+      <strong>كيفية استخدام بيانات مستخدمي Google:</strong> تستخدم منصة قاف نست خدمات YouTube API وصلاحية <code>https://www.googleapis.com/auth/youtube.upload</code> حصرياً على خوادمنا الخلفية لرفع الفيديوهات التعريفية للعقارات (المقدمة من المضيفين الموثقين عبر بوابة المضيفين) مباشرةً إلى قناة قاف نست الرسمية على YouTube كفيديوهات غير مدرجة (Unlisted) لعرضها داخل صفحات العقارات للضيوف. لا تطلب قاف نست ربط أو الوصول إلى حسابات Google أو YouTube الشخصية للضيوف أو المضيفين، ولا تقوم بقراءة أو جمع أو تعديل أو حذف أي بيانات خاصة بحساباتهم.
+    </p>
+    <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+      <strong>مشاركة ونقل بيانات Google والإفصاح عنها:</strong> لا تقوم قاف نست ببيع أو تأجير أو المتاجرة أو نقل أو الإفصاح عن بيانات مستخدمي Google أو رموز التفويض لأي أطراف خارجية أو شركات إعلانات أو وسطاء بيانات. يقتصر إرسال ملفات الفيديو التعريفية وبيانات وصف العقار على شركة <strong>Google LLC / YouTube</strong> عبر خدمات YouTube API بغرض استضافة وتشغيل جولات الفيديو العقارية فقط، وذلك وفق <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="text-emerald-700 dark:text-emerald-300 underline font-semibold">سياسة خصوصية Google</a>. كما يلتزم استخدام قاف نست ونقلها لأي معلومات واردة من واجهات Google API بـ <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer" class="text-emerald-700 dark:text-emerald-300 underline font-semibold">سياسة بيانات مستخدمي خدمات Google API</a> ومتطلبات الاستخدام المحدود (Limited Use). ويمكن إلغاء الصلاحية في أي وقت عبر <a href="https://security.google.com/settings/security/permissions" target="_blank" rel="noopener noreferrer" class="text-emerald-700 dark:text-emerald-300 underline font-semibold">إعدادات أمان حساب Google</a>.
+    </p>
+  </section>`;
+
+const YOUTUBE_TERMS_APPEND_EN = `
+  <section class="space-y-4">
+    <div class="flex items-center gap-3">
+      <span class="flex items-center justify-center w-7 h-7 rounded-lg bg-purple-100 dark:bg-purple-900/50 text-[#4F2396] dark:text-purple-300 font-bold text-xs">YT</span>
+      <h3 class="text-lg font-bold text-slate-900 dark:text-white">YouTube API Services &amp; YouTube Terms of Service</h3>
+    </div>
+    <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+      QafNest uses YouTube API Services to upload, host, and display property walkthrough and tour videos across our web and mobile applications. Under Section III.A.1 of the YouTube API Services Developer Policies, by accessing or using QafNest (including uploading property tour videos on the Host Portal or viewing embedded property videos on QafNest), users agree to be bound by the <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer" class="text-[#4F2396] dark:text-purple-300 underline font-semibold">YouTube Terms of Service</a> (https://www.youtube.com/t/terms), and acknowledge the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="text-[#4F2396] dark:text-purple-300 underline font-semibold">Google Privacy Policy</a> (http://www.google.com/policies/privacy).
+    </p>
+  </section>`;
+
+const YOUTUBE_TERMS_APPEND_AR = `
+  <section class="space-y-4">
+    <div class="flex items-center gap-3">
+      <span class="flex items-center justify-center w-7 h-7 rounded-lg bg-purple-100 dark:bg-purple-900/50 text-[#4F2396] dark:text-purple-300 font-bold text-xs">YT</span>
+      <h3 class="text-lg font-bold text-slate-900 dark:text-white">خدمات YouTube API وشروط خدمة YouTube</h3>
+    </div>
+    <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+      تستخدم منصة قاف نست خدمات YouTube API لرفع واستضافة وعرض الفيديوهات التعريفية للعقارات عبر المنصة. وبمجرد دخولك أو استخدامك لتطبيق أو موقع قاف نست (بما في ذلك رفع مقاطع الفيديو العقارية عبر بوابة المضيفين أو مشاهدة الفيديوهات المضمنة في صفحات العقارات)، فإنك توافق على الالتزام بـ <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer" class="text-[#4F2396] dark:text-purple-300 underline font-semibold">شروط خدمة YouTube</a> (https://www.youtube.com/t/terms)، كما تقر بالاطلاع على <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="text-[#4F2396] dark:text-purple-300 underline font-semibold">سياسة خصوصية Google</a>.
+    </p>
+  </section>`;
+
+function appendBeforeClosingWrapper(html: string, snippet: string): string {
+  const trimmed = String(html || "").trim();
+  if (!trimmed) return `<div class="policy-rich-content space-y-8">${snippet}</div>`;
+  if (trimmed.endsWith("</div>")) {
+    return `${trimmed.slice(0, -6)}${snippet}\n</div>`;
+  }
+  return `${trimmed}\n${snippet}`;
+}
+
+function upgradeLegalPagesForGoogleCompliance(
+  pages: PublicCmsLegalPage[]
+): { pages: PublicCmsLegalPage[]; upgraded: boolean } {
+  let upgraded = false;
+  const next = pages.map((page) => {
+    const slug = String(page.slug || "").toLowerCase().trim();
+    const en = String(page.content?.en || "");
+    const ar = String(page.content?.ar || "");
+
+    if (
+      (slug === "privacy-policy" || slug === "privacy") &&
+      (!en.includes("policies.google.com/privacy") || !en.includes("youtube.upload"))
+    ) {
+      upgraded = true;
+      return {
+        ...page,
+        content: {
+          en: appendBeforeClosingWrapper(en, GOOGLE_PRIVACY_APPEND_EN),
+          ar: ar.includes("policies.google.com/privacy")
+            ? ar
+            : appendBeforeClosingWrapper(ar, GOOGLE_PRIVACY_APPEND_AR),
+        },
+      };
+    }
+
+    if (
+      (slug === "terms-and-conditions" || slug === "terms" || slug === "host-terms-of-use") &&
+      !en.includes("youtube.com/t/terms")
+    ) {
+      upgraded = true;
+      return {
+        ...page,
+        content: {
+          en: appendBeforeClosingWrapper(en, YOUTUBE_TERMS_APPEND_EN),
+          ar: ar.includes("youtube.com/t/terms")
+            ? ar
+            : appendBeforeClosingWrapper(ar, YOUTUBE_TERMS_APPEND_AR),
+        },
+      };
+    }
+
+    return page;
+  });
+
+  return { pages: next, upgraded };
+}
+
 export const getServerPublicCmsWorkspace = cache(async function getServerPublicCmsWorkspace(): Promise<PublicCmsWorkspace> {
   try {
     const raw = await hydrateSharedJsonFile<Record<string, unknown>>(
@@ -376,6 +482,19 @@ export const getServerPublicCmsWorkspace = cache(async function getServerPublicC
     const gtmId = String(rawGtm.gtmId || "").trim();
     const gtmEnabled = Boolean(rawGtm.enabled) && /^GTM-[A-Z0-9]+$/i.test(gtmId);
 
+    const rawLegalPages = Array.isArray(raw?.legalPages)
+      ? (raw.legalPages as PublicCmsLegalPage[])
+      : [];
+    const { pages: upgradedLegalPages, upgraded: legalUpgraded } =
+      upgradeLegalPagesForGoogleCompliance(rawLegalPages);
+
+    if (legalUpgraded) {
+      void persistSharedJsonFile("cms-workspace-v2.json", {
+        ...(raw || {}),
+        legalPages: upgradedLegalPages,
+      }).catch(() => null);
+    }
+
     return {
       faqs: (() => {
         const stored = Array.isArray(raw?.faqs) ? (raw.faqs as PublicCmsFaq[]) : [];
@@ -384,12 +503,11 @@ export const getServerPublicCmsWorkspace = cache(async function getServerPublicC
         void persistSharedJsonFile("cms-workspace-v2.json", {
           ...(raw || {}),
           faqs: DEFAULT_PUBLIC_FAQS,
+          legalPages: upgradedLegalPages,
         }).catch(() => null);
         return DEFAULT_PUBLIC_FAQS;
       })(),
-      legalPages: Array.isArray(raw?.legalPages)
-        ? (raw.legalPages as PublicCmsLegalPage[])
-        : [],
+      legalPages: upgradedLegalPages,
       navigationLinks: Array.isArray(raw?.navigationLinks)
         ? (raw.navigationLinks as PublicCmsNavLink[])
         : [],

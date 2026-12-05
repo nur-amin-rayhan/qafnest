@@ -258,6 +258,31 @@ export function PropertyVideoUploadSection({
           })}
         </div>
       )}
+
+      <p className="text-[10.5px] leading-relaxed text-slate-400">
+        {t(
+          "Powered by YouTube API Services. By uploading a property video, you agree to the ",
+          "مدعوم بخدمات YouTube API. برفعك لفيديو العقار فإنك توافق على "
+        )}
+        <a
+          href="https://www.youtube.com/t/terms"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline hover:text-[#4F2396]"
+        >
+          {t("YouTube Terms of Service", "شروط خدمة YouTube")}
+        </a>
+        {t(" and ", " و")}
+        <a
+          href="https://policies.google.com/privacy"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline hover:text-[#4F2396]"
+        >
+          {t("Google Privacy Policy", "سياسة خصوصية Google")}
+        </a>
+        .
+      </p>
     </div>
   );
 }

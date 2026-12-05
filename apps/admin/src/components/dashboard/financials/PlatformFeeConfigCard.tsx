@@ -732,7 +732,7 @@ export function PlatformFeeConfigCard() {
             data-testid="save-platform-fee-btn"
             disabled={saving}
             onClick={() => void handleSave()}
-            className={`inline-flex items-center justify-center gap-2 rounded-lg min-w-[240px] h-9 px-5 text-xs font-semibold transition-all duration-150 cursor-pointer shadow-xs disabled:opacity-75 ${
+            className={`inline-flex items-center justify-center gap-2 rounded-lg w-full sm:w-auto sm:min-w-[240px] h-9 px-5 text-xs font-semibold transition-all duration-150 cursor-pointer shadow-xs disabled:opacity-75 ${
               saveSuccess
                 ? "bg-emerald-600 hover:bg-emerald-700 text-white"
                 : "bg-[#4F2396] hover:bg-[#3D1A78] text-white"
@@ -763,7 +763,7 @@ export function PlatformFeeConfigCard() {
         <div
           role="status"
           aria-live="polite"
-          className="fixed bottom-6 end-6 z-50 flex items-center gap-3 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 px-4 py-3 shadow-2xl text-xs font-semibold border border-slate-700 dark:border-slate-200 animate-in fade-in slide-in-from-bottom-4 duration-300"
+          className="fixed bottom-24 xl:bottom-6 end-6 z-50 flex items-center gap-3 rounded-xl bg-slate-900 text-white dark:bg-white dark:text-slate-900 px-4 py-3 shadow-2xl text-xs font-semibold border border-slate-700 dark:border-slate-200 animate-in fade-in slide-in-from-bottom-4 duration-300"
         >
           <div className="flex h-7 w-7 items-center justify-center rounded-full bg-emerald-500/20 text-emerald-400 dark:text-emerald-600 shrink-0">
             <CheckCircle2 size={18} />

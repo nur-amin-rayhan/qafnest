@@ -91,7 +91,9 @@ export async function generateMetadata(): Promise<Metadata> {
   const description = seo?.defaultDescription?.[lang]?.trim() || fallbackDescription;
   const keywords =
     seo?.keywords?.[lang]?.trim() ||
-    "QafNest, chalets in Riyadh, villas in Jeddah, AlUla glamping, vacation rental Saudi Arabia, luxury chalets, Tabby installment stays";
+    (lang === "ar"
+      ? "قاف نست, شاليهات الرياض, شاليهات جدة, مخيمات العلا, فلل للايجار اليومي السعودية, مزارع للايجار, شاليهات بمسبح خاص, حجز شاليهات تقسيط تابي, بيوت عطلات السعودية"
+      : "QafNest, chalets in Riyadh, villas in Jeddah, AlUla glamping, vacation rental Saudi Arabia, luxury chalets, private pool villas Riyadh, Tabby installment stays");
   const ogTitle = seo?.openGraph?.title?.[lang]?.trim() || title;
   const ogDescription = seo?.openGraph?.description?.[lang]?.trim() || description;
   const ogImage = seo?.openGraph?.image?.trim() || "";
@@ -164,15 +166,29 @@ export default async function RootLayout({
     ])
   ).filter((u) => typeof u === "string" && /^https?:\/\//i.test(u.trim()));
 
+  const resolvedSiteUrl = (cms.globals.siteSeo?.openGraph?.url || baseUrl).trim().replace(/\/+$/, "");
   const orgJsonLd = {
     "@context": "https://schema.org",
     "@type": "Organization",
-    name: cms.globals.siteSeo?.siteName?.en || "QafNest",
-    url: cms.globals.siteSeo?.openGraph?.url || baseUrl,
+    name: cms.globals.siteSeo?.siteName?.[initialLang] || cms.globals.siteSeo?.siteName?.en || "QafNest",
+    url: resolvedSiteUrl,
     ...(cms.globals.siteSeo?.openGraph?.image
       ? { logo: cms.globals.siteSeo.openGraph.image }
       : {}),
     ...(sameAs.length > 0 ? { sameAs } : {}),
+  };
+
+  const websiteJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "WebSite",
+    name: cms.globals.siteSeo?.siteName?.[initialLang] || "QAFNEST",
+    url: `${resolvedSiteUrl}/${initialLang}`,
+    inLanguage: initialLang === "ar" ? "ar-SA" : "en-US",
+    potentialAction: {
+      "@type": "SearchAction",
+      target: `${resolvedSiteUrl}/${initialLang}/search?q={search_term_string}`,
+      "query-input": "required name=search_term_string",
+    },
   };
 
   const initialRtlClass = initialLang === "ar" ? "rtl" : "";
@@ -189,6 +205,12 @@ export default async function RootLayout({
           nonce={nonce}
           suppressHydrationWarning
           dangerouslySetInnerHTML={{ __html: safeJsonLdStringify(orgJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          nonce={nonce}
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{ __html: safeJsonLdStringify(websiteJsonLd) }}
         />
         <script
           id="qafnest-preferences"

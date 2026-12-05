@@ -357,12 +357,12 @@ export function UserManagementTab({ triggerToast }: UserManagementTabProps) {
       <div className="rounded-xl border border-slate-200/90 dark:border-slate-800 bg-white dark:bg-[#0E0D16] p-4 shadow-xs space-y-4">
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-3">
           {/* Sub-Tabs */}
-          <div className="inline-flex rounded-lg bg-slate-100 dark:bg-slate-800/80 p-1">
+          <div className="inline-flex rounded-lg bg-slate-100 dark:bg-slate-800/80 p-1 overflow-x-auto max-w-full whitespace-nowrap">
             <button
               type="button"
               data-testid="users-tab-guests"
               onClick={() => setSubTab("guests")}
-              className={`h-8 px-3 rounded-md text-xs sm:text-sm font-medium transition cursor-pointer flex items-center gap-1.5 ${
+              className={`shrink-0 h-8 px-3 rounded-md text-xs sm:text-sm font-medium transition cursor-pointer flex items-center gap-1.5 ${
                 subTab === "guests"
                   ? "bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-xs font-semibold"
                   : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100"
@@ -376,7 +376,7 @@ export function UserManagementTab({ triggerToast }: UserManagementTabProps) {
               type="button"
               data-testid="users-tab-hosts"
               onClick={() => setSubTab("hosts")}
-              className={`h-8 px-3 rounded-md text-xs sm:text-sm font-medium transition cursor-pointer flex items-center gap-1.5 ${
+              className={`shrink-0 h-8 px-3 rounded-md text-xs sm:text-sm font-medium transition cursor-pointer flex items-center gap-1.5 ${
                 subTab === "hosts"
                   ? "bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-xs font-semibold"
                   : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100"
@@ -390,7 +390,7 @@ export function UserManagementTab({ triggerToast }: UserManagementTabProps) {
               type="button"
               data-testid="users-tab-cards"
               onClick={() => setSubTab("cards")}
-              className={`h-8 px-3 rounded-md text-xs font-medium transition cursor-pointer flex items-center gap-1.5 ${
+              className={`shrink-0 h-8 px-3 rounded-md text-xs font-medium transition cursor-pointer flex items-center gap-1.5 ${
                 subTab === "cards"
                   ? "bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-xs font-semibold"
                   : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100"
@@ -404,7 +404,7 @@ export function UserManagementTab({ triggerToast }: UserManagementTabProps) {
               type="button"
               data-testid="users-tab-activity"
               onClick={() => setSubTab("activity")}
-              className={`h-8 px-3 rounded-md text-xs font-medium transition cursor-pointer flex items-center gap-1.5 ${
+              className={`shrink-0 h-8 px-3 rounded-md text-xs font-medium transition cursor-pointer flex items-center gap-1.5 ${
                 subTab === "activity"
                   ? "bg-white dark:bg-slate-900 text-slate-900 dark:text-slate-100 shadow-xs font-semibold"
                   : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100"

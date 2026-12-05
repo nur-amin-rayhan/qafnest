@@ -116,7 +116,7 @@ export function HostTermsView({ initialCms }: HostTermsViewProps) {
                   </div>
 
                   <div
-                    className="prose prose-slate dark:prose-invert max-w-none prose-headings:text-slate-900 dark:prose-headings:text-white prose-h2:text-lg prose-h2:font-bold prose-h2:mt-6 prose-h2:mb-2 prose-p:text-sm prose-p:leading-relaxed prose-li:text-sm prose-strong:text-slate-900 dark:prose-strong:text-white"
+                    className="prose prose-slate dark:prose-invert max-w-none text-[15px] sm:text-[16px] leading-[1.85] text-slate-700 dark:text-slate-200 [&_h2]:text-lg [&_h2]:font-bold [&_h2]:mt-6 [&_h2]:mb-2 [&_h3]:text-lg [&_h3]:sm:text-xl [&_h3]:font-bold [&_p]:text-sm [&_p]:sm:text-[15px] [&_p]:leading-relaxed [&_li]:text-sm [&_li]:leading-relaxed [&_strong]:text-slate-900 dark:[&_strong]:text-white [&_a]:text-[#4F2396] dark:[&_a]:text-purple-300 [&_a]:font-semibold [&_a]:underline [&_a]:decoration-[#4F2396]/50 dark:[&_a]:decoration-purple-400/60 [&_a]:underline-offset-4 hover:[&_a]:text-[#6D28D9] dark:hover:[&_a]:text-purple-200"
                     dangerouslySetInnerHTML={{ __html: cleanHtml }}
                   />
                 </article>

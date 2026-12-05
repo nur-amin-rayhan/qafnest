@@ -79,7 +79,7 @@ export function ReviewsFilterBar({
       </div>
 
       {/* Live Search */}
-      <div className="flex items-center gap-2 h-8 px-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 focus-within:border-[#4F2396] transition-colors min-w-[240px]">
+      <div className="flex items-center gap-2 h-8 px-3 rounded-lg border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 focus-within:border-[#4F2396] transition-colors w-full sm:w-auto sm:min-w-[240px]">
         <Search size={14} className="text-slate-400 dark:text-slate-500 shrink-0" />
         <input
           type="text"

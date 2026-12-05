@@ -135,6 +135,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
           .map((d) => d.city.trim().toLowerCase())
       : CITIES;
   for (const city of Array.from(new Set(activeCities))) {
+    addBilingualPath(`/stays/${encodeURIComponent(city)}`, now, "daily", 0.85);
     addBilingualPath(`/search?city=${encodeURIComponent(city)}`, now, "daily", 0.8);
   }
 

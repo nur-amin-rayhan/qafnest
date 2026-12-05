@@ -182,8 +182,8 @@ export function PropertiesManagementTab({
           </div>
         </div>
 
-        {/* Desktop Table View (lg+) */}
-        <div className="hidden lg:block w-full overflow-x-auto">
+        {/* Desktop Table View (xl+) */}
+        <div className="hidden xl:block w-full overflow-x-auto">
           <table className="table-fixed w-full min-w-[880px] border-collapse text-start">
             <colgroup>
               <col style={{ width: "34%" }} />
@@ -246,8 +246,8 @@ export function PropertiesManagementTab({
           </table>
         </div>
 
-        {/* Mobile & Tablet Card Layout (< lg) */}
-        <div className="block lg:hidden w-full divide-y divide-slate-100">
+        {/* Mobile & Tablet Card Layout (< xl) */}
+        <div className="block xl:hidden w-full divide-y divide-slate-100 dark:divide-slate-800">
           {filteredProperties.length === 0 ? (
             <div className="py-12 text-center text-slate-400 text-xs">
               {t(

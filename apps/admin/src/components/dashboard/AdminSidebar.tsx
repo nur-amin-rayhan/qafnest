@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect } from "react";
 import Link from "next/link";
 import {
   LayoutDashboard,
@@ -13,6 +13,11 @@ import {
   Users,
   MessageSquare,
   Settings,
+  Globe,
+  LogOut,
+  Moon,
+  RefreshCw,
+  Sun,
   X,
   type LucideIcon,
 } from "lucide-react";
@@ -26,6 +31,9 @@ interface AdminSidebarProps {
   pendingPayoutsCount?: number;
   overduePayoutsCount?: number;
   onNavItemClick?: () => void;
+  userEmail?: string;
+  onSignOut?: () => void;
+  onRefresh?: () => void;
 }
 
 interface NavGroup {
@@ -52,8 +60,28 @@ export default function AdminSidebar({
   pendingPayoutsCount = 0,
   overduePayoutsCount = 0,
   onNavItemClick,
+  userEmail,
+  onSignOut,
+  onRefresh,
 }: AdminSidebarProps) {
-  const { dir, t, mobileSidebarOpen, setMobileSidebarOpen } = useAdminAuth();
+  const { dir, lang, toggleLang, isDark, toggleTheme, t, mobileSidebarOpen, setMobileSidebarOpen } =
+    useAdminAuth();
+
+  useEffect(() => {
+    if (!mobileSidebarOpen) return;
+    const prevOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const handleKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        setMobileSidebarOpen(false);
+      }
+    };
+    window.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.body.style.overflow = prevOverflow;
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [mobileSidebarOpen, setMobileSidebarOpen]);
 
   const navGroups: NavGroup[] = [
     {
@@ -119,18 +147,18 @@ export default function AdminSidebar({
         <div
           role="presentation"
           onClick={() => setMobileSidebarOpen(false)}
-          className="fixed inset-0 z-40 bg-black/40 backdrop-blur-sm lg:hidden transition-opacity"
+          className="fixed inset-0 z-[45] bg-black/40 backdrop-blur-sm xl:hidden transition-opacity"
         />
       )}
 
       <aside
         dir={dir}
-        className={`fixed top-0 bottom-0 start-0 h-full w-64 bg-white dark:bg-[#0E0D16] z-50 flex flex-col justify-between border-e border-[#E5E7EB] dark:border-slate-800 transition-transform duration-300 ease-in-out ${
+        className={`fixed top-0 bottom-0 start-0 h-full w-[280px] sm:w-[300px] max-w-[85vw] xl:w-64 bg-white dark:bg-[#0E0D16] z-50 flex flex-col justify-between border-e border-[#E5E7EB] dark:border-slate-800 transition-transform duration-300 ease-in-out ${
           mobileSidebarOpen
             ? "translate-x-0"
             : dir === "rtl"
-            ? "translate-x-full lg:translate-x-0"
-            : "-translate-x-full lg:translate-x-0"
+            ? "translate-x-full xl:translate-x-0"
+            : "-translate-x-full xl:translate-x-0"
         }`}
       >
         <div className="flex flex-col flex-1 min-h-0">
@@ -160,7 +188,7 @@ export default function AdminSidebar({
             <button
               type="button"
               onClick={() => setMobileSidebarOpen(false)}
-              className="lg:hidden p-1 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
+              className="xl:hidden p-1 rounded-md text-slate-400 hover:text-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer"
               title={t("Close Menu", "إغلاق القائمة")}
             >
               <X size={18} />
@@ -225,6 +253,69 @@ export default function AdminSidebar({
               </div>
             ))}
           </nav>
+        </div>
+
+        {/* Mobile/Tablet Drawer Quick Controls (< xl) */}
+        <div className="xl:hidden px-3 py-3 border-t border-slate-200/90 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50 space-y-2.5 shrink-0">
+          <div className={`grid gap-2 ${onRefresh ? "grid-cols-3" : "grid-cols-2"}`}>
+            <button
+              type="button"
+              onClick={toggleLang}
+              className="flex items-center justify-center gap-1.5 h-9 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-2 text-xs font-bold text-slate-700 dark:text-slate-200 hover:border-[#4F2396] transition cursor-pointer"
+            >
+              <Globe size={14} className="text-[#4F2396] dark:text-purple-300 shrink-0" />
+              <span className="truncate">{lang === "ar" ? "English" : "العربية"}</span>
+            </button>
+            <button
+              type="button"
+              onClick={toggleTheme}
+              className="flex items-center justify-center gap-1.5 h-9 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-2 text-xs font-bold text-slate-700 dark:text-slate-200 hover:border-[#4F2396] transition cursor-pointer"
+            >
+              {isDark ? (
+                <Sun size={14} className="text-amber-400 shrink-0" />
+              ) : (
+                <Moon size={14} className="text-[#4F2396] shrink-0" />
+              )}
+              <span className="truncate">{isDark ? t("Light", "فاتح") : t("Dark", "داكن")}</span>
+            </button>
+            {onRefresh && (
+              <button
+                type="button"
+                onClick={() => {
+                  onRefresh();
+                  setMobileSidebarOpen(false);
+                }}
+                className="flex items-center justify-center gap-1.5 h-9 rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-2 text-xs font-bold text-slate-700 dark:text-slate-200 hover:border-[#4F2396] transition cursor-pointer"
+              >
+                <RefreshCw size={13} className="shrink-0" />
+                <span className="truncate">{t("Sync", "تحديث")}</span>
+              </button>
+            )}
+          </div>
+
+          {onSignOut && (
+            <div className="flex items-center justify-between gap-2 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 px-3 py-2">
+              <div className="flex items-center gap-2 min-w-0">
+                <div className="w-7 h-7 rounded-full bg-purple-100 dark:bg-purple-950/60 text-[#4F2396] dark:text-purple-300 flex items-center justify-center font-bold text-[11px] shrink-0">
+                  {(userEmail?.split("@")[0] || "AD").slice(0, 2).toUpperCase()}
+                </div>
+                <span className="text-xs font-semibold text-slate-700 dark:text-slate-200 truncate">
+                  {userEmail?.split("@")[0] || t("Admin", "المدير")}
+                </span>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileSidebarOpen(false);
+                  onSignOut();
+                }}
+                className="inline-flex items-center gap-1 rounded-lg px-2.5 py-1.5 text-xs font-bold text-rose-600 dark:text-rose-400 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition cursor-pointer shrink-0"
+              >
+                <LogOut size={13} />
+                <span>{t("Sign out", "خروج")}</span>
+              </button>
+            </div>
+          )}
         </div>
 
         {/* Live Sync Status Footer */}

@@ -1,12 +1,13 @@
 "use client";
 
 import React, { useEffect, useState, useCallback } from "react";
-import { Info, CalendarCheck, Home } from "lucide-react";
+import { Info, CalendarCheck, Home, X } from "lucide-react";
 import { useRouter } from "next/navigation";
 import { useAdminAuth } from "@/context/AdminAuthContext";
 import { getAdminTabHref, resolveAdminSlugToTab } from "@/lib/adminRoutes";
 import AdminSidebar from "@/components/dashboard/AdminSidebar";
 import AdminHeader from "@/components/dashboard/AdminHeader";
+import { AdminMobileBottomBar } from "@/components/dashboard/AdminMobileBottomBar";
 import BookingDrawer from "@/components/dashboard/BookingDrawer";
 import { PropertyDetailDrawer } from "@/components/dashboard/PropertyDetailDrawer";
 import { PropertyReviewModal } from "@/components/dashboard/PropertyReviewModal";
@@ -34,7 +35,7 @@ interface AdminDashboardShellProps {
 
 export function AdminDashboardShell({ initialTab = "dashboard-overview" }: AdminDashboardShellProps) {
   const router = useRouter();
-  const { user, signOut, dir, t } = useAdminAuth();
+  const { user, signOut, dir, t, mobileSidebarOpen, setMobileSidebarOpen } = useAdminAuth();
   const [activeTab, setActiveTabState] = useState<NavTab>(initialTab);
 
   useEffect(() => {
@@ -232,7 +233,7 @@ export function AdminDashboardShell({ initialTab = "dashboard-overview" }: Admin
     <div dir={dir} className="bg-[#FAFAFB] dark:bg-[#09080F] text-slate-900 dark:text-slate-100 antialiased min-h-screen w-full max-w-full overflow-x-hidden font-sans">
       {/* Toast Notification */}
       <div
-        className={`fixed bottom-6 end-6 transform transition-all duration-300 pointer-events-none z-50 bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 px-4 py-3 rounded-xl shadow-xl flex items-center gap-3 border border-slate-800 dark:border-slate-200 ${
+        className={`fixed bottom-[calc(4.75rem+env(safe-area-inset-bottom))] xl:bottom-6 end-4 sm:end-6 max-w-[calc(100vw-2rem)] transform transition-all duration-300 pointer-events-none z-50 bg-slate-900 text-white dark:bg-slate-100 dark:text-slate-900 px-4 py-3 rounded-xl shadow-xl flex items-center gap-3 border border-slate-800 dark:border-slate-200 ${
           toastMsg ? "translate-y-0 opacity-100" : "translate-y-24 opacity-0"
         }`}
       >
@@ -291,10 +292,11 @@ export function AdminDashboardShell({ initialTab = "dashboard-overview" }: Admin
               <button
                 type="button"
                 onClick={() => dismissLiveAlert(alert.id)}
-                className="p-1 rounded hover:bg-gray-100 text-gray-400 hover:text-gray-700 shrink-0 cursor-pointer"
+                className="p-1 rounded hover:bg-gray-100 dark:hover:bg-slate-800 text-gray-400 hover:text-gray-700 dark:hover:text-slate-200 shrink-0 cursor-pointer"
                 title={t("Dismiss", "إغلاق")}
+                aria-label={t("Dismiss", "إغلاق")}
               >
-                <span className="material-symbols-outlined text-[16px]">close</span>
+                <X size={16} />
               </button>
             </div>
           ))}
@@ -338,12 +340,15 @@ export function AdminDashboardShell({ initialTab = "dashboard-overview" }: Admin
         }}
       />
 
-      {/* Aside Nav (Fixed Start 72 on Desktop, Slide-over on Mobile) */}
+      {/* Aside Nav (Fixed Start 64 on xl Desktop, Slide-over Drawer on Mobile & Tablet) */}
       <AdminSidebar
         activeTab={activeTab}
         setActiveTab={setActiveTab}
         pendingPayoutsCount={metrics.pendingPayoutsCount}
         overduePayoutsCount={metrics.overduePayoutsCount}
+        userEmail={user?.email}
+        onSignOut={signOut}
+        onRefresh={loadLiveAdminData}
         onNavItemClick={() => {
           setSelectedBooking(null);
           setSelectedPropertyForDetail(null);
@@ -353,7 +358,7 @@ export function AdminDashboardShell({ initialTab = "dashboard-overview" }: Admin
       />
 
       {/* Main Content Area */}
-      <div className="lg:ps-64 flex flex-col min-h-screen w-full min-w-0 max-w-full transition-all duration-300">
+      <div className="xl:ps-64 flex flex-col min-h-screen w-full min-w-0 max-w-full transition-all duration-300">
         {/* Header */}
         <AdminHeader
           searchQuery={searchQuery}
@@ -375,7 +380,7 @@ export function AdminDashboardShell({ initialTab = "dashboard-overview" }: Admin
         />
 
         {/* Main Canvas */}
-        <main className="w-full min-w-0 max-w-full min-h-screen pt-20 sm:pt-24 pb-12 flex-1 bg-[#F8FAFC] dark:bg-[#0A0910] text-slate-900 dark:text-slate-100 px-4 sm:px-6 lg:px-8">
+        <main className="w-full min-w-0 max-w-full min-h-screen pt-20 sm:pt-24 pb-24 xl:pb-12 flex-1 bg-[#F8FAFC] dark:bg-[#0A0910] text-slate-900 dark:text-slate-100 px-4 sm:px-6 xl:px-8">
           <div className="flex flex-col w-full max-w-[1600px] mx-auto space-y-6">
             {errorMsg && (
               <div className="p-3.5 rounded-xl bg-error/10 border border-error/20 text-error text-xs font-bold">
@@ -546,6 +551,26 @@ export function AdminDashboardShell({ initialTab = "dashboard-overview" }: Admin
           </div>
         </main>
       </div>
+
+      {/* Sticky Mobile & Tablet Bottom Navigation Bar (< xl, matching Host & Guest) */}
+      <AdminMobileBottomBar
+        activeTab={activeTab}
+        onSelectTab={(tab) => {
+          setActiveTab(tab);
+          setMobileSidebarOpen(false);
+          setSelectedBooking(null);
+          setSelectedPropertyForDetail(null);
+          clearUrlQueryParam("bookingId");
+          clearUrlQueryParam("propertyId");
+        }}
+        onOpenMenu={() => setMobileSidebarOpen(!mobileSidebarOpen)}
+        mobileMenuOpen={mobileSidebarOpen}
+        dir={dir}
+        t={t}
+        pendingVerification={metrics.pendingVerification}
+        pendingPayoutsCount={metrics.pendingPayoutsCount}
+        overduePayoutsCount={metrics.overduePayoutsCount}
+      />
     </div>
   );
 }

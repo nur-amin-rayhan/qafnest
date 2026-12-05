@@ -1,6 +1,7 @@
 "use client";
 
 import React from "react";
+import { Clock } from "lucide-react";
 
 interface PreviewPricingSidebarProps {
   isUnpublished: boolean;
@@ -46,7 +47,7 @@ export function PreviewPricingSidebar({
         {isUnpublished && (
           <div className="mb-5 rounded-2xl border border-amber-500/40 bg-amber-500/10 p-3.5 text-xs">
             <div className="flex items-center gap-2 font-bold text-amber-600 dark:text-amber-300 mb-1">
-              <span className="material-symbols-outlined text-[18px]">hourglass_top</span>
+              <Clock className="h-4 w-4 shrink-0" />
               <span>{t("قيد المراجعة • نمط المعاينة", "Under Review • Preview Mode")}</span>
             </div>
             <p className="text-gray-600 dark:text-gray-300 leading-relaxed text-[11px]">

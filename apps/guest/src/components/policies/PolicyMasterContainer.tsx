@@ -127,7 +127,7 @@ export default function PolicyMasterContainer({ initialCms }: PolicyMasterContai
 
                 {/* Rich Rendered Content with enhanced font size & line height */}
                 <div
-                  className="prose prose-slate dark:prose-invert max-w-none text-[15.5px] sm:text-[17px] leading-[1.85] sm:leading-[1.95] text-slate-700 dark:text-slate-200 font-normal [&>h3]:text-xl [&>h3]:sm:text-2xl [&>h4]:text-lg [&>h4]:sm:text-xl [&>p]:mb-5 [&>ul]:mb-5 [&>li]:leading-relaxed"
+                  className="prose prose-slate dark:prose-invert max-w-none text-[15.5px] sm:text-[17px] leading-[1.85] sm:leading-[1.95] text-slate-700 dark:text-slate-200 font-normal [&>h3]:text-xl [&>h3]:sm:text-2xl [&>h4]:text-lg [&>h4]:sm:text-xl [&>p]:mb-5 [&>ul]:mb-5 [&>li]:leading-relaxed [&_a]:text-[#4F2396] dark:[&_a]:text-violet-300 [&_a]:font-semibold [&_a]:underline [&_a]:underline-offset-4 hover:[&_a]:opacity-80"
                   dangerouslySetInnerHTML={{ __html: sanitizeCmsHtml(htmlContent) }}
                 />
               </article>
