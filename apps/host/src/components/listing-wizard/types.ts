@@ -267,6 +267,7 @@ export const WIZARD_STEPS = {
   PROPERTY_FEATURES: 10,
   DESCRIPTION: 11,
   PHOTOS: 12,
+  VIDEO: 13,
 } as const;
 
 export function getVisibleWizardSteps(mainFacilities: string[]): number[] {
@@ -285,7 +286,8 @@ export function getVisibleWizardSteps(mainFacilities: string[]): number[] {
     WIZARD_STEPS.PROPERTY_AMENITIES,
     WIZARD_STEPS.PROPERTY_FEATURES,
     WIZARD_STEPS.DESCRIPTION,
-    WIZARD_STEPS.PHOTOS
+    WIZARD_STEPS.PHOTOS,
+    WIZARD_STEPS.VIDEO
   );
   return steps;
 }

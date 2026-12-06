@@ -11,6 +11,7 @@ import { StepDetailsPricing } from "@/components/listing-wizard/StepDetailsPrici
 import { StepSpecifications } from "@/components/listing-wizard/StepSpecifications";
 import { StepAmenitiesFeatures } from "@/components/listing-wizard/StepAmenitiesFeatures";
 import { StepPhotosDescription } from "@/components/listing-wizard/StepPhotosDescription";
+import { StepVideoUpload } from "@/components/listing-wizard/StepVideoUpload";
 import type { PropertyDeletionReasonCode } from "@qafnest/shared";
 import { DeletePropertyModal } from "@/components/dashboard/properties/DeletePropertyModal";
 import { deleteHostPropertyRequest } from "@/lib/hostPropertyActions";
@@ -357,6 +358,17 @@ function NewPropertyWizardInner() {
                 handleAddPhotos={handleAddPhotos}
                 optimizingPhotos={optimizingPhotos}
                 lang={lang}
+                t={t}
+              />
+            )}
+
+            {step === WIZARD_STEPS.VIDEO && (
+              <StepVideoUpload
+                videos={draft.videos || []}
+                propertyTitle={draft.title}
+                propertyTitleAr={draft.titleAr}
+                onChangeVideos={(nextVideos) => updateDraft("videos", nextVideos)}
+                onSkip={() => void handleNext()}
                 t={t}
               />
             )}

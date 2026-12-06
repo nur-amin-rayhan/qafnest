@@ -15,7 +15,7 @@ import {
   mapPropertyToWizardDraft,
 } from "./wizardDraftMapper";
 
-export const TOTAL_STEPS = 13;
+export const TOTAL_STEPS = 14;
 export const DRAFT_STORAGE_KEY = "qafnest-host-listing-draft-v3";
 
 interface UseWizardDraftOptions {

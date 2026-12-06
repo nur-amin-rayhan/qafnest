@@ -103,15 +103,15 @@ export async function GET(request: NextRequest) {
   }
 
   const res = renderCallbackPage(
-    "YouTube Channel Connected",
+    "YouTube Authorization Confirmed",
     `<div style="display:inline-block;background:#dcfce7;color:#166534;font-size:12px;font-weight:800;padding:5px 12px;border-radius:999px;margin-bottom:12px;">
-       ✓ AUTHORIZED &amp; CONNECTED
+       ✓ OAUTH CONSENT CONFIRMED
      </div>
-     <h1 style="margin:0 0 10px;font-size:20px;font-weight:800;color:#0f172a;">Official YouTube Channel Connected</h1>
+     <h1 style="margin:0 0 10px;font-size:20px;font-weight:800;color:#0f172a;">Google OAuth Authorization Confirmed</h1>
      <p style="margin:0 0 18px;font-size:14px;line-height:1.65;color:#475569;">
-       Google OAuth 2.0 authorization verified with scope <code>${escapeHtml(
+       Google OAuth 2.0 consent and authorization-code exchange succeeded with scope <code>${escapeHtml(
          tokenData.scope || YOUTUBE_UPLOAD_SCOPE
-       )}</code>. You can now upload property tour videos directly from your listings.
+       )}</code>. QafNest uploads use the channel credentials configured securely on the server; this browser callback does not store or replace the server refresh token.
      </p>
      <a href="/en/app/properties" style="display:inline-block;background:#4F2396;color:#ffffff;text-decoration:none;font-weight:700;font-size:14px;padding:12px 22px;border-radius:12px;">
        Go to My Properties &rarr;

@@ -2,6 +2,22 @@ const YT_TOKEN_URL = "https://oauth2.googleapis.com/token";
 const YT_UPLOAD_URL =
   "https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status";
 
+export const QAFNEST_YOUTUBE_TITLE_PREFIX = "QafNest · ";
+export const YOUTUBE_VIDEO_TITLE_MAX_LENGTH = 100;
+
+export function buildQafNestYouTubeTitle(title: string): string {
+  return `${QAFNEST_YOUTUBE_TITLE_PREFIX}${title.trim()}`;
+}
+
+export function isValidQafNestYouTubeTitle(title: unknown): title is string {
+  if (typeof title !== "string") return false;
+  return (
+    title.startsWith(QAFNEST_YOUTUBE_TITLE_PREFIX) &&
+    title.slice(QAFNEST_YOUTUBE_TITLE_PREFIX.length).trim().length > 0 &&
+    Array.from(title).length <= YOUTUBE_VIDEO_TITLE_MAX_LENGTH
+  );
+}
+
 export function isYouTubeConfigured(): boolean {
   const clientId = (process.env.YOUTUBE_CLIENT_ID || "").trim();
   const clientSecret = (process.env.YOUTUBE_CLIENT_SECRET || "").trim();
@@ -89,6 +105,10 @@ export async function createYouTubeResumableUploadUrl(params: {
   fileSize?: number;
   origin?: string;
 }): Promise<{ uploadUrl: string }> {
+  if (!isValidQafNestYouTubeTitle(params.title)) {
+    throw new Error("YouTube title must include the QafNest prefix and be 100 characters or fewer.");
+  }
+
   const accessToken = await getYouTubeAccessToken();
   const defaultPrivacy = (process.env.YOUTUBE_DEFAULT_PRIVACY || "unlisted").trim().toLowerCase();
   const privacyStatus =
@@ -112,7 +132,7 @@ export async function createYouTubeResumableUploadUrl(params: {
     headers,
     body: JSON.stringify({
       snippet: {
-        title: params.title.slice(0, 100),
+        title: params.title,
         description: (params.description || "Uploaded via QafNest Host Partner Portal").slice(0, 4500),
         categoryId: "19",
       },
