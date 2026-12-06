@@ -37,6 +37,17 @@ export function StepVideoUpload({
   const titleLength = Array.from(fullTitle).length;
 
   useEffect(() => {
+    if (titleEdited) return;
+    const nextTitle =
+      titleLanguage === "ar"
+        ? propertyTitleAr.trim() || propertyTitle.trim()
+        : propertyTitle.trim() || propertyTitleAr.trim();
+    if (nextTitle) {
+      setTitle(nextTitle);
+    }
+  }, [propertyTitle, propertyTitleAr, titleLanguage, titleEdited]);
+
+  useEffect(() => {
     if (typeof window === "undefined") return;
     const params = new URLSearchParams(window.location.search);
     const hasParam = params.get("yt_oauth") === "connected";
@@ -46,13 +57,37 @@ export function StepVideoUpload({
     if (hasParam || hasCookie) {
       setOauthAuthorized(true);
     }
+
+    const onMessage = (event: MessageEvent) => {
+      if (event.origin !== window.location.origin) return;
+      if (event.data && typeof event.data === "object" && event.data.type === "qafnest_yt_oauth_connected") {
+        setOauthAuthorized(true);
+      }
+    };
+    window.addEventListener("message", onMessage);
+    return () => window.removeEventListener("message", onMessage);
   }, []);
 
   const startGoogleOAuth = () => {
     if (typeof window === "undefined") return;
+    const width = 540;
+    const height = 700;
+    const left = Math.max(0, Math.round(window.screenX + (window.outerWidth - width) / 2));
+    const top = Math.max(0, Math.round(window.screenY + (window.outerHeight - height) / 2));
+    const popup = window.open(
+      "/api/auth/youtube/connect?start=1&popup=1",
+      "qafnest_yt_oauth",
+      `width=${width},height=${height},left=${left},top=${top},resizable=yes,scrollbars=yes`
+    );
+    if (popup) {
+      popup.focus();
+      return;
+    }
+
+    // Fallback when popups are blocked: preserve draft with mode=resume (never mode=new)
     const current = new URL(window.location.href);
     current.searchParams.delete("yt_oauth");
-    if (!current.searchParams.get("edit") && !current.searchParams.get("mode")) {
+    if (!current.searchParams.get("edit")) {
       current.searchParams.set("mode", "resume");
     }
     const returnTo = `${current.pathname}${current.search}`;

@@ -3,6 +3,7 @@ import { escapeHtml } from "@qafnest/shared/escapeHtml";
 
 const OAUTH_STATE_COOKIE = "qafnest_host_yt_oauth_state";
 const OAUTH_RETURN_TO_COOKIE = "qafnest_host_yt_return_to";
+const OAUTH_POPUP_COOKIE = "qafnest_host_yt_popup";
 const OAUTH_VERIFIED_COOKIE = "qafnest_yt_oauth_verified";
 const YOUTUBE_UPLOAD_SCOPE = "https://www.googleapis.com/auth/youtube.upload";
 
@@ -110,6 +111,39 @@ export async function GET(request: NextRequest) {
        <a href="/api/auth/youtube/connect" style="color:#4F2396;font-weight:700;font-size:14px;">Try Again</a>`,
       400
     );
+  }
+
+  const isPopup = request.cookies.get(OAUTH_POPUP_COOKIE)?.value === "1";
+  if (isPopup) {
+    const popupRes = renderCallbackPage(
+      "YouTube Authorization Confirmed",
+      `<div style="display:inline-block;background:#dcfce7;color:#166534;font-size:12px;font-weight:800;padding:5px 12px;border-radius:999px;margin-bottom:12px;">
+         ✓ OAUTH CONSENT CONFIRMED
+       </div>
+       <h1 style="margin:0 0 10px;font-size:20px;font-weight:800;color:#0f172a;">Google OAuth Authorization Confirmed</h1>
+       <p style="margin:0 0 14px;font-size:14px;line-height:1.65;color:#475569;">
+         Authorized scope <code>${escapeHtml(tokenData.scope || YOUTUBE_UPLOAD_SCOPE)}</code>. Returning to your property video upload step…
+       </p>
+       <script>
+         try {
+           if (window.opener && !window.opener.closed) {
+             window.opener.postMessage({ type: "qafnest_yt_oauth_connected" }, window.location.origin);
+           }
+         } catch (e) {}
+         setTimeout(function () { window.close(); }, 350);
+       </script>`
+    );
+    popupRes.cookies.delete(OAUTH_STATE_COOKIE);
+    popupRes.cookies.delete(OAUTH_RETURN_TO_COOKIE);
+    popupRes.cookies.delete(OAUTH_POPUP_COOKIE);
+    popupRes.cookies.set(OAUTH_VERIFIED_COOKIE, "1", {
+      httpOnly: false,
+      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
+      path: "/",
+      maxAge: 60 * 60 * 24 * 7,
+    });
+    return popupRes;
   }
 
   const returnTo = sanitizeReturnTo(request.cookies.get(OAUTH_RETURN_TO_COOKIE)?.value);

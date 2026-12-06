@@ -4,6 +4,7 @@ import { escapeHtml } from "@qafnest/shared/escapeHtml";
 
 const OAUTH_STATE_COOKIE = "qafnest_host_yt_oauth_state";
 const OAUTH_RETURN_TO_COOKIE = "qafnest_host_yt_return_to";
+const OAUTH_POPUP_COOKIE = "qafnest_host_yt_popup";
 const YOUTUBE_UPLOAD_SCOPE = "https://www.googleapis.com/auth/youtube.upload";
 
 function sanitizeReturnTo(raw: string | null): string {
@@ -43,6 +44,7 @@ export async function GET(request: NextRequest) {
   }
 
   const returnTo = sanitizeReturnTo(url.searchParams.get("returnTo"));
+  const isPopup = url.searchParams.get("popup") === "1";
 
   if (url.searchParams.get("start") !== "1") {
     const startHref = returnTo
@@ -112,6 +114,17 @@ export async function GET(request: NextRequest) {
     });
   } else {
     response.cookies.delete(OAUTH_RETURN_TO_COOKIE);
+  }
+  if (isPopup) {
+    response.cookies.set(OAUTH_POPUP_COOKIE, "1", {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
+      path: "/",
+      maxAge: 600,
+    });
+  } else {
+    response.cookies.delete(OAUTH_POPUP_COOKIE);
   }
   return response;
 }

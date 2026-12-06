@@ -51,7 +51,10 @@ export function useWizardDraft({ mode, editId, lang, t }: UseWizardDraftOptions)
     try {
       localStorage.removeItem("qafnest-host-listing-draft-v1");
       localStorage.removeItem("qafnest-host-listing-draft-v2");
-      if (mode === "new") {
+      const isOAuthReturn =
+        typeof window !== "undefined" &&
+        new URLSearchParams(window.location.search).get("yt_oauth") === "connected";
+      if (mode === "new" && !isOAuthReturn) {
         localStorage.removeItem(DRAFT_STORAGE_KEY);
         setDraft(INITIAL_DRAFT);
         setPin({ x: 50, y: 50 });
