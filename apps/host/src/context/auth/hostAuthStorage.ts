@@ -41,6 +41,15 @@ export interface HostAuthContextType {
 
 export const HOST_CACHE_KEY = "qafnest_cached_host_auth";
 export const HOST_COOKIE_KEY = "qafnest_has_host_session";
+export const REVIEWER_HOST_DEFAULT_ID = "00000000-0000-0000-0000-000000000099";
+
+export function isReviewerHostUser(user?: User | null): boolean {
+  if (!user) return false;
+  return (
+    user.app_metadata?.reviewer_session === true ||
+    user.id === REVIEWER_HOST_DEFAULT_ID
+  );
+}
 
 function clearLegacyHostCookies() {
   if (typeof document === "undefined") return;
@@ -79,12 +88,15 @@ export async function setHostSessionCookie(tokenOrActive: string | boolean): Pro
           return;
         }
       }
-      if (isDevMode && typeof window !== "undefined") {
+      if (typeof window !== "undefined") {
         const raw = localStorage.getItem(HOST_CACHE_KEY);
         if (raw) {
           try {
             const parsed = JSON.parse(raw);
-            if (parsed?.user?.id === devHostId) {
+            if (
+              (isDevMode && parsed?.user?.id === devHostId) ||
+              isReviewerHostUser(parsed?.user)
+            ) {
               return;
             }
           } catch {}
@@ -127,7 +139,10 @@ export function setCachedHostAuth(data: { user: User; profile: HostProfile } | n
     const devHostId = process.env.NEXT_PUBLIC_DEV_HOST_ID || "00000000-0000-0000-0000-000000000002";
     if (data) {
       localStorage.setItem(HOST_CACHE_KEY, JSON.stringify(data));
-      if (process.env.NODE_ENV !== "production" && data.user?.id === devHostId) {
+      if (
+        (process.env.NODE_ENV !== "production" && data.user?.id === devHostId) ||
+        isReviewerHostUser(data.user)
+      ) {
         return;
       }
       void setHostSessionCookie(true);

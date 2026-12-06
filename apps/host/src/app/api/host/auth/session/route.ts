@@ -4,7 +4,11 @@ import {
   authorizeHostPortalAccount,
   verifyFirebaseTokenPayload,
 } from "@/lib/auth/serverAuth";
-import { signPortalSessionToken } from "@qafnest/shared/portalSessionEdge";
+import {
+  parseCookieValue,
+  signPortalSessionToken,
+  verifyPortalSessionTokenEdge,
+} from "@qafnest/shared/portalSessionEdge";
 import { normalizePhoneInput, normalizeSaudiPhone } from "@qafnest/shared/phone";
 
 export async function POST(request: NextRequest) {
@@ -93,6 +97,16 @@ export async function POST(request: NextRequest) {
   }
 
   if (!uid) {
+    const existingCookie = parseCookieValue(
+      request.headers.get("cookie") || "",
+      "qafnest_has_host_session"
+    );
+    if (existingCookie) {
+      const verified = await verifyPortalSessionTokenEdge(existingCookie, "host");
+      if (verified) {
+        return NextResponse.json({ authenticated: true, role: "host" });
+      }
+    }
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
 

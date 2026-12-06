@@ -15,6 +15,7 @@ import {
   setHostSessionCookie,
   getCachedHostAuth,
   setCachedHostAuth,
+  isReviewerHostUser,
   mapFirebaseHostUser,
   buildFallbackHostProfile,
   mapDbHostProfile,
@@ -176,8 +177,10 @@ export function HostAuthProvider({
     const devHostId = process.env.NEXT_PUBLIC_DEV_HOST_ID || "00000000-0000-0000-0000-000000000002";
 
     const isCurrentDevHost = () => {
-      if (process.env.NODE_ENV === "production" || typeof window === "undefined") return false;
+      if (typeof window === "undefined") return false;
       const cached = getCachedHostAuth();
+      if (isReviewerHostUser(cached?.user)) return true;
+      if (process.env.NODE_ENV === "production") return false;
       return cached?.user?.id === devHostId;
     };
 

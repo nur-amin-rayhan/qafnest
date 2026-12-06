@@ -80,7 +80,7 @@ export async function POST(request: NextRequest) {
   const user = {
     id: reviewerHostId,
     email: configuredEmail,
-    app_metadata: { provider: "email", role: "host" },
+    app_metadata: { provider: "email", role: "host", reviewer_session: true },
     user_metadata: { full_name: reviewerHostName, role: "host" },
     aud: "authenticated",
     created_at: new Date().toISOString(),
