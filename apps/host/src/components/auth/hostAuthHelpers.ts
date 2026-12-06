@@ -67,6 +67,30 @@ export async function executeHostEmailAuth({
         shouldFinish: true,
       };
     } catch (err) {
+      const reviewerRes = await fetch("/api/host/auth/reviewer-login", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ email, password }),
+      }).catch(() => null);
+      if (reviewerRes?.ok) {
+        const reviewerData = (await reviewerRes.json()) as {
+          success?: boolean;
+          user?: User;
+          profile?: HostProfile | null;
+        };
+        if (reviewerData?.success && reviewerData.user) {
+          setHostUser(reviewerData.user, reviewerData.profile ?? null);
+          return {
+            success: true,
+            message:
+              effectiveLang === "ar"
+                ? "مرحباً بعودتك! جارٍ الدخول..."
+                : "Welcome back! Signing in...",
+            shouldFinish: true,
+          };
+        }
+      }
+
       if (process.env.NODE_ENV !== "production") {
         const res = await fetch("/api/host/auth/dev-login", {
           method: "POST",

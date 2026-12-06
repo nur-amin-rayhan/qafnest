@@ -48,6 +48,7 @@
     "./redisClient": "./redisClient.ts",
     "./r2Storage": "./r2Storage.ts",
     "./youtubeService": "./youtubeService.ts",
+    "./googleYoutubeLegalContent": "./googleYoutubeLegalContent.ts",
     "./notificationStore": "./notificationStore.ts",
     "./notificationDispatcher": "./notificationDispatcher.ts",
     "./nextConfigSecurity.mjs": "./nextConfigSecurity.mjs"

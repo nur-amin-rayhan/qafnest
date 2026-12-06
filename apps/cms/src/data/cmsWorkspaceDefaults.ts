@@ -1,4 +1,8 @@
 import type { CmsWorkspaceData, RolePermissionGroup } from "@/types/cms";
+import {
+  STRICT_PRIVACY_POLICY_CONTENT,
+  STRICT_TERMS_CONDITIONS_CONTENT,
+} from "@qafnest/shared/googleYoutubeLegalContent";
 
 const ALL_TRUE: RolePermissionGroup = { read: true, create: true, update: true, delete: true };
 const EDITOR_PERMS: RolePermissionGroup = { read: true, create: true, update: true, delete: false };
@@ -590,136 +594,28 @@ export function createDefaultCmsWorkspace(): CmsWorkspaceData {
         id: "leg-1",
         title: { en: "Privacy Policy & Data Protection", ar: "سياسة الخصوصية وحماية البيانات" },
         slug: "privacy-policy",
-        content: {
-          en: `<h2>1. Privacy Notice, PDPL &amp; SDAIA Framework</h2>
-<p>QafNest treats personal privacy as a core responsibility. We operate in strict compliance with the Saudi Personal Data Protection Law (PDPL) enacted under Royal Decree No. (M/19), its Implementing Regulations issued by the Saudi Data and Artificial Intelligence Authority (SDAIA), and National Cybersecurity Authority (NCA) standards.</p>
-<p>Applying data minimization and purpose limitation principles, QafNest collects and processes only the personal information strictly required to deliver secure vacation rental bookings, host settlements, and regulatory verification.</p>
-<h2>2. Personal Data We Collect</h2>
-<ul>
-<li><strong>Identity Verification Data:</strong> Full legal name, Saudi National ID / Iqama / Passport details verified through authorized national channels (Nafath &amp; Elm Yaqeen) as required by the Ministry of Tourism.</li>
-<li><strong>Contact &amp; Account Details:</strong> Verified mobile number, email address, preferred language, and communication preferences.</li>
-<li><strong>Booking &amp; Financial Records:</strong> Reservation history, stay dates, ZATCA Phase 2 VAT invoices, masked card references (last 4 digits via PCI-DSS Level 1 gateways — full PAN &amp; CVV are never exposed), and host Saudi IBAN settlement details.</li>
-<li><strong>Technical &amp; Security Metadata:</strong> IP address, device fingerprint, session logs, and anti-fraud diagnostics to prevent unauthorized access and account abuse.</li>
-</ul>
-<h2>3. Legal Basis &amp; Processing Purpose</h2>
-<ul>
-<li>Executing accommodation booking contracts between Guests and licensed Hosts.</li>
-<li>Fulfilling mandatory Saudi regulatory compliance (Ministry of Tourism permits, ZATCA e-invoicing, SAMA payment rules, and public safety verification).</li>
-<li>Providing 24/7 customer support, dispute resolution, smart-lock check-in delivery, and refund/payout settlements.</li>
-<li>Improving platform performance, search accuracy, and fraud prevention under legitimate interest and explicit user consent.</li>
-</ul>
-<h2>4. Data Sharing &amp; Permitted Disclosure</h2>
-<p>QafNest never sells personal data. Limited, purpose-bound sharing occurs strictly with: (a) the booked Host (name, verified check-in details, and guest count after reservation confirmation), (b) licensed payment &amp; installment providers (MyFatoorah, Mada, Apple Pay, STC Pay, Tabby, Tamara), (c) authorized identity &amp; tax authorities (SDAIA, Ministry of Tourism, ZATCA, Nafath/Elm) when mandated by Saudi law.</p>
-<h2>5. Google User Data &amp; YouTube API Services Disclosure</h2>
-<p><strong>How QafNest Uses Google User Data:</strong> QafNest uses YouTube API Services and requests the Google OAuth scope <code>https://www.googleapis.com/auth/youtube.upload</code> strictly on our backend server to upload property walkthrough and tour videos (submitted by verified Hosts on the QafNest Host Portal) directly to QafNest&apos;s own official corporate YouTube channel as unlisted videos for embedded playback on QafNest property listing pages. QafNest does not request OAuth access to external Guests&apos; or Hosts&apos; personal Google or YouTube accounts, and never reads, collects, modifies, or deletes any external user&apos;s private Google or YouTube data.</p>
-<p><strong>Data Sharing, Transfer &amp; Disclosure of Google User Data:</strong> QafNest does <strong>not</strong> sell, rent, license, trade, transfer, or disclose Google user data or OAuth tokens to any third parties, advertisers, data brokers, or analytics providers. Property tour video files and listing metadata (title, property description, and unlisted visibility status) are transmitted solely to <strong>Google LLC / YouTube</strong> via YouTube API Services to host and stream property videos on QafNest listing pages. Use of YouTube API Services is subject to the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>. QafNest&apos;s use and transfer to any other app of information received from Google APIs adheres strictly to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">Google API Services User Data Policy</a>, including the Limited Use requirements. Authorized account administrators may revoke access at any time via <a href="https://security.google.com/settings/security/permissions" target="_blank" rel="noopener noreferrer">Google Security Settings</a>.</p>
-<h2>6. Storage, Encryption &amp; Retention</h2>
-<p>All sensitive records are encrypted in transit (TLS 1.3) and at rest (AES-256-GCM). Tax invoices and settlement ledgers are retained for the statutory period mandated by ZATCA and Saudi commercial regulations, after which non-statutory personal data is securely anonymized or purged.</p>
-<h2>7. Cookies &amp; Browser Technologies</h2>
-<p>We use strictly necessary session cookies, language/theme preference storage, and optional performance analytics. Full details are published in our Cookies Policy.</p>
-<h2>8. PDPL Rights &amp; SDAIA Escalation</h2>
-<p>Under the Saudi PDPL, you hold the right to be informed, access your personal data, request correction or updating, request destruction of data no longer legally required, and withdraw consent for optional marketing communications. Unresolved privacy complaints may be escalated to SDAIA.</p>
-<h2>9. Data Protection Officer &amp; Updates</h2>
-<p>To exercise your PDPL rights or contact our Data Protection Officer, email <strong>privacy@qafnest.com</strong> or <strong>qafnest@gmail.com</strong>, or call our 24/7 support desk. Material updates to this notice are published here with a revised effective date.</p>`,
-          ar: `<h2>١. إشعار الخصوصية والإطار النظامي (PDPL وسدايا)</h2>
-<p>تلتزم منصة قاف نست بحماية خصوصية مستخدميها ومعالجة بياناتهم وفق أحكام نظام حماية البيانات الشخصية الصادر بالمرسوم الملكي رقم (م/19) ولائحته التنفيذية الصادرة عن الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا)، وضوابط الهيئة الوطنية للأمن السيبراني في المملكة العربية السعودية.</p>
-<p>نلتزم بمبدأ تقليل البيانات وتحديد الغرض؛ حيث نقتصر في جمع البيانات الشخصية على الحد الأدنى اللازم لتقديم خدمات حجز مرافق الضيافة، وتسوية المدفوعات، والوفاء بالالتزامات النظامية.</p>
-<h2>٢. البيانات الشخصية التي نجمعها</h2>
-<ul>
-<li><strong>بيانات التحقق والهوية:</strong> الاسم الكامل، وبيانات الهوية الوطنية أو الإقامة أو جواز السفر الموثقة عبر القنوات الوطنية المعتمدة (نفاذ ويقين) وفق متطلبات وزارة السياحة.</li>
-<li><strong>بيانات التواصل والحساب:</strong> رقم الجوال الموثق، البريد الإلكتروني، اللغة المفضلة، وتفضيلات الإشعارات.</li>
-<li><strong>بيانات الحجز والمدفوعات:</strong> سجل الحجوزات وتواريخ الإقامة، فواتير ضريبة القيمة المضافة المتوافقة مع هيئة الزكاة والضريبة والجمارك، مراجع البطاقات المشفرة (آخر 4 أرقام فقط عبر بوابات PCI-DSS)، وبيانات الآيبان السعودي للمضيفين.</li>
-<li><strong>البيانات التقنية والأمنية:</strong> عنوان IP، وبصمة الجهاز، وسجلات الأمان لمنع الاحتيال والوصول غير المصرح به.</li>
-</ul>
-<h2>٣. المسوغات والأغراض النظامية للمعالجة</h2>
-<ul>
-<li>تنفيذ عقود الإقامة والحجز بين الضيوف والمضيفين المرخصين.</li>
-<li>الامتثال للأنظمة السعودية الإلزامية (تصاريح وزارة السياحة، الفوترة الإلكترونية لزاتكا، وضوابط البنك المركزي السعودي).</li>
-<li>تقديم الدعم الفني على مدار الساعة، وتسليم رموز الدخول الذكي، وحل النزاعات، وتسوية المدفوعات والمستحقات.</li>
-<li>تحسين أداء المنصة ودقة البحث ومنع الاحتيال.</li>
-</ul>
-<h2>٤. مشاركة البيانات والإفصاح المحدود</h2>
-<p>لا تقوم قاف نست ببيع البيانات الشخصية نهائياً. تقتصر المشاركة المحدودة على: (أ) المضيف المؤكد لديه الحجز بالقدر اللازم لإتمام الاستضافة، (ب) مزودي خدمات الدفع المرخصين (ماي فاتورة، مدى، أبل باي، STC Pay، تابي، تمارا)، (ج) الجهات الحكومية والتنظيمية المختصة (وزارة السياحة، زاتكا، سدايا، نفاذ) عند الطلب النظامي.</p>
-<h2>٥. إفصاح بيانات مستخدمي Google وخدمات YouTube API</h2>
-<p><strong>كيفية استخدام بيانات Google:</strong> تستخدم منصة قاف نست خدمات YouTube API وصلاحية <code>https://www.googleapis.com/auth/youtube.upload</code> حصرياً عبر خوادمنا الخلفية لرفع مقاطع الفيديو التعريفية للعقارات (المقدمة من المضيفين الموثقين عبر بوابة المضيفين) مباشرةً إلى قناة قاف نست الرسمية على YouTube كفيديوهات غير مدرجة (Unlisted) لعرضها داخل صفحات العقارات على المنصة. لا تطلب قاف نست الوصول إلى حسابات Google أو YouTube الشخصية للضيوف أو المضيفين، ولا تقوم بقراءة أو تعديل أو حذف بياناتهم الخاصة.</p>
-<p><strong>مشاركة ونقل بيانات Google والإفصاح عنها:</strong> لا تقوم قاف نست ببيع أو تأجير أو مشاركة أو نقل أو الإفصاح عن بيانات مستخدمي Google أو رموز التفويض لأي أطراف خارجية أو معلنين أو وسطاء بيانات. يقتصر إرسال ملفات الفيديو وبيانات وصف العقار على شركة <strong>Google LLC / YouTube</strong> عبر خدمات YouTube API بغرض استضافة وتشغيل جولات الفيديو العقارية فقط، وذلك وفق <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">سياسة خصوصية Google</a> و<a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">سياسة بيانات مستخدمي خدمات Google API</a> بما في ذلك متطلبات الاستخدام المحدود (Limited Use). ويمكن إلغاء صلاحية الربط في أي وقت عبر <a href="https://security.google.com/settings/security/permissions" target="_blank" rel="noopener noreferrer">إعدادات أمان حساب Google</a>.</p>
-<h2>٦. التخزين السيادي والتشفير وفترات الاحتفاظ</h2>
-<p>يتم تشفير كافة البيانات أثناء النقل (TLS 1.3) وأثناء التخزين (AES-256-GCM). ويُحتفظ بالفواتير الضريبية والسجلات المالية للمدة النظامية المقررة من هيئة الزكاة والضريبة والجمارك، ثم تُتلف أو تُجهّل البيانات غير المطلوبة نظامياً بأمان.</p>
-<h2>٧. ملفات تعريف الارتباط والتقنيات المشابهة</h2>
-<p>نستخدم ملفات تعريف الارتباط الضرورية للأمان وتسجيل الدخول، وتفضيلات اللغة والمظهر، وتحليلات الأداء المجمعة كما هو موضح في سياسة الكوكيز.</p>
-<h2>٨. حقوقك النظامية وفق نظام حماية البيانات الشخصية</h2>
-<p>لك الحق في العلم، والوصول إلى بياناتك الشخصية، وطلب تصحيحها أو تحديثها، وطلب إتلاف ما لم يعد مطلوباً نظامياً، وسحب الموافقة على الرسائل التسويقية. وفي حال عدم معالجة شكواك يمكنك التصعيد لدى هيئة سدايا.</p>
-<h2>٩. مسؤول حماية البيانات وتحديث السياسة</h2>
-<p>لممارسة حقوقك أو التواصل مع مسؤول حماية البيانات، راسلنا عبر <strong>privacy@qafnest.com</strong> أو <strong>qafnest@gmail.com</strong> أو تواصل مع خدمة العملاء على مدار الساعة.</p>`,
-        },
+        content: STRICT_PRIVACY_POLICY_CONTENT,
         showSection: true,
         metaTitle: { en: "Privacy Policy | QafNest", ar: "سياسة الخصوصية | قاف نست" },
         metaDescription: {
-          en: "Learn how QafNest protects your personal data under Saudi PDPL and SDAIA regulations.",
-          ar: "تعرف على كيفية حماية قاف نست لبياناتك الشخصية وفق نظام حماية البيانات الشخصية وضوابط سدايا.",
+          en: "Learn how QafNest protects your personal data under Saudi PDPL, SDAIA regulations, and Google API Services User Data Policy.",
+          ar: "تعرف على كيفية حماية قاف نست لبياناتك الشخصية وفق نظام حماية البيانات الشخصية وضوابط سدايا وسياسة Google API.",
         },
-        canonicalUrl: "https://qafnest.com/en/privacy",
+        canonicalUrl: "https://www.qafnest.com/en/privacy-policy",
         updatedAt: now,
       },
       {
         id: "leg-2",
         title: { en: "Terms and Conditions of Use", ar: "الشروط والأحكام العامة للمنصة" },
         slug: "terms-and-conditions",
-        content: {
-          en: `<h2>1. Binding Agreement &amp; Platform Role</h2>
-<p>Accessing, browsing, or registering on QafNest constitutes your unconditional agreement to these Terms, our Privacy Policy, and all supplemental policies published on the Platform.</p>
-<p>QafNest operates strictly as an electronic hospitality intermediary, connecting licensed Hosts with Guests across chalets, private villas, resorts (istirahat), apartments, farms, and desert camps.</p>
-<h2>2. Eligibility, Guest &amp; Host Accounts</h2>
-<p>Users must be at least 18 years old with valid legal capacity. Mandatory identity verification via National ID / Iqama / Passport (Nafath &amp; Elm Yaqeen) and OTP mobile verification applies prior to booking confirmation or listing activation.</p>
-<h2>3. Booking Confirmation &amp; Stay Rules</h2>
-<p>Reservations become legally confirmed only upon successful electronic payment through QafNest's approved channels. Guests must adhere to stated check-in/out times, maximum occupancy, family-only designations, and neighborhood quiet hours.</p>
-<h2>4. Security Deposit &amp; Self Check-In</h2>
-<p>Where a listing specifies a security deposit, terms are displayed transparently prior to checkout. For keyless self check-in stays, Smart Lock access codes are delivered securely inside My Bookings after payment verification.</p>
-<h2>5. Cancellation &amp; Modification Policy</h2>
-<p>Unless explicitly stated otherwise on the listing page, confirmed bookings follow the property's published cancellation tier. Verified Host-side unavailability or material misrepresentation is resolved directly by QafNest Operations with full protection for the Guest.</p>
-<h2>6. Service Fees, Payouts &amp; 15% VAT</h2>
-<p>All service fees and 15% ZATCA Value Added Tax (VAT) are itemized transparently before payment. Every confirmed booking issues a ZATCA Phase 2 compliant e-invoice with QR code. Net Host payouts are disbursed to verified Saudi IBAN accounts via SAMA SARIE within 24 hours of check-in.</p>
-<h2>7. Host Standards &amp; Protection</h2>
-<p>Hosts warrant that every listed unit holds an active Ministry of Tourism permit, accurate photos/amenities, and safe habitable conditions. Verified guest-caused physical damages are covered under QafNest's documented Host Protection assessment process.</p>
-<h2>8. Guest Conduct &amp; Damage Liability</h2>
-<p>Guests are responsible for preserving property condition, refraining from unauthorized parties or commercial subleasing, and compensating verified direct damages incurred during their stay.</p>
-<h2>9. Intellectual Property &amp; Indemnification</h2>
-<p>All QafNest trademarks, interface designs, software, and content remain the exclusive intellectual property of QafNest Hospitality Group. Unauthorized scraping, copying, or impersonation is strictly prohibited.</p>
-<h2>10. YouTube API Services &amp; YouTube Terms of Service</h2>
-<p>QafNest uses YouTube API Services to upload, host, and display property walkthrough and tour videos across our web and mobile applications. By accessing or using QafNest (including uploading property tour videos on the Host Portal or viewing embedded property videos on QafNest), users agree to be bound by the <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer">YouTube Terms of Service</a> (https://www.youtube.com/t/terms) and acknowledge the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.</p>
-<h2>11. Governing Law &amp; Dispute Resolution</h2>
-<p>These Terms are governed by the laws and regulations of the Kingdom of Saudi Arabia. Any unresolved dispute shall fall under the jurisdiction of the competent courts in Riyadh, Kingdom of Saudi Arabia.</p>`,
-          ar: `<h2>١. الاتفاقية الملزمة ودور المنصة الوسيط</h2>
-<p>يُعد دخولك إلى منصة قاف نست أو تصفحك أو تسجيلك فيها موافقةً تامة ودون قيد أو شرط على هذه الشروط والأحكام وسياسة الخصوصية وجميع السياسات المكملة المنشورة على المنصة.</p>
-<p>تعمل منصة قاف نست كوسيط إلكتروني تقني يربط بين المضيفين المرخصين والضيوف لحجز الشاليهات والفلل والاستراحات والشقق والمزارع والمخيمات.</p>
-<h2>٢. الأهلية وحسابات الضيف والمضيف</h2>
-<p>يشترط ألا يقل عمر المستخدم عن 18 عاماً وأن يتمتع بالأهلية النظامية، مع الالتزام بتوثيق الهوية الوطنية أو الإقامة أو جواز السفر (عبر نفاذ ويقين) ورقم الجوال قبل تأكيد الحجز أو تفعيل الإعلان.</p>
-<h2>٣. تأكيد الحجز وقواعد الإقامة</h2>
-<p>لا يصبح الحجز مؤكداً إلا بعد إتمام السداد الإلكتروني عبر قنوات الدفع المعتمدة في المنصة، ويلتزم الضيف بمواعيد الدخول والخروج والحد الأقصى للنزلاء وقواعد الذوق العام والهدوء.</p>
-<h2>٤. مبلغ التأمين والدخول الذاتي</h2>
-<p>تُعرض تفاصيل مبلغ التأمين بوضوح قبل الدفع متى ما وُجد، وفي وحدات الدخول الذاتي يتم تسليم رمز القفل الذكي بأمان داخل صفحة «حجوزاتي» بعد تأكيد السداد.</p>
-<h2>٥. سياسة الإلغاء والتعديل والاسترداد</h2>
-<p>تخضع الحجوزات المؤكدة لسياسة الإلغاء المعلنة في صفحة العقار قبل السداد. وفي حالات تعذر تسليم الوحدة من قِبل المضيف أو عدم مطابقتها الجوهرية، تتدخل إدارة العمليات فوراً لحماية حقوق الضيف.</p>
-<h2>٦. رسوم الخدمة والمستحقات وضريبة القيمة المضافة ١٥٪</h2>
-<p>تُعرض رسوم الخدمة وضريبة القيمة المضافة (١٥٪) بشفافية تامة قبل الدفع، وتصدر فاتورة إلكترونية معتمدة ومتوافقة مع المرحلة الثانية لزاتكا. وتُحول صافي مستحقات المضيف عبر نظام سريع خلال ٢٤ ساعة من تسجيل الدخول.</p>
-<h2>٧. معايير المضيف وبرنامج حماية المضيف</h2>
-<p>يضمن المضيف سريان تصريح وزارة السياحة ودقة الصور والمواصفات وجاهزية الوحدة، ويُغطى أي ضرر موثق يسببه النزيل وفق إجراءات برنامج حماية المضيف.</p>
-<h2>٨. التزامات الضيف والمسؤولية عن الأضرار</h2>
-<p>يتحمل الضيف مسؤولية المحافظة على العقار ومحتوياته والامتناع عن التجمعات المخالفة أو التأجير من الباطن، وتعويض أي تلفيات مباشرة موثقة.</p>
-<h2>٩. الملكية الفكرية</h2>
-<p>جميع العلامات التجارية والتصاميم والبرمجيات والمحتوى مملوكة حصرياً لمجموعة قاف نست للضيافة ويُحظر نسخها أو استغلالها دون إذن خطي مسبق.</p>
-<h2>١٠. خدمات YouTube API وشروط خدمة YouTube</h2>
-<p>تستخدم منصة قاف نست خدمات YouTube API لرفع واستضافة وعرض الفيديوهات التعريفية للعقارات. وبمجرد دخولك أو استخدامك لمنصة قاف نست (بما في ذلك رفع فيديوهات العقارات عبر بوابة المضيفين أو مشاهدة الفيديوهات المضمنة في صفحات العقارات)، فإنك توافق على الالتزام بـ <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer">شروط خدمة YouTube</a> (https://www.youtube.com/t/terms) وتقر بالاطلاع على <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">سياسة خصوصية Google</a>.</p>
-<h2>١١. النظام الحاكم وتسوية النزاعات</h2>
-<p>تخضع هذه الشروط لأنظمة المملكة العربية السعودية، وتختص المحاكم المختصة في مدينة الرياض بالفصل في أي نزاع لم يُحل ودياً.</p>`,
-        },
+        content: STRICT_TERMS_CONDITIONS_CONTENT,
         showSection: true,
         metaTitle: { en: "Terms and Conditions | QafNest", ar: "الشروط والأحكام | قاف نست" },
         metaDescription: {
-          en: "Official QafNest platform terms, booking rules, VAT invoicing, and Ministry of Tourism compliance.",
-          ar: "الشروط والأحكام الرسمية لاستخدام منصة قاف نست وحجز العقارات والامتثال لوزارة السياحة.",
+          en: "Official QafNest platform terms, booking rules, VAT invoicing, Ministry of Tourism compliance, and YouTube Terms of Service.",
+          ar: "الشروط والأحكام الرسمية لاستخدام منصة قاف نست وحجز العقارات والامتثال لوزارة السياحة وشروط خدمة YouTube.",
         },
-        canonicalUrl: "https://qafnest.com/en/terms",
+        canonicalUrl: "https://www.qafnest.com/en/terms-and-conditions",
         updatedAt: now,
       },
       {
@@ -877,20 +773,20 @@ export function createDefaultCmsWorkspace(): CmsWorkspaceData {
     </div>
   </section>
 
-  <section class="space-y-4">
+  <div class="policy-google-strict-v3 space-y-4">
     <div class="flex items-center gap-3">
       <span class="flex items-center justify-center w-7 h-7 rounded-lg bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 font-bold text-xs">6</span>
       <h3 class="text-lg font-bold text-slate-900 dark:text-white">YouTube API Services, Video Tours &amp; Google Privacy</h3>
     </div>
     <div class="p-5 rounded-2xl border border-purple-200/80 dark:border-purple-500/30 bg-purple-50/40 dark:bg-purple-950/15 space-y-3">
       <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-        QafNest integrates <a href="https://developers.google.com/youtube/terms/api-services-terms-of-service" target="_blank" rel="noopener noreferrer" class="text-[#4F2396] dark:text-purple-300 font-semibold underline underline-offset-4">YouTube API Services</a> strictly on our backend servers to upload, host, and embed property walkthrough videos submitted by Hosts directly onto QafNest&apos;s official YouTube channel as unlisted videos—without accessing Hosts&apos; personal Google/YouTube accounts or sharing Google user data with third-party advertisers.
+        QafNest integrates <a href="https://developers.google.com/youtube/terms/api-services-terms-of-service" target="_blank" rel="noopener noreferrer" class="text-[#4F2396] dark:text-purple-300 font-semibold underline underline-offset-4">YouTube API Services</a> using only the narrowest OAuth scope (<code>https://www.googleapis.com/auth/youtube.upload</code>) strictly on our backend servers to upload, host, and embed property walkthrough videos submitted by Hosts directly onto QafNest&apos;s official YouTube channel as unlisted videos—without accessing Hosts&apos; personal Google/YouTube accounts or selling, transferring, or disclosing Google user data to any third parties.
       </p>
       <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-        Under Section III.A.1 of the YouTube API Services Developer Policies, by uploading, linking, or managing property tour videos on QafNest, you agree to be bound by the <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer" class="text-[#4F2396] dark:text-purple-300 font-semibold underline underline-offset-4">YouTube Terms of Service</a> and acknowledge the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="text-[#4F2396] dark:text-purple-300 font-semibold underline underline-offset-4">Google Privacy Policy</a> and <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer" class="text-[#4F2396] dark:text-purple-300 font-semibold underline underline-offset-4">Google API Services User Data Policy</a>. Full details are also published in our <a href="https://qafnest.com/en/privacy-policy" target="_blank" rel="noopener noreferrer" class="text-[#4F2396] dark:text-purple-300 font-semibold underline underline-offset-4">QafNest Privacy Policy</a>.
+        Under Section III.A.1 of the YouTube API Services Developer Policies, by using QafNest or uploading, linking, or managing property tour videos on QafNest, <strong>you agree to be bound by the <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer" class="text-[#4F2396] dark:text-purple-300 font-semibold underline underline-offset-4">YouTube Terms of Service</a> (https://www.youtube.com/t/terms)</strong> and acknowledge the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="text-[#4F2396] dark:text-purple-300 font-semibold underline underline-offset-4">Google Privacy Policy</a> (https://policies.google.com/privacy). QafNest&apos;s use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer" class="text-[#4F2396] dark:text-purple-300 font-semibold underline underline-offset-4">Google API Services User Data Policy</a>, including the <strong>Limited Use</strong> requirements. Full details are published in our <a href="https://www.qafnest.com/en/privacy-policy" target="_blank" rel="noopener noreferrer" class="text-[#4F2396] dark:text-purple-300 font-semibold underline underline-offset-4">QafNest Privacy Policy</a>.
       </p>
     </div>
-  </section>
+  </div>
 
   <section class="space-y-4">
     <div class="flex items-center gap-3">
@@ -972,20 +868,20 @@ export function createDefaultCmsWorkspace(): CmsWorkspaceData {
     </div>
   </section>
 
-  <section class="space-y-4">
+  <div class="policy-google-strict-v3 space-y-4">
     <div class="flex items-center gap-3">
       <span class="flex items-center justify-center w-7 h-7 rounded-lg bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 font-bold text-xs">٦</span>
       <h3 class="text-lg font-bold text-slate-900 dark:text-white">خدمات YouTube API والجولات المرئية وسياسة خصوصية Google</h3>
     </div>
     <div class="p-5 rounded-2xl border border-purple-200/80 dark:border-purple-500/30 bg-purple-50/40 dark:bg-purple-950/15 space-y-3">
       <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-        تستخدم منصة قاف نست <a href="https://developers.google.com/youtube/terms/api-services-terms-of-service" target="_blank" rel="noopener noreferrer" class="text-[#4F2396] dark:text-purple-300 font-semibold underline underline-offset-4">خدمات YouTube API</a> حصرياً عبر خوادمنا الخلفية لرفع واستضافة وتضمين الفيديوهات التعريفية للعقارات على قناة قاف نست الرسمية كفيديوهات غير مدرجة (Unlisted)، دون الوصول إلى حسابات Google أو YouTube الشخصية للمضيفين أو مشاركة بياناتهم مع أطراف إعلانية خارجية.
+        تستخدم منصة قاف نست <a href="https://developers.google.com/youtube/terms/api-services-terms-of-service" target="_blank" rel="noopener noreferrer" class="text-[#4F2396] dark:text-purple-300 font-semibold underline underline-offset-4">خدمات YouTube API</a> بأضيق صلاحية لازمة (<code>https://www.googleapis.com/auth/youtube.upload</code>) حصرياً عبر خوادمنا الخلفية لرفع واستضافة وتضمين الفيديوهات التعريفية للعقارات على قناة قاف نست الرسمية كفيديوهات غير مدرجة (Unlisted)، دون الوصول إلى حسابات Google أو YouTube الشخصية للمضيفين أو مشاركة بياناتهم مع أي أطراف ثالثة.
       </p>
       <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-        بموجب القسم (III.A.1) من سياسات مطوري YouTube API، فإن رفعك أو إدارتك لأي فيديو عقاري عبر بوابة المضيفين يُعد موافقةً ملزمة على <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer" class="text-[#4F2396] dark:text-purple-300 font-semibold underline underline-offset-4">شروط خدمة YouTube</a> وإقراراً بـ <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="text-[#4F2396] dark:text-purple-300 font-semibold underline underline-offset-4">سياسة خصوصية Google</a> و<a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer" class="text-[#4F2396] dark:text-purple-300 font-semibold underline underline-offset-4">سياسة بيانات مستخدمي خدمات Google API</a>، بالإضافة إلى <a href="https://qafnest.com/ar/privacy-policy" target="_blank" rel="noopener noreferrer" class="text-[#4F2396] dark:text-purple-300 font-semibold underline underline-offset-4">سياسة خصوصية قاف نست</a>.
+        بموجب القسم (III.A.1) من سياسات مطوري YouTube API، فإن استخدامك لمنصة قاف نست أو رفعك أو إدارتك لأي فيديو عقاري عبر بوابة المضيفين يُعد موافقةً ملزمة على <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer" class="text-[#4F2396] dark:text-purple-300 font-semibold underline underline-offset-4">شروط خدمة YouTube</a> (https://www.youtube.com/t/terms) وإقراراً بـ <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="text-[#4F2396] dark:text-purple-300 font-semibold underline underline-offset-4">سياسة خصوصية Google</a> و<a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer" class="text-[#4F2396] dark:text-purple-300 font-semibold underline underline-offset-4">سياسة بيانات مستخدمي خدمات Google API</a> بما في ذلك متطلبات <strong>الاستخدام المحدود (Limited Use)</strong>، بالإضافة إلى <a href="https://www.qafnest.com/ar/privacy-policy" target="_blank" rel="noopener noreferrer" class="text-[#4F2396] dark:text-purple-300 font-semibold underline underline-offset-4">سياسة خصوصية قاف نست</a>.
       </p>
     </div>
-  </section>
+  </div>
 
   <section class="space-y-4">
     <div class="flex items-center gap-3">

@@ -2,7 +2,17 @@ import { NextRequest, NextResponse } from "next/server";
 import { escapeHtml } from "@qafnest/shared/escapeHtml";
 
 const OAUTH_STATE_COOKIE = "qafnest_host_yt_oauth_state";
+const OAUTH_RETURN_TO_COOKIE = "qafnest_host_yt_return_to";
+const OAUTH_VERIFIED_COOKIE = "qafnest_yt_oauth_verified";
 const YOUTUBE_UPLOAD_SCOPE = "https://www.googleapis.com/auth/youtube.upload";
+
+function sanitizeReturnTo(raw: string | undefined): string {
+  const val = (raw || "").trim();
+  if (!val || !val.startsWith("/") || val.startsWith("//") || val.length > 500) {
+    return "";
+  }
+  return val;
+}
 
 function resolveHostCallbackUri(request: NextRequest): string {
   const configured = (process.env.YOUTUBE_REDIRECT_URI || "").trim();
@@ -102,6 +112,25 @@ export async function GET(request: NextRequest) {
     );
   }
 
+  const returnTo = sanitizeReturnTo(request.cookies.get(OAUTH_RETURN_TO_COOKIE)?.value);
+  if (returnTo) {
+    const proto = request.headers.get("x-forwarded-proto") || url.protocol.replace(":", "");
+    const host = request.headers.get("x-forwarded-host") || request.headers.get("host") || url.host;
+    const targetUrl = new URL(returnTo, `${proto}://${host}`);
+    targetUrl.searchParams.set("yt_oauth", "connected");
+    const redirectRes = NextResponse.redirect(targetUrl.toString(), 302);
+    redirectRes.cookies.delete(OAUTH_STATE_COOKIE);
+    redirectRes.cookies.delete(OAUTH_RETURN_TO_COOKIE);
+    redirectRes.cookies.set(OAUTH_VERIFIED_COOKIE, "1", {
+      httpOnly: false,
+      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
+      path: "/",
+      maxAge: 60 * 60 * 24 * 7,
+    });
+    return redirectRes;
+  }
+
   const res = renderCallbackPage(
     "YouTube Authorization Confirmed",
     `<div style="display:inline-block;background:#dcfce7;color:#166534;font-size:12px;font-weight:800;padding:5px 12px;border-radius:999px;margin-bottom:12px;">
@@ -118,5 +147,13 @@ export async function GET(request: NextRequest) {
      </a>`
   );
   res.cookies.delete(OAUTH_STATE_COOKIE);
+  res.cookies.delete(OAUTH_RETURN_TO_COOKIE);
+  res.cookies.set(OAUTH_VERIFIED_COOKIE, "1", {
+    httpOnly: false,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    path: "/",
+    maxAge: 60 * 60 * 24 * 7,
+  });
   return res;
 }

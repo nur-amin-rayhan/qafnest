@@ -1,4 +1,5 @@
 import { hydrateSharedJsonFile, persistSharedJsonFile } from "@qafnest/shared/serverJsonStore";
+import { GOOGLE_LEGAL_POLICY_VERSION_MARKER } from "@qafnest/shared/googleYoutubeLegalContent";
 import type {
   HostCmsContactUs,
   HostCmsFaq,
@@ -186,20 +187,20 @@ const DEFAULT_HOST_TERMS_PAGE: HostCmsLegalPage = {
     </div>
   </section>
 
-  <section class="space-y-4">
+  <div class="policy-google-strict-v3 space-y-4">
     <div class="flex items-center gap-3">
       <span class="flex items-center justify-center w-7 h-7 rounded-lg bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 font-bold text-xs">6</span>
       <h3 class="text-lg font-bold text-slate-900 dark:text-white">YouTube API Services, Video Tours &amp; Google Privacy</h3>
     </div>
     <div class="p-5 rounded-2xl border border-purple-200/80 dark:border-purple-500/30 bg-purple-50/40 dark:bg-purple-950/15 space-y-3">
       <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-        QafNest integrates <a href="https://developers.google.com/youtube/terms/api-services-terms-of-service" target="_blank" rel="noopener noreferrer" class="text-[#4F2396] dark:text-purple-300 font-semibold underline underline-offset-4">YouTube API Services</a> strictly on our backend servers to upload, host, and embed property walkthrough videos submitted by Hosts directly onto QafNest&apos;s official YouTube channel as unlisted videos—without accessing Hosts&apos; personal Google/YouTube accounts or sharing Google user data with third-party advertisers.
+        QafNest integrates <a href="https://developers.google.com/youtube/terms/api-services-terms-of-service" target="_blank" rel="noopener noreferrer" class="text-[#4F2396] dark:text-purple-300 font-semibold underline underline-offset-4">YouTube API Services</a> using only the narrowest OAuth scope (<code>https://www.googleapis.com/auth/youtube.upload</code>) strictly on our backend servers to upload, host, and embed property walkthrough videos submitted by Hosts directly onto QafNest&apos;s official YouTube channel as unlisted videos—without accessing Hosts&apos; personal Google/YouTube accounts or selling, transferring, or disclosing Google user data to any third parties.
       </p>
       <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-        Under Section III.A.1 of the YouTube API Services Developer Policies, by uploading, linking, or managing property tour videos on QafNest, you agree to be bound by the <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer" class="text-[#4F2396] dark:text-purple-300 font-semibold underline underline-offset-4">YouTube Terms of Service</a> and acknowledge the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="text-[#4F2396] dark:text-purple-300 font-semibold underline underline-offset-4">Google Privacy Policy</a> and <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer" class="text-[#4F2396] dark:text-purple-300 font-semibold underline underline-offset-4">Google API Services User Data Policy</a>. Full details are also published in our <a href="https://qafnest.com/en/privacy-policy" target="_blank" rel="noopener noreferrer" class="text-[#4F2396] dark:text-purple-300 font-semibold underline underline-offset-4">QafNest Privacy Policy</a>.
+        Under Section III.A.1 of the YouTube API Services Developer Policies, by using QafNest or uploading, linking, or managing property tour videos on QafNest, <strong>you agree to be bound by the <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer" class="text-[#4F2396] dark:text-purple-300 font-semibold underline underline-offset-4">YouTube Terms of Service</a> (https://www.youtube.com/t/terms)</strong> and acknowledge the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="text-[#4F2396] dark:text-purple-300 font-semibold underline underline-offset-4">Google Privacy Policy</a> (https://policies.google.com/privacy). QafNest&apos;s use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer" class="text-[#4F2396] dark:text-purple-300 font-semibold underline underline-offset-4">Google API Services User Data Policy</a>, including the <strong>Limited Use</strong> requirements. Full details are published in our <a href="https://www.qafnest.com/en/privacy-policy" target="_blank" rel="noopener noreferrer" class="text-[#4F2396] dark:text-purple-300 font-semibold underline underline-offset-4">QafNest Privacy Policy</a>.
       </p>
     </div>
-  </section>
+  </div>
 
   <section class="space-y-4">
     <div class="flex items-center gap-3">
@@ -281,20 +282,20 @@ const DEFAULT_HOST_TERMS_PAGE: HostCmsLegalPage = {
     </div>
   </section>
 
-  <section class="space-y-4">
+  <div class="policy-google-strict-v3 space-y-4">
     <div class="flex items-center gap-3">
       <span class="flex items-center justify-center w-7 h-7 rounded-lg bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 font-bold text-xs">٦</span>
       <h3 class="text-lg font-bold text-slate-900 dark:text-white">خدمات YouTube API والجولات المرئية وسياسة خصوصية Google</h3>
     </div>
     <div class="p-5 rounded-2xl border border-purple-200/80 dark:border-purple-500/30 bg-purple-50/40 dark:bg-purple-950/15 space-y-3">
       <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-        تستخدم منصة قاف نست <a href="https://developers.google.com/youtube/terms/api-services-terms-of-service" target="_blank" rel="noopener noreferrer" class="text-[#4F2396] dark:text-purple-300 font-semibold underline underline-offset-4">خدمات YouTube API</a> حصرياً عبر خوادمنا الخلفية لرفع واستضافة وتضمين الفيديوهات التعريفية للعقارات على قناة قاف نست الرسمية كفيديوهات غير مدرجة (Unlisted)، دون الوصول إلى حسابات Google أو YouTube الشخصية للمضيفين أو مشاركة بياناتهم مع أطراف إعلانية خارجية.
+        تستخدم منصة قاف نست <a href="https://developers.google.com/youtube/terms/api-services-terms-of-service" target="_blank" rel="noopener noreferrer" class="text-[#4F2396] dark:text-purple-300 font-semibold underline underline-offset-4">خدمات YouTube API</a> بأضيق صلاحية لازمة (<code>https://www.googleapis.com/auth/youtube.upload</code>) حصرياً عبر خوادمنا الخلفية لرفع واستضافة وتضمين الفيديوهات التعريفية للعقارات على قناة قاف نست الرسمية كفيديوهات غير مدرجة (Unlisted)، دون الوصول إلى حسابات Google أو YouTube الشخصية للمضيفين أو مشاركة بياناتهم مع أي أطراف ثالثة.
       </p>
       <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-        بموجب القسم (III.A.1) من سياسات مطوري YouTube API، فإن رفعك أو إدارتك لأي فيديو عقاري عبر بوابة المضيفين يُعد موافقةً ملزمة على <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer" class="text-[#4F2396] dark:text-purple-300 font-semibold underline underline-offset-4">شروط خدمة YouTube</a> وإقراراً بـ <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="text-[#4F2396] dark:text-purple-300 font-semibold underline underline-offset-4">سياسة خصوصية Google</a> و<a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer" class="text-[#4F2396] dark:text-purple-300 font-semibold underline underline-offset-4">سياسة بيانات مستخدمي خدمات Google API</a>، بالإضافة إلى <a href="https://qafnest.com/ar/privacy-policy" target="_blank" rel="noopener noreferrer" class="text-[#4F2396] dark:text-purple-300 font-semibold underline underline-offset-4">سياسة خصوصية قاف نست</a>.
+        بموجب القسم (III.A.1) من سياسات مطوري YouTube API، فإن استخدامك لمنصة قاف نست أو رفعك أو إدارتك لأي فيديو عقاري عبر بوابة المضيفين يُعد موافقةً ملزمة على <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer" class="text-[#4F2396] dark:text-purple-300 font-semibold underline underline-offset-4">شروط خدمة YouTube</a> (https://www.youtube.com/t/terms) وإقراراً بـ <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="text-[#4F2396] dark:text-purple-300 font-semibold underline underline-offset-4">سياسة خصوصية Google</a> و<a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer" class="text-[#4F2396] dark:text-purple-300 font-semibold underline underline-offset-4">سياسة بيانات مستخدمي خدمات Google API</a> بما في ذلك متطلبات <strong>الاستخدام المحدود (Limited Use)</strong>، بالإضافة إلى <a href="https://www.qafnest.com/ar/privacy-policy" target="_blank" rel="noopener noreferrer" class="text-[#4F2396] dark:text-purple-300 font-semibold underline underline-offset-4">سياسة خصوصية قاف نست</a>.
       </p>
     </div>
-  </section>
+  </div>
 
   <section class="space-y-4">
     <div class="flex items-center gap-3">
@@ -351,7 +352,7 @@ export async function getServerHostCmsWorkspace(): Promise<HostCmsWorkspace> {
         const en = String(p.content?.en || "");
         if (
           p.slug === "host-terms-of-use" &&
-          (!en.includes("youtube.com/t/terms") || !en.includes("policy-welcome-box"))
+          (!en.includes(GOOGLE_LEGAL_POLICY_VERSION_MARKER) || !en.includes("policy-welcome-box"))
         ) {
           hostUpgraded = true;
           return {

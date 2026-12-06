@@ -81,6 +81,13 @@ function NewPropertyWizardInner() {
     }
   }, [step, visibleSteps, setStep]);
 
+  // Return directly to the Video Upload step after completing Google OAuth consent
+  useEffect(() => {
+    if (searchParams.get("yt_oauth") === "connected") {
+      setStep(WIZARD_STEPS.VIDEO);
+    }
+  }, [searchParams, setStep]);
+
   const currentVisibleIndex = Math.max(0, visibleSteps.indexOf(step));
   const totalVisibleSteps = visibleSteps.length;
 

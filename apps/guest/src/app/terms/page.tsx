@@ -6,5 +6,5 @@ export default async function TermsPage() {
   const [cookieStore, reqHeaders] = await Promise.all([cookies(), headers()]);
   const rawLang = reqHeaders.get("x-qafnest-locale") || cookieStore.get("qafnest_lang")?.value;
   const lang = rawLang === "en" ? "en" : "ar";
-  redirect(localizePath("/policies#terms-and-conditions", lang));
+  redirect(localizePath("/terms-and-conditions", lang));
 }

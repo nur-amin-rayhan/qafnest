@@ -3,7 +3,16 @@ import { NextRequest, NextResponse } from "next/server";
 import { escapeHtml } from "@qafnest/shared/escapeHtml";
 
 const OAUTH_STATE_COOKIE = "qafnest_host_yt_oauth_state";
+const OAUTH_RETURN_TO_COOKIE = "qafnest_host_yt_return_to";
 const YOUTUBE_UPLOAD_SCOPE = "https://www.googleapis.com/auth/youtube.upload";
+
+function sanitizeReturnTo(raw: string | null): string {
+  const val = (raw || "").trim();
+  if (!val || !val.startsWith("/") || val.startsWith("//") || val.length > 500) {
+    return "";
+  }
+  return val;
+}
 
 function resolveHostCallbackUri(request: NextRequest): string {
   const configured = (process.env.YOUTUBE_REDIRECT_URI || "").trim();
@@ -20,7 +29,11 @@ export async function GET(request: NextRequest) {
   const clientId = (process.env.YOUTUBE_CLIENT_ID || "").trim();
   const clientSecret = (process.env.YOUTUBE_CLIENT_SECRET || "").trim();
   const redirectUri = resolveHostCallbackUri(request);
-  const guestUrl = (process.env.NEXT_PUBLIC_GUEST_URL || "https://www.qafnest.com").replace(/\/$/, "");
+  const rawGuestUrl = (process.env.NEXT_PUBLIC_GUEST_URL || "").trim().replace(/\/$/, "");
+  const guestUrl =
+    rawGuestUrl && !(process.env.NODE_ENV === "production" && /^https?:\/\/(localhost|127\.0\.0\.1)(:|\/|$)/i.test(rawGuestUrl))
+      ? rawGuestUrl
+      : "https://www.qafnest.com";
 
   if (!clientId || !clientSecret) {
     return NextResponse.json(
@@ -29,7 +42,12 @@ export async function GET(request: NextRequest) {
     );
   }
 
+  const returnTo = sanitizeReturnTo(url.searchParams.get("returnTo"));
+
   if (url.searchParams.get("start") !== "1") {
+    const startHref = returnTo
+      ? `/api/auth/youtube/connect?start=1&returnTo=${encodeURIComponent(returnTo)}`
+      : "/api/auth/youtube/connect?start=1";
     const html = `<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -48,7 +66,7 @@ export async function GET(request: NextRequest) {
       <p style="margin:0 0 18px;font-size:14px;line-height:1.65;color:#475569;">
         Connect QafNest's official corporate YouTube channel via Google OAuth 2.0 (<code>youtube.upload</code> scope) so property hosts can upload walkthrough videos directly from the QafNest Host Portal.
       </p>
-      <a href="/api/auth/youtube/connect?start=1" style="display:inline-block;background:#4F2396;color:#ffffff;text-decoration:none;font-weight:700;font-size:14px;padding:12px 22px;border-radius:12px;">
+      <a href="${escapeHtml(startHref)}" style="display:inline-block;background:#4F2396;color:#ffffff;text-decoration:none;font-weight:700;font-size:14px;padding:12px 22px;border-radius:12px;">
         Continue with Google OAuth &rarr;
       </a>
     </div>
@@ -84,5 +102,16 @@ export async function GET(request: NextRequest) {
     path: "/",
     maxAge: 600,
   });
+  if (returnTo) {
+    response.cookies.set(OAUTH_RETURN_TO_COOKIE, returnTo, {
+      httpOnly: true,
+      sameSite: "lax",
+      secure: process.env.NODE_ENV === "production",
+      path: "/",
+      maxAge: 600,
+    });
+  } else {
+    response.cookies.delete(OAUTH_RETURN_TO_COOKIE);
+  }
   return response;
 }

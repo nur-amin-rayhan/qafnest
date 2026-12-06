@@ -15,6 +15,10 @@ import { usePublicCmsWorkspace, sanitizeCmsHtml } from "@/lib/cms/usePublicCmsWo
 import { localizePath } from "@/lib/localization/localeHelper";
 import { POLICY_CHAPTERS } from "./policyChaptersData";
 import type { PublicCmsLegalPage, PublicCmsWorkspace } from "@/lib/cms/serverCmsWorkspace";
+import {
+  STRICT_PRIVACY_POLICY_CONTENT,
+  STRICT_TERMS_CONDITIONS_CONTENT,
+} from "@qafnest/shared/googleYoutubeLegalContent";
 
 interface StandalonePolicyChapterViewProps {
   slug: "privacy-policy" | "terms-and-conditions";
@@ -46,10 +50,15 @@ export default function StandalonePolicyChapterView({
       p.showSection !== false &&
       (p.slug === slug || p.slug.replace(/-/g, "").toLowerCase() === cleanSlug)
   );
+  const fallbackContent =
+    slug === "privacy-policy"
+      ? STRICT_PRIVACY_POLICY_CONTENT
+      : STRICT_TERMS_CONDITIONS_CONTENT;
   const rawHtml =
     cmsPage?.content?.[language] ||
     (isAr ? cmsPage?.content?.ar : cmsPage?.content?.en) ||
-    "";
+    fallbackContent[language] ||
+    fallbackContent.en;
 
   return (
     <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-32 pb-20">

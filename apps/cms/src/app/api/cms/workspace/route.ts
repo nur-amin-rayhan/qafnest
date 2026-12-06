@@ -1,5 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { hydrateSharedJsonFile, persistSharedJsonFile } from "@qafnest/shared/serverJsonStore";
+import { GOOGLE_LEGAL_POLICY_VERSION_MARKER } from "@qafnest/shared/googleYoutubeLegalContent";
 import { isAdminRequest } from "@/lib/adminApi";
 import { createDefaultCmsWorkspace } from "@/data/cmsWorkspaceDefaults";
 import {
@@ -33,11 +34,11 @@ function upgradeLegacyLegalPages(
       LEGACY_LEGAL_PLACEHOLDERS.some((stub) => enHtml.includes(stub));
     const needsGoogleYoutubeUpgrade =
       ((page.slug === "privacy-policy" || page.slug === "privacy") &&
-        (!enHtml.includes("policies.google.com/privacy") || !enHtml.includes("youtube.upload"))) ||
+        !enHtml.includes(GOOGLE_LEGAL_POLICY_VERSION_MARKER)) ||
       ((page.slug === "terms-and-conditions" || page.slug === "terms") &&
-        !enHtml.includes("youtube.com/t/terms")) ||
+        !enHtml.includes(GOOGLE_LEGAL_POLICY_VERSION_MARKER)) ||
       (page.slug === "host-terms-of-use" &&
-        (!enHtml.includes("youtube.com/t/terms") || !enHtml.includes("policy-welcome-box")));
+        (!enHtml.includes(GOOGLE_LEGAL_POLICY_VERSION_MARKER) || !enHtml.includes("policy-welcome-box")));
 
     if (isLegacyStub || needsGoogleYoutubeUpgrade) {
       return {
