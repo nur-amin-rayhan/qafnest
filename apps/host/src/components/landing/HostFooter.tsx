@@ -66,7 +66,7 @@ export function HostFooter({ t }: HostFooterProps) {
             {/* Left Column: QafNest Business + License + Support Number */}
             <div>
               <div className="flex flex-wrap items-center gap-4">
-                <Link href="/" className="inline-flex items-center gap-1.5 select-none">
+                <Link href={`/${t("en", "ar")}`} className="inline-flex items-center gap-1.5 select-none">
                   <span dir="ltr" className="text-[26px] sm:text-[30px] font-black tracking-[-0.05em] text-[#4F2396] dark:text-white">
                     Qaf<span className="text-[#7c3aed] dark:text-violet-300">Nest</span>
                     <span className="text-[#FF9750]">.</span>

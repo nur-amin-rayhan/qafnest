@@ -196,7 +196,7 @@ export default function Footer() {
                 </li>
                 <li suppressHydrationWarning>
                   <a
-                    href={`${hostPortalUrl}/?lang=${language}`}
+                    href={`${hostPortalUrl.replace(/\/+$/, "")}/${language}`}
                     target="_blank"
                     rel="noopener noreferrer"
                     className="transition hover:text-[#4F2396] dark:hover:text-violet-300"
