@@ -66,13 +66,30 @@ export default async function robots(): Promise<MetadataRoute.Robots> {
     }
   }
 
+  const allowList = Array.from(new Set(["/", "/ar/", "/en/", "/llms.txt", ...extraAllow]));
+  const disallowList = Array.from(new Set([...DEFAULT_DISALLOW, ...extraDisallow]));
+  const aiSearchBots = [
+    "OAI-SearchBot",
+    "GPTBot",
+    "ChatGPT-User",
+    "PerplexityBot",
+    "ClaudeBot",
+    "Google-Extended",
+    "Applebot-Extended",
+  ];
+
   return {
     rules: [
       {
         userAgent: "*",
-        allow: Array.from(new Set(["/", "/ar/", "/en/", ...extraAllow])),
-        disallow: Array.from(new Set([...DEFAULT_DISALLOW, ...extraDisallow])),
+        allow: allowList,
+        disallow: disallowList,
       },
+      ...aiSearchBots.map((bot) => ({
+        userAgent: bot,
+        allow: allowList,
+        disallow: disallowList,
+      })),
     ],
     ...(sitemapEnabled ? { sitemap: `${baseUrl}/sitemap.xml` } : {}),
   };

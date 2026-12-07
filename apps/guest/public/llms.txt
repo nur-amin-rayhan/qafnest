@@ -1,13 +1,28 @@
 # QafNest
 
-> QafNest is a Ministry of Tourism licensed (#73102999) vacation rental marketplace in Saudi Arabia for private chalets, luxury villas, rural farms, and desert camps.
+> QafNest is a Ministry of Tourism licensed (#73102999) vacation rental marketplace in Saudi Arabia for verified private chalets, luxury pool villas, rural farms, desert camps, and serviced apartments—featuring smart-lock self check-in and Tabby/Tamara interest-free installments.
 
 ## Key Pages
-- [Home (Arabic)](https://www.qafnest.com/ar)
-- [Home (English)](https://www.qafnest.com/en)
-- [Search Stays](https://www.qafnest.com/en/search)
-- [Blog & Destination Guides](https://www.qafnest.com/en/blog)
-- [About QafNest](https://www.qafnest.com/en/about)
-- [Policies & Terms](https://www.qafnest.com/en/policies)
-- [FAQ](https://www.qafnest.com/en/faq)
-- [Contact Support](https://www.qafnest.com/en/contact)
+- [Home (Arabic)](https://qafnest.com/ar)
+- [Home (English)](https://qafnest.com/en)
+- [Search Stays](https://qafnest.com/en/search)
+- [Blog & Destination Guides](https://qafnest.com/en/blog)
+- [About QafNest](https://qafnest.com/en/about)
+- [Policies & Legal Terms](https://qafnest.com/en/policies)
+- [FAQ](https://qafnest.com/en/faq)
+- [Contact Support](https://qafnest.com/en/contact)
+
+## Top Saudi Destinations
+- [Riyadh Chalets & Villas](https://qafnest.com/en/stays/riyadh)
+- [Jeddah Beachfront Chalets](https://qafnest.com/en/stays/jeddah)
+- [AlUla Desert Camps & Domes](https://qafnest.com/en/stays/alula)
+- [Al Khobar & Half Moon Bay Stays](https://qafnest.com/en/stays/khobar)
+- [Abha Mountain Retreats](https://qafnest.com/en/stays/abha)
+- [Taif Resorts & Farms](https://qafnest.com/en/stays/taif)
+
+## Host Portal
+- [QafNest Business (List Your Property)](https://business.qafnest.com/en)
+
+## Machine-Readable Discovery
+- [XML Sitemap](https://qafnest.com/sitemap.xml)
+- [Host Portal Sitemap](https://business.qafnest.com/sitemap.xml)
