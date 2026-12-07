@@ -83,12 +83,20 @@ export function sanitizeHostReturnPath(
 }
 
 export function getHostBaseUrl(): string {
-  const raw =
+  const raw = (
     process.env.NEXT_PUBLIC_SITE_URL ||
     process.env.NEXT_PUBLIC_HOST_URL ||
     ECOSYSTEM_URLS.host ||
-    "https://business.qafnest.com";
-  return raw.replace(/\/+$/, "");
+    "https://business.qafnest.com"
+  ).trim();
+  const cleaned = raw.replace(/\/+$/, "");
+  if (
+    process.env.NODE_ENV === "production" &&
+    /^https?:\/\/(?:localhost|127\.0\.0\.1)(?::\d+)?$/i.test(cleaned)
+  ) {
+    return "https://business.qafnest.com";
+  }
+  return cleaned;
 }
 
 export function isPrivateHostPath(pathname?: string | null): boolean {
