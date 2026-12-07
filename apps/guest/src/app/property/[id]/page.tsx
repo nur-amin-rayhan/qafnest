@@ -104,6 +104,16 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     description: metaDescription,
     keywords,
     alternates,
+    // Temporarily noindex test property listings; flip to true when live listings launch
+    robots: {
+      index: false,
+      follow: false,
+      nocache: true,
+      googleBot: {
+        index: false,
+        follow: false,
+      },
+    },
     openGraph: {
       title: metaTitle,
       description: metaDescription,

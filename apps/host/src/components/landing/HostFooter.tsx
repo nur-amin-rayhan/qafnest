@@ -94,8 +94,8 @@ export function HostFooter({ t }: HostFooterProps) {
                 <p>{t("Licensed by the Ministry of Tourism", "مرخصة من وزارة السياحة")}</p>
                 <p>
                   {t(
-                    `License Number: ${QAFNEST_ZATCA_DEFAULTS.licenseNumber || "73102999"}`,
-                    `ترخيص رقم: ${QAFNEST_ZATCA_DEFAULTS.licenseNumber || "73102999"}`
+                    `License Number: ${QAFNEST_ZATCA_DEFAULTS.licenseNumber || "00000000"}`,
+                    `ترخيص رقم: ${QAFNEST_ZATCA_DEFAULTS.licenseNumber || "00000000"}`
                   )}
                 </p>
               </div>

@@ -118,26 +118,30 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     // non-fatal
   }
 
-  // 5. Approved Live Properties from Supabase
-  try {
-    const admin = getServiceRoleClient();
-    const { data: propRows } = await admin
-      .from("properties")
-      .select("id, updated_at, created_at, status, is_approved")
-      .or("status.eq.approved,is_approved.eq.true")
-      .limit(500);
+  // 5. Property listings are temporarily excluded while test listings are active.
+  // Flip INDEX_PROPERTY_LISTINGS to true when ready to index live production listings.
+  const INDEX_PROPERTY_LISTINGS = false;
+  if (INDEX_PROPERTY_LISTINGS) {
+    try {
+      const admin = getServiceRoleClient();
+      const { data: propRows } = await admin
+        .from("properties")
+        .select("id, updated_at, created_at, status, is_approved")
+        .or("status.eq.approved,is_approved.eq.true")
+        .limit(500);
 
-    for (const row of propRows || []) {
-      const id = String((row as { id?: string }).id || "").trim();
-      if (!id) continue;
-      const lm = safeDate(
-        (row as { updated_at?: string; created_at?: string }).updated_at ||
-          (row as { created_at?: string }).created_at
-      );
-      addBilingualPath(`/property/${encodeURIComponent(id)}`, lm, "daily", 0.85);
+      for (const row of propRows || []) {
+        const id = String((row as { id?: string }).id || "").trim();
+        if (!id) continue;
+        const lm = safeDate(
+          (row as { updated_at?: string; created_at?: string }).updated_at ||
+            (row as { created_at?: string }).created_at
+        );
+        addBilingualPath(`/property/${encodeURIComponent(id)}`, lm, "daily", 0.85);
+      }
+    } catch {
+      // non-fatal when offline
     }
-  } catch {
-    // non-fatal when offline
   }
 
   return routes;

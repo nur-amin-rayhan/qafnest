@@ -279,7 +279,7 @@ export const STRICT_TERMS_CONDITIONS_CONTENT = {
       Accessing, browsing, uploading media, or confirming any reservation on QafNest constitutes your full and unconditional agreement to be bound by these Terms &amp; Conditions, our <a href="/en/privacy-policy" class="text-[#4F2396] dark:text-violet-300 font-semibold underline underline-offset-4">Privacy Policy</a>, and all referenced third-party statutory terms.
     </p>
     <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-      QafNest operates as a digital hospitality intermediary licensed by the <strong>Saudi Ministry of Tourism (License #73102999)</strong> and Commercial Registration <strong>#1010648921</strong>, connecting verified Hosts with Guests across chalets, villas, resorts, serviced apartments, farms, and desert camps.
+      QafNest operates as a digital hospitality intermediary licensed by the <strong>Saudi Ministry of Tourism (License #00000000)</strong> and Commercial Registration <strong>#1010648921</strong>, connecting verified Hosts with Guests across chalets, villas, resorts, serviced apartments, farms, and desert camps.
     </p>
   </div>
 
@@ -381,7 +381,7 @@ export const STRICT_TERMS_CONDITIONS_CONTENT = {
       <h3 class="text-lg font-bold text-slate-900 dark:text-white">الاتفاقية الملزمة ودور المنصة المرخص</h3>
     </div>
     <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-      يُعد دخولك إلى منصة قاف نست أو تصفحك أو رفعك لأي وسائط أو تأكيدك لأي حجز موافقةً تامة وغير مشروطة على هذه الشروط والأحكام و<a href="/ar/privacy-policy" class="text-[#4F2396] dark:text-violet-300 font-semibold underline underline-offset-4">سياسة الخصوصية</a> وجميع الشروط النظامية المكملة. تعمل قاف نست بترخيص رسمي من <strong>وزارة السياحة (رقم 73102999)</strong> وسجل تجاري <strong>1010648921</strong>.
+      يُعد دخولك إلى منصة قاف نست أو تصفحك أو رفعك لأي وسائط أو تأكيدك لأي حجز موافقةً تامة وغير مشروطة على هذه الشروط والأحكام و<a href="/ar/privacy-policy" class="text-[#4F2396] dark:text-violet-300 font-semibold underline underline-offset-4">سياسة الخصوصية</a> وجميع الشروط النظامية المكملة. تعمل قاف نست بترخيص رسمي من <strong>وزارة السياحة (رقم 00000000)</strong> وسجل تجاري <strong>1010648921</strong>.
     </p>
   </div>
 

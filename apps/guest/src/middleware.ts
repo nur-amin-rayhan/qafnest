@@ -333,6 +333,12 @@ export async function middleware(request: NextRequest) {
     }
     response = rewriteResponse;
     response.headers.set("Content-Security-Policy", buildContentSecurityPolicy(nonce));
+
+    // Temporarily prevent indexing of test property listings until live inventory launches
+    const NOINDEX_PROPERTY_LISTINGS = true;
+    if (NOINDEX_PROPERTY_LISTINGS && (internalPath === "/property" || internalPath.startsWith("/property/"))) {
+      response.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
+    }
   }
 
   response.cookies.set("qafnest_lang", activeLocale, {

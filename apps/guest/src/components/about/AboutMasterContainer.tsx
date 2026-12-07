@@ -102,8 +102,8 @@ const ABOUT_CHAPTERS: AboutChapter[] = [
     shortLabelAr: "المقر الرئيسي والحوكمة",
     titleEn: "Corporate Governance, Jeddah HQ & 24/7 Operations",
     titleAr: "المقر الرئيسي بجدة ومكتب الامتثال والعمليات",
-    badgeEn: "Ministry License #73102999",
-    badgeAr: "ترخيص رسمي 73102999",
+    badgeEn: "Ministry License #00000000",
+    badgeAr: "ترخيص رسمي 00000000",
     badgeColor: "bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300",
     readTimeEn: "3 min read",
     readTimeAr: "٣ دقائق قراءة",
@@ -201,7 +201,7 @@ export default function AboutMasterContainer({ initialCms }: AboutMasterContaine
         <div className="mt-6 flex flex-wrap items-center gap-3 text-xs sm:text-[13px] text-slate-600 dark:text-slate-400">
           <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.02]">
             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-            <span>{label("Ministry of Tourism License #73102999", "ترخيص وزارة السياحة 73102999")}</span>
+            <span>{label("Ministry of Tourism License #00000000", "ترخيص وزارة السياحة 00000000")}</span>
           </div>
           <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.02]">
             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
@@ -375,8 +375,8 @@ export default function AboutMasterContainer({ initialCms }: AboutMasterContaine
             <div className="space-y-4 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
               <p>
                 {label(
-                  "QafNest Real Estate Vacation Rentals Co. is an authorized digital hospitality marketplace incorporated in the Kingdom of Saudi Arabia. Operating under Commercial Registration #1010648921 and regulated by the Ministry of Tourism (License #73102999), QafNest was founded to bring world-class trust, transparent pricing, and instantaneous digital booking to private vacation stays across the Kingdom.",
-                  "تعد شركة قاف نست للعقارات وبيوت العطلات منصة وساطة رقمية مرخصة في المملكة العربية السعودية (سجل تجاري 1010648921) ومصرحة من وزارة السياحة (ترخيص رقم 73102999). تأسست المنصة لتطوير سوق تأجير بيوت العطلات والضيافة الخاصة ورفع معايير الثقة والشفافية عبر توظيف أحدث الحلول الرقمية للدخول الذاتي والتحقق النظامي."
+                  "QafNest Real Estate Vacation Rentals Co. is an authorized digital hospitality marketplace incorporated in the Kingdom of Saudi Arabia. Operating under Commercial Registration #1010648921 and regulated by the Ministry of Tourism (License #00000000), QafNest was founded to bring world-class trust, transparent pricing, and instantaneous digital booking to private vacation stays across the Kingdom.",
+                  "تعد شركة قاف نست للعقارات وبيوت العطلات منصة وساطة رقمية مرخصة في المملكة العربية السعودية (سجل تجاري 1010648921) ومصرحة من وزارة السياحة (ترخيص رقم 00000000). تأسست المنصة لتطوير سوق تأجير بيوت العطلات والضيافة الخاصة ورفع معايير الثقة والشفافية عبر توظيف أحدث الحلول الرقمية للدخول الذاتي والتحقق النظامي."
                 )}
               </p>
               <p>
@@ -720,7 +720,7 @@ export default function AboutMasterContainer({ initialCms }: AboutMasterContaine
                 </div>
                 <ul className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 space-y-1 font-mono">
                   <li><strong>CR:</strong> 1010648921</li>
-                  <li><strong>License:</strong> #73102999 (Ministry of Tourism)</li>
+                  <li><strong>License:</strong> #00000000 (Ministry of Tourism)</li>
                   <li><strong>VAT ID:</strong> 310123456700003</li>
                 </ul>
               </div>

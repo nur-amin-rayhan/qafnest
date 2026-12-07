@@ -1,28 +1,56 @@
-# QafNest
+# QafNest (قاف نست)
 
-> QafNest is a Ministry of Tourism licensed (#73102999) vacation rental marketplace in Saudi Arabia for verified private chalets, luxury pool villas, rural farms, desert camps, and serviced apartments—featuring smart-lock self check-in and Tabby/Tamara interest-free installments.
+> QafNest is a modern Saudi vacation rental and private stay marketplace connecting travelers with curated chalets, private-pool villas, country farms, desert camps, and serviced apartments across Saudi Arabia—offering bilingual Arabic/English booking, smart-lock self check-in, and flexible Saudi payment options.
 
-## Key Pages
-- [Home (Arabic)](https://qafnest.com/ar)
-- [Home (English)](https://qafnest.com/en)
-- [Search Stays](https://qafnest.com/en/search)
-- [Blog & Destination Guides](https://qafnest.com/en/blog)
-- [About QafNest](https://qafnest.com/en/about)
-- [Policies & Legal Terms](https://qafnest.com/en/policies)
-- [FAQ](https://qafnest.com/en/faq)
-- [Contact Support](https://qafnest.com/en/contact)
+## What QafNest Offers
+- **Property Categories:** Private chalets (شاليهات), luxury pool villas (فلل خاصة بمسبح), heritage & country farms (مزارع واستراحات), AlUla & desert glamping camps (مخيمات وقباب صحراوية), and serviced apartments (شقق مخدومة).
+- **Guest Experience:** Instant online booking, 24/7 smart-lock self check-in on supported stays, transparent pricing in SAR, and verified host profiles.
+- **Payments:** Mada, Apple Pay, Visa, Mastercard, STC Pay, and interest-free installments via Tabby and Tamara.
+- **Languages & Regions:** Full Arabic (RTL) and English (LTR) experience covering major destinations across the Kingdom of Saudi Arabia.
+
+## Core Pages (English)
+- [QafNest Home (EN)](https://qafnest.com/en): Main storefront for browsing curated Saudi stays.
+- [Search Stays (EN)](https://qafnest.com/en/search): Filter vacation rentals by city, dates, guests, category, and amenities.
+- [Destination Guides & Blog (EN)](https://qafnest.com/en/blog): Travel guides, seasonal stay tips, and Saudi getaway inspiration.
+- [About QafNest (EN)](https://qafnest.com/en/about): Company overview, mission, and hospitality standards.
+- [Frequently Asked Questions (EN)](https://qafnest.com/en/faq): Answers on booking, check-in, payments, and cancellations.
+- [Policies & Legal Terms (EN)](https://qafnest.com/en/policies): Unified guest terms, privacy policy, cookies policy, and refund rules.
+- [Contact Support (EN)](https://qafnest.com/en/contact): Direct concierge and guest support channels.
+
+## Core Pages (Arabic — العربية)
+- [الرئيسية — قاف نست](https://qafnest.com/ar): المنصة الرئيسية لحجز الشاليهات والفلل والمزارع والمخيمات في السعودية.
+- [تصفح وبحث العقارات](https://qafnest.com/ar/search): البحث حسب المدينة والتاريخ والنوع والمرافق.
+- [المدونة وأدلة الوجهات](https://qafnest.com/ar/blog): مقالات وأدلة سياحية لأفضل الوجهات في المملكة.
+- [من نحن](https://qafnest.com/ar/about): نبذة عن منصة قاف نست ومعايير الضيافة.
+- [الأسئلة الشائعة](https://qafnest.com/ar/faq): إجابات حول الحجز والدخول الذكي والدفع والإلغاء.
+- [السياسات والشروط](https://qafnest.com/ar/policies): الشروط والأحكام وسياسة الخصوصية والإلغاء.
+- [تواصل معنا](https://qafnest.com/ar/contact): قنوات دعم الضيوف.
 
 ## Top Saudi Destinations
-- [Riyadh Chalets & Villas](https://qafnest.com/en/stays/riyadh)
-- [Jeddah Beachfront Chalets](https://qafnest.com/en/stays/jeddah)
-- [AlUla Desert Camps & Domes](https://qafnest.com/en/stays/alula)
-- [Al Khobar & Half Moon Bay Stays](https://qafnest.com/en/stays/khobar)
-- [Abha Mountain Retreats](https://qafnest.com/en/stays/abha)
-- [Taif Resorts & Farms](https://qafnest.com/en/stays/taif)
+- [Riyadh (الرياض)](https://qafnest.com/en/stays/riyadh) | [شاليهات وفلل الرياض](https://qafnest.com/ar/stays/riyadh)
+- [Jeddah (جدة)](https://qafnest.com/en/stays/jeddah) | [شاليهات وفلل جدة](https://qafnest.com/ar/stays/jeddah)
+- [AlUla (العلا)](https://qafnest.com/en/stays/alula) | [مخيمات ومنتجعات العلا](https://qafnest.com/ar/stays/alula)
+- [Al Khobar (الخبر)](https://qafnest.com/en/stays/khobar) | [شاليهات الخبر ونصف القمر](https://qafnest.com/ar/stays/khobar)
+- [Abha (أبها)](https://qafnest.com/en/stays/abha) | [شاليهات ومصايف أبها](https://qafnest.com/ar/stays/abha)
+- [Taif (الطائف)](https://qafnest.com/en/stays/taif) | [منتجعات ومزارع الطائف](https://qafnest.com/ar/stays/taif)
+- [Makkah (مكة المكرمة)](https://qafnest.com/en/stays/mecca) | [إقامات مكة المكرمة](https://qafnest.com/ar/stays/mecca)
+- [Dammam (الدمام)](https://qafnest.com/en/stays/dammam) | [شاليهات الدمام](https://qafnest.com/ar/stays/dammam)
+- [Al-Ahsa & Hofuf (الأحساء)](https://qafnest.com/en/stays/alhafuf) | [مزارع وشاليهات الأحساء](https://qafnest.com/ar/stays/alhafuf)
+- [Tabuk (تبوك)](https://qafnest.com/en/stays/tabuk) | [إقامات تبوك](https://qafnest.com/ar/stays/tabuk)
+- [Buraidah (بريدة)](https://qafnest.com/en/stays/buraidah) | [شاليهات بريدة](https://qafnest.com/ar/stays/buraidah)
 
-## Host Portal
-- [QafNest Business (List Your Property)](https://business.qafnest.com/en)
+## Host & Property Owner Portal (QafNest Business)
+- [QafNest Business (EN)](https://business.qafnest.com/en): Dedicated portal for Saudi property owners to list stays, manage availability, and receive SAR payouts.
+- [أعمال قاف نست للمضيفين (AR)](https://business.qafnest.com/ar): بوابة المضيفين لإدراج العقارات وإدارة الحجوزات والأرباح.
+- [Host FAQ](https://business.qafnest.com/en/faq) | [Host Terms](https://business.qafnest.com/en/terms) | [Host Contact](https://business.qafnest.com/en/contact)
+
+## Official Support & Social Channels
+- **Support Phone:** +966 57 670 7709
+- **Support Email:** support@qafnest.com
+- **Headquarters:** Jeddah, Saudi Arabia
+- **Social:** [Instagram](https://www.instagram.com/qafnest/) · [X](https://x.com/qafnest) · [Facebook](https://www.facebook.com/qafnest) · [Snapchat](https://www.snapchat.com/@qafnest)
 
 ## Machine-Readable Discovery
-- [XML Sitemap](https://qafnest.com/sitemap.xml)
-- [Host Portal Sitemap](https://business.qafnest.com/sitemap.xml)
+- [Guest XML Sitemap](https://qafnest.com/sitemap.xml)
+- [Host XML Sitemap](https://business.qafnest.com/sitemap.xml)
+- [Robots Policy](https://qafnest.com/robots.txt)

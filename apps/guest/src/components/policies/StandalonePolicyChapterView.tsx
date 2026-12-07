@@ -86,7 +86,7 @@ export default function StandalonePolicyChapterView({
         <div className="mt-6 flex flex-wrap items-center gap-2.5 text-xs sm:text-[13px] text-slate-600 dark:text-slate-400">
           <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.02]">
             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-            {label("Ministry of Tourism License #73102999", "ترخيص وزارة السياحة 73102999")}
+            {label("Ministry of Tourism License #00000000", "ترخيص وزارة السياحة 00000000")}
           </span>
           <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.02]">
             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />

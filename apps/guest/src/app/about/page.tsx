@@ -48,8 +48,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
   const fallbackDesc =
     lang === "ar"
-      ? "تعرف على شركة قاف نست المرخصة من وزارة السياحة (ترخيص 73102999) لحجز الشاليهات، الفلل الخاصة، والمزارع في المملكة العربية السعودية برؤية 2030."
-      : "Learn about QafNest, Saudi Arabia's Ministry of Tourism licensed digital marketplace (#73102999) for chalets, luxury villas, and private vacation retreats.";
+      ? "تعرف على شركة قاف نست المرخصة من وزارة السياحة (ترخيص 00000000) لحجز الشاليهات، الفلل الخاصة، والمزارع في المملكة العربية السعودية برؤية 2030."
+      : "Learn about QafNest, Saudi Arabia's Ministry of Tourism licensed digital marketplace (#00000000) for chalets, luxury villas, and private vacation retreats.";
 
   const title = about?.metaTitle?.[lang]?.trim() || fallbackTitle;
   const description = about?.metaDescription?.[lang]?.trim() || fallbackDesc;
@@ -106,8 +106,8 @@ export default async function AboutPage() {
   const description =
     about?.metaDescription?.[lang]?.trim() ||
     (lang === "ar"
-      ? "شركة قاف نست المرخصة من وزارة السياحة (ترخيص 73102999) لحجز بيوت العطلات والضيافة الخاصة."
-      : "QafNest Real Estate Vacation Rentals Co. Ministry of Tourism License #73102999.");
+      ? "شركة قاف نست المرخصة من وزارة السياحة (ترخيص 00000000) لحجز بيوت العطلات والضيافة الخاصة."
+      : "QafNest Real Estate Vacation Rentals Co. Ministry of Tourism License #00000000.");
 
   const jsonLd = {
     "@context": "https://schema.org",
