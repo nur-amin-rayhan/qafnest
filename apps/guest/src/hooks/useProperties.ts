@@ -10,10 +10,13 @@ import {
 } from "@/lib/services/properties";
 import { createClient } from "@/lib/supabase/client";
 
-export function useProperties() {
+export function useProperties(initialProperties?: Property[]) {
   const initialMemory = getMemoryPropertiesSnapshot();
-  const [properties, setProperties] = useState<Property[]>(() => initialMemory ?? []);
-  const [loading, setLoading] = useState<boolean>(() => !initialMemory);
+  const ssrSeed =
+    initialProperties && initialProperties.length > 0 ? initialProperties : null;
+  const seed = initialMemory ?? ssrSeed;
+  const [properties, setProperties] = useState<Property[]>(() => seed ?? []);
+  const [loading, setLoading] = useState<boolean>(() => !seed);
 
   useEffect(() => {
     let active = true;
@@ -23,11 +26,14 @@ export function useProperties() {
       setLoading(false);
     }
 
-    listProperties({ refresh: true }).then((result) => {
-      if (!active) return;
-      setProperties(result);
-      setLoading(false);
-    });
+    // If SSR already provided fresh properties, skip duplicate immediate fetch on mount
+    if (!ssrSeed) {
+      listProperties({ refresh: true }).then((result) => {
+        if (!active) return;
+        setProperties(result);
+        setLoading(false);
+      });
+    }
 
     let supabase: ReturnType<typeof createClient> | undefined;
     try {

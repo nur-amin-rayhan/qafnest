@@ -10,7 +10,7 @@ import {
   getLocalizedDistrictName,
 } from "@/lib/localization/localeHelper";
 
-type PropertyRow = {
+export type PropertyRow = {
   id: string;
   slug?: string | null;
   title: string;
@@ -85,7 +85,7 @@ function inferSection(row: PropertyRow): Property["section"] {
   return "general";
 }
 
-function fromRow(rawRow: PropertyRow): Property {
+export function mapPropertyRow(rawRow: PropertyRow): Property {
   const row = extractBilingualPropertyFields(rawRow as unknown as Record<string, unknown>) as unknown as PropertyRow;
   const images = row.images?.filter(Boolean) || [];
   const category = ["chalet", "villa", "farm", "camp", "penthouse"].includes(row.category)
@@ -158,10 +158,10 @@ function fromRow(rawRow: PropertyRow): Property {
   };
 }
 
-const BILINGUAL_SELECT_FIELDS =
+export const BILINGUAL_SELECT_FIELDS =
   "id,slug,title,title_ar,description,description_ar,category,city,city_name,state,state_ar,district,district_ar,address,address_ar,street,street_ar,postal_code,google_maps_url,category_name,specs,base_price,weekend_price,original_price,discount_percentage,images,features,rating,reviews_count,instant_book,has_pool,self_checkin,is_licensed,capacity,bedrooms_count,living_rooms_count,checkin_time,checkout_time,area_sqm,lat,lng,is_approved,created_at,host_id,external_host_id";
 
-const LEGACY_SELECT_FIELDS = stripBilingualFromSelect(BILINGUAL_SELECT_FIELDS);
+export const LEGACY_SELECT_FIELDS = stripBilingualFromSelect(BILINGUAL_SELECT_FIELDS);
 
 const PROPS_SESSION_KEY = "qafnest_props_swr_v1";
 const PROPS_SESSION_TTL_MS = 15_000;
@@ -239,7 +239,7 @@ export function listProperties(options: { refresh?: boolean } = {}): Promise<Pro
 
       if (error) throw error;
 
-      const dbProperties = (data || []).map((row) => fromRow(row as PropertyRow));
+      const dbProperties = (data || []).map((row) => mapPropertyRow(row as PropertyRow));
       writePropertiesCache(dbProperties);
       return dbProperties;
     } catch (error) {
@@ -302,7 +302,7 @@ export async function getPropertyById(id: string): Promise<Property | null> {
     }
 
     if (data && !error && data.is_approved) {
-      return fromRow(data as PropertyRow);
+      return mapPropertyRow(data as PropertyRow);
     }
   } catch {
     // If table query fails, fallback to null

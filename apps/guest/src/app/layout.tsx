@@ -197,6 +197,13 @@ export default async function RootLayout({
     <html lang={initialLang} dir={initialDir} className={`${geist.variable} ${dinNext.variable} ${initialTheme} ${initialRtlClass}`.trim()} suppressHydrationWarning>
       <head>
         {/* Critical Origin Preconnects for Performance */}
+        {process.env.NEXT_PUBLIC_SUPABASE_URL && (
+          <link
+            rel="preconnect"
+            href={process.env.NEXT_PUBLIC_SUPABASE_URL.replace(/\/+$/, "")}
+            crossOrigin="anonymous"
+          />
+        )}
         <link rel="dns-prefetch" href="https://www.googletagmanager.com" />
         <link rel="dns-prefetch" href="https://identitytoolkit.googleapis.com" />
 

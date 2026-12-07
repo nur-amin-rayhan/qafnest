@@ -4,7 +4,7 @@ import { useRef, useMemo } from "react";
 import { useRouter } from "next/navigation";
 import Image from "next/image";
 import { MapPin, ChevronLeft, ChevronRight, CalendarDays } from "lucide-react";
-import { DESTINATIONS, Destination, normalizeCityId } from "@/data/properties";
+import { DESTINATIONS, Destination, normalizeCityId, type Property } from "@/data/properties";
 import { useApp } from "@/context/AppContext";
 import { useProperties } from "@/hooks/useProperties";
 import { CITY_NAMES_AR } from "@/data/translations";
@@ -15,9 +15,13 @@ interface ResolvedDestination extends Destination {
   badgeText?: string;
 }
 
-export default function Destinations() {
+export default function Destinations({
+  initialProperties,
+}: {
+  initialProperties?: Property[];
+} = {}) {
   const { selectedCity, setSelectedCity, rentMode, setRentMode, language, t } = useApp();
-  const { properties } = useProperties();
+  const { properties } = useProperties(initialProperties);
   const { workspace: cmsWorkspace } = usePublicCmsWorkspace();
   const scrollRef = useRef<HTMLDivElement>(null);
 

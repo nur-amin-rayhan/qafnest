@@ -2,7 +2,7 @@
 
 import React, { useMemo } from "react";
 import Link from "next/link";
-import { getPropertyCapacity, normalizeCityId } from "@/data/properties";
+import { getPropertyCapacity, normalizeCityId, type Property } from "@/data/properties";
 import { useProperties } from "@/hooks/useProperties";
 import { useApp } from "@/context/AppContext";
 import { CITY_NAMES_AR, CATEGORY_NAMES_AR } from "@/data/translations";
@@ -10,8 +10,12 @@ import PropertySection from "@/components/home/PropertySection";
 import PropertyCard from "@/components/home/PropertyCard";
 import { RotateCcw, MapPin } from "lucide-react";
 
-export default function PropertyListingSections() {
-  const { properties, loading } = useProperties();
+export default function PropertyListingSections({
+  initialProperties,
+}: {
+  initialProperties?: Property[];
+} = {}) {
+  const { properties, loading } = useProperties(initialProperties);
   const {
     selectedCity,
     setSelectedCity,
