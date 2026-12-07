@@ -96,73 +96,70 @@ export default function HostCookieConsentBanner({ lang = "ar" }: { lang?: "ar" |
           role="dialog"
           aria-live="polite"
           aria-label={isAr ? "تفضيلات ملفات الارتباط" : "Cookie preferences"}
-          className="fixed inset-x-0 bottom-0 z-[90] p-3 sm:p-4 pointer-events-none"
+          className="fixed bottom-4 start-3 sm:start-4 z-[90] w-[calc(100%-1.5rem)] max-w-[340px] sm:max-w-[360px]"
         >
-          <div className="pointer-events-auto relative mx-auto max-w-[1360px] rounded-2xl border border-slate-200/90 bg-white/98 px-5 py-5 shadow-[0_-10px_40px_-10px_rgba(15,23,42,0.18)] backdrop-blur-md dark:border-slate-700/80 dark:bg-[#12101a]/98 sm:px-7 sm:py-6">
+          <div className="relative rounded-2xl border border-slate-200 bg-white p-4 shadow-[0_12px_32px_-8px_rgba(15,23,42,0.22)] dark:border-slate-700 dark:bg-[#14121d]">
             <button
               type="button"
               onClick={() => applyConsent(false, false)}
               aria-label={isAr ? "إغلاق وقبول الضرورية فقط" : "Close and keep only necessary cookies"}
-              className="absolute top-3.5 end-3.5 inline-flex h-7 w-7 items-center justify-center rounded-full text-slate-500 transition hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-white/10 dark:hover:text-white cursor-pointer"
+              className="absolute top-2.5 end-2.5 inline-flex h-6 w-6 items-center justify-center rounded-full text-slate-500 transition hover:bg-slate-100 hover:text-slate-900 dark:text-slate-400 dark:hover:bg-white/10 dark:hover:text-white cursor-pointer"
             >
-              <X className="h-4 w-4" />
+              <X className="h-3.5 w-3.5" />
             </button>
 
-            <div className="flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between lg:gap-10 pe-6 lg:pe-8">
-              <div className="max-w-3xl space-y-2">
-                <h2 className="text-[16px] sm:text-[17px] font-bold tracking-tight text-slate-900 dark:text-white">
-                  {isAr ? "ساعدنا في تحسين تجربتك" : "Help us improve your experience"}
-                </h2>
-                <p className="text-[13px] leading-relaxed text-slate-600 dark:text-slate-300">
-                  {isAr
-                    ? "نستخدم ملفات تعريف الارتباط والتقنيات المشابهة لتشغيل بوابة المضيفين وقياس الأداء وتقديم تجربة استخدام مثالية. بعض الملفات ضرورية لعمل الموقع ولا يمكن تعطيلها. يمكنك تحديث تفضيلاتك في أي وقت."
-                    : "We use cookies and other technologies to operate QafNest Business, measure performance and provide an optimised experience. Some cookies are required for the site to function and cannot be turned off. You can update your preferences any time."}
-                </p>
-                <div className="flex flex-wrap items-center gap-2.5 pt-0.5 text-[12.5px] font-medium text-slate-800 dark:text-slate-200">
-                  <a
-                    href={`${guestBase}/${lang}/policies#cookies-policy`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline underline-offset-4 transition hover:text-[#4F2396] dark:hover:text-purple-300"
-                  >
-                    {isAr ? "سياسة ملفات الارتباط" : "Cookie Policy"}
-                  </a>
-                  <span aria-hidden="true" className="text-slate-300 dark:text-slate-600">
-                    |
-                  </span>
-                  <a
-                    href={`${guestBase}/${lang}/privacy-policy`}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="underline underline-offset-4 transition hover:text-[#4F2396] dark:hover:text-purple-300"
-                  >
-                    {isAr ? "سياسة الخصوصية" : "Privacy Policy"}
-                  </a>
-                </div>
-              </div>
+            <h2 className="pe-6 text-[13.5px] font-bold tracking-tight text-slate-900 dark:text-white">
+              {isAr ? "تفضيلات ملفات الارتباط" : "We value your privacy"}
+            </h2>
+            <p className="mt-1 text-[11.5px] leading-[1.45] text-slate-600 dark:text-slate-300">
+              {isAr
+                ? "نستخدم ملفات الارتباط لتشغيل بوابة المضيفين وتحسين الأداء. يمكنك تعديل تفضيلاتك في أي وقت."
+                : "We use cookies to operate QafNest Business and improve performance. Update preferences any time."}
+            </p>
 
-              <div className="flex flex-col gap-2 sm:flex-row lg:flex-col lg:min-w-[220px] shrink-0">
-                <button
-                  type="button"
-                  onClick={() => applyConsent(true, true)}
-                  className="w-full rounded-lg bg-[#18181b] px-5 py-2.5 text-[13px] font-semibold text-white transition hover:bg-[#27272a] dark:bg-white dark:text-[#111827] dark:hover:bg-slate-200 cursor-pointer"
+            <div className="mt-3 grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={() => applyConsent(true, true)}
+                className="rounded-lg bg-[#18181b] px-3 py-2 text-[12px] font-semibold text-white transition hover:bg-[#27272a] dark:bg-white dark:text-[#111827] dark:hover:bg-slate-200 cursor-pointer"
+              >
+                {isAr ? "قبول الكل" : "Accept all"}
+              </button>
+              <button
+                type="button"
+                onClick={() => applyConsent(false, false)}
+                className="rounded-lg border border-slate-300 bg-white px-3 py-2 text-[12px] font-semibold text-slate-900 transition hover:bg-slate-50 dark:border-white/20 dark:bg-[#1e1b2a] dark:text-white dark:hover:bg-[#272336] cursor-pointer"
+              >
+                {isAr ? "الضرورية فقط" : "Necessary"}
+              </button>
+            </div>
+
+            <div className="mt-2.5 flex flex-wrap items-center justify-between gap-2 text-[11px] font-medium text-slate-600 dark:text-slate-400">
+              <button
+                type="button"
+                onClick={() => setPrefsOpen(true)}
+                className="underline underline-offset-4 transition hover:text-[#4F2396] dark:hover:text-purple-300 cursor-pointer"
+              >
+                {isAr ? "إدارة التفضيلات" : "Manage Preferences"}
+              </button>
+              <div className="flex items-center gap-1.5">
+                <a
+                  href={`${guestBase}/${lang}/policies#cookies-policy`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-4 transition hover:text-[#4F2396] dark:hover:text-purple-300"
                 >
-                  {isAr ? "قبول الكل" : "Accept all"}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => applyConsent(false, false)}
-                  className="w-full rounded-lg bg-[#18181b] px-5 py-2.5 text-[13px] font-semibold text-white transition hover:bg-[#27272a] dark:bg-white/15 dark:text-white dark:hover:bg-white/25 cursor-pointer"
+                  {isAr ? "ملفات الارتباط" : "Cookies"}
+                </a>
+                <span aria-hidden="true">·</span>
+                <a
+                  href={`${guestBase}/${lang}/privacy-policy`}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline underline-offset-4 transition hover:text-[#4F2396] dark:hover:text-purple-300"
                 >
-                  {isAr ? "الضرورية فقط" : "Only necessary"}
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setPrefsOpen(true)}
-                  className="w-full rounded-lg border border-slate-300 bg-white px-5 py-2.5 text-[13px] font-semibold text-slate-900 transition hover:border-slate-900 hover:bg-slate-50 dark:border-white/20 dark:bg-transparent dark:text-white dark:hover:border-white/40 dark:hover:bg-white/5 cursor-pointer"
-                >
-                  {isAr ? "إدارة التفضيلات" : "Manage Preferences"}
-                </button>
+                  {isAr ? "الخصوصية" : "Privacy"}
+                </a>
               </div>
             </div>
           </div>
