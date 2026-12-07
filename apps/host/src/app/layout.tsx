@@ -15,6 +15,7 @@ import {
 import "./globals.css";
 import { HostAuthProvider } from "@/context/HostAuthContext";
 import HostAuthModal from "@/components/modals/HostAuthModal";
+import HostCookieConsentBanner from "@/components/common/HostCookieConsentBanner";
 
 const geist = localFont({
   src: "./fonts/GeistVF.woff",
@@ -134,6 +135,7 @@ export default async function HostRootLayout({
           <DynamicHostSeoTags lang={initialLang} />
           {children}
           <HostAuthModal />
+          <HostCookieConsentBanner lang={initialLang} />
         </HostAuthProvider>
       </body>
     </html>

@@ -317,6 +317,16 @@ export function HostFooter({ t }: HostFooterProps) {
             >
               {t("Privacy Policy", "سياسة الخصوصية")}
             </a>
+            <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">
+              ·
+            </span>
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event("qafnest:open-host-cookie-preferences"))}
+              className="transition hover:text-[#4F2396] dark:hover:text-purple-400 underline-offset-4 hover:underline cursor-pointer"
+            >
+              {t("Cookie Preferences", "تفضيلات ملفات الارتباط")}
+            </button>
           </div>
           <div className="flex w-full items-center justify-center gap-2.5 border-b border-gray-200 dark:border-slate-800 pb-4 sm:w-auto sm:justify-end sm:border-b-0 sm:pb-0">
             {SOCIAL_LINKS.map((item) => (

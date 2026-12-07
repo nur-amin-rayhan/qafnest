@@ -255,6 +255,17 @@ export default function Footer() {
             >
               {label("Terms & Conditions", "الشروط والأحكام")}
             </Link>
+            <span aria-hidden="true" className="text-gray-300 dark:text-white/20">
+              ·
+            </span>
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event("qafnest:open-cookie-preferences"))}
+              className="transition hover:text-[#4F2396] dark:hover:text-violet-300 underline-offset-4 hover:underline cursor-pointer"
+              suppressHydrationWarning
+            >
+              {label("Cookie Preferences", "تفضيلات ملفات الارتباط")}
+            </button>
           </div>
         </div>
       </div>
