@@ -26,7 +26,10 @@ const nextConfig = {
     return [
       {
         source: "/:path*",
-        headers: getGlobalSecurityHeaders(),
+        headers: [
+          ...getGlobalSecurityHeaders(),
+          { key: "X-Robots-Tag", value: "noindex, nofollow, noarchive, nosnippet" },
+        ],
       },
     ];
   },

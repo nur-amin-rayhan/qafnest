@@ -33,6 +33,16 @@ export const metadata: Metadata = {
   title: "QAFNEST CMS · Super Admin & Operations Command Center",
   description:
     "Central administration, property moderation, Ministry of Tourism license verification, review moderation, blog CMS, and ZATCA 15% VAT & payout management.",
+  robots: {
+    index: false,
+    follow: false,
+    nocache: true,
+    googleBot: {
+      index: false,
+      follow: false,
+      noimageindex: true,
+    },
+  },
 };
 
 export default function CmsRootLayout({

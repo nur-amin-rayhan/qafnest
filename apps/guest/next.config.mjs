@@ -32,6 +32,13 @@ const nextConfig = {
   webpack: (config) => {
     return applySharedWebpackConfig(config, path.resolve(__dirname, '../../packages/shared'));
   },
+  async redirects() {
+    return [
+      { source: '/blogs', destination: '/ar/blog', permanent: true },
+      { source: '/ar/blogs', destination: '/ar/blog', permanent: true },
+      { source: '/en/blogs', destination: '/en/blog', permanent: true },
+    ];
+  },
   async rewrites() {
     return [
       { source: '/apartments', destination: '/search?type=villa' },

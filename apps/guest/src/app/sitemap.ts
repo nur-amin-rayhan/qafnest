@@ -102,26 +102,8 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     }
   };
 
-  // 0. Primary Canonical Root URL (https://qafnest.com/)
-  const rootUrl = `${baseUrl}/`;
-  if (!seen.has(rootUrl)) {
-    seen.add(rootUrl);
-    routes.push({
-      url: rootUrl,
-      lastModified: now,
-      changeFrequency: "daily",
-      priority: 1.0,
-      alternates: {
-        languages: {
-          ar: `${baseUrl}/ar`,
-          en: `${baseUrl}/en`,
-          "x-default": `${baseUrl}/ar`,
-        },
-      },
-    });
-  }
-
   // 1. Core public pages (skip /about if noIndex is checked in CMS)
+  // Note: Root "/" canonicalizes to "/ar" via getSeoAlternates, so only localized "/ar" and "/en" URLs are listed.
   for (const item of STATIC_PUBLIC_PATHS) {
     if (item.path === "/about" && cms.globals.aboutUs?.noIndex) continue;
     addBilingualPath(item.path, now, item.changeFrequency, item.priority);
@@ -136,7 +118,6 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       : CITIES;
   for (const city of Array.from(new Set(activeCities))) {
     addBilingualPath(`/stays/${encodeURIComponent(city)}`, now, "daily", 0.85);
-    addBilingualPath(`/search?city=${encodeURIComponent(city)}`, now, "daily", 0.8);
   }
 
   // 3. Extra CMS Legal Pages (published custom legal pages)

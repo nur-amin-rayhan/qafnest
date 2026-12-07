@@ -13,6 +13,16 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: "QafNest Executive Command • Admin Operations Hub",
   description: "Enterprise operations, yield, reservations, and property approval hub for QafNest.",
+  robots: {
+    index: false,
+    follow: false,
+    nocache: true,
+    googleBot: {
+      index: false,
+      follow: false,
+      noimageindex: true,
+    },
+  },
 };
 
 export default async function RootLayout({
