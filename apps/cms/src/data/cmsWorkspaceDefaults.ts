@@ -972,7 +972,7 @@ export function createDefaultCmsWorkspace(): CmsWorkspaceData {
       {
         id: "soc-3",
         platform: "Facebook",
-        url: "https://www.facebook.com/qafnest.sa",
+        url: "https://www.facebook.com/qafnest",
         enabled: true,
         updatedAt: now,
       },
@@ -1200,7 +1200,7 @@ export function createDefaultCmsWorkspace(): CmsWorkspaceData {
         supportEmail: "support@qafnest.com",
         generalEmail: "info@qafnest.com",
         businessEmail: "hosts@qafnest.com",
-        facebook: "https://www.facebook.com/qafnest.sa",
+        facebook: "https://www.facebook.com/qafnest",
         instagram: "https://www.instagram.com/qafnest/",
         whatsapp: "+966576707709",
       },
@@ -1241,7 +1241,7 @@ export function createDefaultCmsWorkspace(): CmsWorkspaceData {
           },
         },
         socialProfiles: {
-          facebook: "https://www.facebook.com/qafnest.sa",
+          facebook: "https://www.facebook.com/qafnest",
           instagram: "https://www.instagram.com/qafnest",
           linkedin: "https://linkedin.com/company/qafnest",
           twitter: "https://x.com/qafnest",

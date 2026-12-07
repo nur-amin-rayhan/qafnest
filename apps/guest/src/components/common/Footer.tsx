@@ -37,7 +37,7 @@ export default function Footer() {
   const socialItems = [
     { name: "Snapchat", href: getSocialHref("Snapchat", "https://www.snapchat.com/@qafnest") },
     { name: "Instagram", href: getSocialHref("Instagram", "https://www.instagram.com/qafnest/") },
-    { name: "Facebook", href: getSocialHref("Facebook", "https://www.facebook.com/qafnest.sa") },
+    { name: "Facebook", href: getSocialHref("Facebook", "https://www.facebook.com/qafnest") },
     { name: "X", href: getSocialHref("X", "https://x.com/qafnest") },
   ];
 
