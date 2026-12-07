@@ -15,6 +15,7 @@ import {
 } from "@/lib/hostLocale";
 
 const PROTECTED_PREFIXES = ["/app", "/properties/new"];
+const INDEXABLE_HOST_PATHS = new Set(["/", "/faq", "/contact", "/terms"]);
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -162,7 +163,7 @@ export async function middleware(request: NextRequest) {
     sameSite: "lax",
   });
 
-  if (isProtected) {
+  if (isProtected || !INDEXABLE_HOST_PATHS.has(internalPathname)) {
     rewriteResponse.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
   }
 

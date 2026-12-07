@@ -68,7 +68,8 @@ export async function generateMetadata(): Promise<Metadata> {
       ? "A dedicated host platform to prepare property listings and manage availability, reservations and hosting activity on QafNest."
       : "منصة المضيفين لتجهيز قوائم العقارات وإدارة التوافر والحجوزات والأرباح على قاف نست.";
 
-  const isPrivate = isPrivateHostPath(pathname);
+  const INDEXABLE_HOST_PATHS = new Set(["/", "/faq", "/contact", "/terms"]);
+  const isPrivate = isPrivateHostPath(pathname) || !INDEXABLE_HOST_PATHS.has(pathname);
   const alternates = isPrivate ? undefined : getHostSeoAlternates(pathname, lang, resolvedBaseUrl);
 
   return {
@@ -76,6 +77,14 @@ export async function generateMetadata(): Promise<Metadata> {
     title,
     description,
     alternates,
+    robots: isPrivate
+      ? {
+          index: false,
+          follow: false,
+          nocache: true,
+          googleBot: { index: false, follow: false },
+        }
+      : { index: true, follow: true },
     openGraph: alternates
       ? {
           title,

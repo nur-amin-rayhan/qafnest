@@ -34,27 +34,7 @@ const STATIC_PUBLIC_PATHS = [
   { path: "/faq", changeFrequency: "weekly" as const, priority: 0.7 },
   { path: "/contact", changeFrequency: "monthly" as const, priority: 0.6 },
   { path: "/policies", changeFrequency: "monthly" as const, priority: 0.7 },
-  { path: "/policies/terms-and-conditions", changeFrequency: "monthly" as const, priority: 0.6 },
-  { path: "/policies/privacy-policy", changeFrequency: "monthly" as const, priority: 0.6 },
-  { path: "/policies/cookies-policy", changeFrequency: "monthly" as const, priority: 0.5 },
-  { path: "/policies/cancellation-refund-policy", changeFrequency: "monthly" as const, priority: 0.5 },
-  { path: "/policies/host-compliance-policy", changeFrequency: "monthly" as const, priority: 0.5 },
 ];
-
-const STANDARD_LEGAL_SLUGS = new Set([
-  "privacy",
-  "privacy-policy",
-  "terms",
-  "terms-and-conditions",
-  "cookies",
-  "cookie-policy",
-  "cookies-policy",
-  "cancellation",
-  "cancellation-refund-policy",
-  "host",
-  "host-compliance",
-  "host-compliance-policy",
-]);
 
 function safeDate(raw?: string | null): Date {
   if (!raw) return new Date();
@@ -120,18 +100,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     addBilingualPath(`/stays/${encodeURIComponent(city)}`, now, "daily", 0.85);
   }
 
-  // 3. Extra CMS Legal Pages (published custom legal pages)
-  for (const leg of cms.legalPages) {
-    if (leg.showSection === false || !leg.slug) continue;
-    const cleanSlug = leg.slug.trim().toLowerCase();
-    if (!cleanSlug || STANDARD_LEGAL_SLUGS.has(cleanSlug)) continue;
-    addBilingualPath(
-      `/legal/${encodeURIComponent(cleanSlug)}`,
-      safeDate(leg.updatedAt),
-      "monthly",
-      0.5
-    );
-  }
+  // 3. Legal pages consolidate under /policies#<slug> (redirecting /legal/* URLs are omitted from sitemap)
 
   // 4. Published CMS Blog Posts (auto-updated immediately upon publish)
   try {
