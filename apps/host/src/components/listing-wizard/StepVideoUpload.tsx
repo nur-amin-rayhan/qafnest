@@ -49,14 +49,20 @@ export function StepVideoUpload({
 
   useEffect(() => {
     if (typeof window === "undefined") return;
-    const params = new URLSearchParams(window.location.search);
-    const hasParam = params.get("yt_oauth") === "connected";
-    const hasCookie = document.cookie
-      .split(";")
-      .some((part) => part.trim().startsWith("qafnest_yt_oauth_verified=1"));
-    if (hasParam || hasCookie) {
-      setOauthAuthorized(true);
-    }
+    const checkAuthorized = () => {
+      const params = new URLSearchParams(window.location.search);
+      const hasParam = params.get("yt_oauth") === "connected";
+      const hasCookie = document.cookie
+        .split(";")
+        .some((part) => part.trim().startsWith("qafnest_yt_oauth_verified=1"));
+      if (hasParam || hasCookie) {
+        setOauthAuthorized(true);
+        return true;
+      }
+      return false;
+    };
+
+    checkAuthorized();
 
     const onMessage = (event: MessageEvent) => {
       if (event.origin !== window.location.origin) return;
@@ -64,8 +70,50 @@ export function StepVideoUpload({
         setOauthAuthorized(true);
       }
     };
+    const onStorage = (event: StorageEvent) => {
+      if (event.key === "qafnest_yt_oauth_connected_at") {
+        setOauthAuthorized(true);
+      }
+    };
+    const onFocus = () => {
+      checkAuthorized();
+    };
+    const onVisibility = () => {
+      if (document.visibilityState === "visible") checkAuthorized();
+    };
+
+    let channel: BroadcastChannel | null = null;
+    try {
+      if (typeof BroadcastChannel !== "undefined") {
+        channel = new BroadcastChannel("qafnest_yt_oauth");
+        channel.onmessage = (event) => {
+          if (event.data && typeof event.data === "object" && event.data.type === "qafnest_yt_oauth_connected") {
+            setOauthAuthorized(true);
+          }
+        };
+      }
+    } catch {}
+
+    const pollId = window.setInterval(() => {
+      if (checkAuthorized()) {
+        window.clearInterval(pollId);
+      }
+    }, 600);
+
     window.addEventListener("message", onMessage);
-    return () => window.removeEventListener("message", onMessage);
+    window.addEventListener("storage", onStorage);
+    window.addEventListener("focus", onFocus);
+    document.addEventListener("visibilitychange", onVisibility);
+    return () => {
+      window.clearInterval(pollId);
+      window.removeEventListener("message", onMessage);
+      window.removeEventListener("storage", onStorage);
+      window.removeEventListener("focus", onFocus);
+      document.removeEventListener("visibilitychange", onVisibility);
+      try {
+        channel?.close();
+      } catch {}
+    };
   }, []);
 
   const startGoogleOAuth = () => {

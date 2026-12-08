@@ -130,6 +130,16 @@ export async function GET(request: NextRequest) {
              window.opener.postMessage({ type: "qafnest_yt_oauth_connected" }, window.location.origin);
            }
          } catch (e) {}
+         try {
+           if (typeof BroadcastChannel !== "undefined") {
+             var ch = new BroadcastChannel("qafnest_yt_oauth");
+             ch.postMessage({ type: "qafnest_yt_oauth_connected" });
+             ch.close();
+           }
+         } catch (e) {}
+         try {
+           localStorage.setItem("qafnest_yt_oauth_connected_at", String(Date.now()));
+         } catch (e) {}
          setTimeout(function () { window.close(); }, 350);
        </script>`
     );
