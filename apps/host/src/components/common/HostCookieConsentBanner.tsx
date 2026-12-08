@@ -93,8 +93,6 @@ export default function HostCookieConsentBanner({ lang = "ar" }: { lang?: "ar" |
     <>
       {visible && !prefsOpen && (
         <aside
-          role="dialog"
-          aria-live="polite"
           aria-label={isAr ? "تفضيلات ملفات الارتباط" : "Cookie preferences"}
           className="fixed bottom-4 start-3 sm:start-4 z-[90] w-[calc(100%-1.5rem)] max-w-[340px] sm:max-w-[360px]"
         >
