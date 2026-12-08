@@ -187,7 +187,7 @@ const DEFAULT_HOST_TERMS_PAGE: HostCmsLegalPage = {
     </div>
   </section>
 
-  <div class="policy-google-strict-v3 space-y-4">
+  <div class="policy-google-strict-v4 space-y-4">
     <div class="flex items-center gap-3">
       <span class="flex items-center justify-center w-7 h-7 rounded-lg bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 font-bold text-xs">6</span>
       <h3 class="text-lg font-bold text-slate-900 dark:text-white">YouTube API Services, Video Tours &amp; Google Privacy</h3>
@@ -282,7 +282,7 @@ const DEFAULT_HOST_TERMS_PAGE: HostCmsLegalPage = {
     </div>
   </section>
 
-  <div class="policy-google-strict-v3 space-y-4">
+  <div class="policy-google-strict-v4 space-y-4">
     <div class="flex items-center gap-3">
       <span class="flex items-center justify-center w-7 h-7 rounded-lg bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 font-bold text-xs">٦</span>
       <h3 class="text-lg font-bold text-slate-900 dark:text-white">خدمات YouTube API والجولات المرئية وسياسة خصوصية Google</h3>

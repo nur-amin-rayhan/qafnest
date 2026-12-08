@@ -1,5 +1,5 @@
 // Authoritative Google OAuth & YouTube API Services compliant legal content (single source of truth)
-export const GOOGLE_LEGAL_POLICY_VERSION_MARKER = "policy-google-strict-v3";
+export const GOOGLE_LEGAL_POLICY_VERSION_MARKER = "policy-google-strict-v4";
 
 export const STRICT_PRIVACY_POLICY_CONTENT = {
   en: `<div class="policy-rich-content space-y-8">
@@ -71,7 +71,7 @@ export const STRICT_PRIVACY_POLICY_CONTENT = {
     </div>
   </div>
 
-  <div class="policy-google-strict-v3 space-y-4">
+  <div class="policy-google-strict-v4 space-y-4">
     <div class="flex items-center gap-3">
       <span class="flex items-center justify-center w-7 h-7 rounded-lg bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 font-bold text-xs">5</span>
       <h3 class="text-lg font-bold text-slate-900 dark:text-white">Google User Data &amp; YouTube API Services Disclosure</h3>
@@ -107,7 +107,7 @@ export const STRICT_PRIVACY_POLICY_CONTENT = {
         <div class="p-4 rounded-xl border border-emerald-200/80 dark:border-white/10 bg-white dark:bg-[#12101A]">
           <h4 class="font-bold text-sm text-slate-900 dark:text-white mb-1.5">5.4 Data Protection, Retention, Deletion &amp; Revocation</h4>
           <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-            OAuth credentials are encrypted in transit (TLS 1.3) and at rest (AES-256) inside restricted server-side environment vaults and are never exposed to client browsers. Uploaded video IDs are retained only while the associated property listing remains active. Hosts or administrators may request permanent deletion of any uploaded walkthrough video by emailing <a href="mailto:privacy@qafnest.com" class="text-[#4F2396] dark:text-violet-300 font-semibold underline underline-offset-4">privacy@qafnest.com</a> (fulfilled within 7 business days), and Google OAuth access may be revoked immediately at any time via the <a href="https://security.google.com/settings/security/permissions" target="_blank" rel="noopener noreferrer" class="text-[#4F2396] dark:text-violet-300 font-semibold underline underline-offset-4">Google Account Security Permissions page</a>.
+            OAuth credentials are encrypted in transit (TLS 1.3) and at rest (AES-256) inside restricted server-side environment vaults and are never exposed to client browsers. Uploaded video IDs are retained only while the associated property listing remains active. Hosts, users, or administrators may request permanent deletion of stored data or uploaded walkthrough video records by emailing <a href="mailto:privacy@qafnest.com" class="text-[#4F2396] dark:text-violet-300 font-semibold underline underline-offset-4">privacy@qafnest.com</a>; all deletion requests are fulfilled as soon as possible and <strong>within 7 calendar days</strong> (in compliance with Section III.E.4.g of the YouTube API Services Developer Policies). Please note that deleting data stored by QafNest does not affect data stored on YouTube unless it is deleted directly on YouTube. Google OAuth access may also be revoked immediately at any time via the <a href="https://security.google.com/settings/security/permissions" target="_blank" rel="noopener noreferrer" class="text-[#4F2396] dark:text-violet-300 font-semibold underline underline-offset-4">Google Account Security Permissions page</a>.
           </p>
         </div>
       </div>
@@ -198,7 +198,7 @@ export const STRICT_PRIVACY_POLICY_CONTENT = {
     </div>
   </div>
 
-  <div class="policy-google-strict-v3 space-y-4">
+  <div class="policy-google-strict-v4 space-y-4">
     <div class="flex items-center gap-3">
       <span class="flex items-center justify-center w-7 h-7 rounded-lg bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 font-bold text-xs">٥</span>
       <h3 class="text-lg font-bold text-slate-900 dark:text-white">الإفصاح الملزم لبيانات مستخدمي Google وخدمات YouTube API</h3>
@@ -234,7 +234,7 @@ export const STRICT_PRIVACY_POLICY_CONTENT = {
         <div class="p-4 rounded-xl border border-emerald-200/80 dark:border-white/10 bg-white dark:bg-[#12101A]">
           <h4 class="font-bold text-sm text-slate-900 dark:text-white mb-1.5">٥.٤ حماية البيانات والاحتفاظ والحذف وإلغاء الصلاحية</h4>
           <p class="text-xs leading-relaxed text-slate-600 dark:text-slate-300">
-            تُشفّر رموز التفويض أثناء النقل (TLS 1.3) وأثناء التخزين (AES-256) داخل خوادمنا الخلفية ولا تُكشف أبداً للمتصفح. يُحتفظ بمعرّفات الفيديو طوال فترة نشاط الإعلان العقاري، ويمكن طلب حذف أي فيديو عبر <a href="mailto:privacy@qafnest.com" class="text-[#4F2396] dark:text-violet-300 font-semibold underline underline-offset-4">privacy@qafnest.com</a> (يُنفذ خلال ٧ أيام عمل)، كما يمكن إلغاء الصلاحية فوراً عبر <a href="https://security.google.com/settings/security/permissions" target="_blank" rel="noopener noreferrer" class="text-[#4F2396] dark:text-violet-300 font-semibold underline underline-offset-4">صفحة أذونات أمان حساب Google</a>.
+            تُشفّر رموز التفويض أثناء النقل (TLS 1.3) وأثناء التخزين (AES-256) داخل خوادمنا الخلفية ولا تُكشف أبداً للمتصفح. يُحتفظ بمعرّفات الفيديو طوال فترة نشاط الإعلان العقاري، ويمكن طلب حذف البيانات المخزنة أو أي فيديو عبر <a href="mailto:privacy@qafnest.com" class="text-[#4F2396] dark:text-violet-300 font-semibold underline underline-offset-4">privacy@qafnest.com</a> حيث تُنفذ جميع طلبات الحذف في أقرب وقت ممكن و<strong>خلال ٧ أيام تقويمية (7 calendar days)</strong>. يُرجى ملاحظة أن حذف البيانات المخزنة لدى قاف نست لا يؤثر على البيانات المخزنة لدى YouTube ما لم يتم حذفها مباشرةً على YouTube، كما يمكن إلغاء صلاحية Google OAuth فوراً عبر <a href="https://security.google.com/settings/security/permissions" target="_blank" rel="noopener noreferrer" class="text-[#4F2396] dark:text-violet-300 font-semibold underline underline-offset-4">صفحة أذونات أمان حساب Google</a>.
           </p>
         </div>
       </div>
@@ -334,7 +334,7 @@ export const STRICT_TERMS_CONDITIONS_CONTENT = {
     </p>
   </div>
 
-  <div class="policy-google-strict-v3 space-y-4">
+  <div class="policy-google-strict-v4 space-y-4">
     <div class="flex items-center gap-3">
       <span class="flex items-center justify-center w-7 h-7 rounded-lg bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 font-bold text-xs">6</span>
       <h3 class="text-lg font-bold text-slate-900 dark:text-white">YouTube API Services &amp; YouTube Terms of Service</h3>
@@ -436,7 +436,7 @@ export const STRICT_TERMS_CONDITIONS_CONTENT = {
     </p>
   </div>
 
-  <div class="policy-google-strict-v3 space-y-4">
+  <div class="policy-google-strict-v4 space-y-4">
     <div class="flex items-center gap-3">
       <span class="flex items-center justify-center w-7 h-7 rounded-lg bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 font-bold text-xs">٦</span>
       <h3 class="text-lg font-bold text-slate-900 dark:text-white">خدمات YouTube API وشروط خدمة YouTube</h3>
