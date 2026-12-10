@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { createClient } from "@/lib/supabase/server";
+import { getHostServiceRoleClient } from "@/lib/supabase/service";
 import { authorizeHostPortalAccount } from "@/lib/auth/serverAuth";
 import { signPortalSessionToken } from "@qafnest/shared/portalSessionEdge";
 import { normalizePhoneInput, normalizeSaudiPhone } from "@qafnest/shared/phone";
@@ -47,6 +48,29 @@ export async function GET(request: NextRequest) {
   const phone = rawPhone
     ? normalizeSaudiPhone(rawPhone) || normalizePhoneInput(rawPhone)
     : null;
+  const googleName =
+    (typeof user.user_metadata?.full_name === "string" && user.user_metadata.full_name.trim()) ||
+    (typeof user.user_metadata?.name === "string" && user.user_metadata.name.trim()) ||
+    null;
+  const googleAvatar =
+    (typeof user.user_metadata?.avatar_url === "string" && user.user_metadata.avatar_url.trim()) ||
+    (typeof user.user_metadata?.picture === "string" && user.user_metadata.picture.trim()) ||
+    null;
+
+  try {
+    const db = getHostServiceRoleClient() || supabase;
+    await db.from("profiles").upsert(
+      {
+        id: user.id,
+        ...(googleName ? { full_name: googleName } : {}),
+        ...(googleAvatar ? { avatar_url: googleAvatar } : {}),
+        ...(phone ? { phone } : {}),
+        role: "host",
+      },
+      { onConflict: "id" }
+    );
+  } catch {}
+
   const signedToken = await signPortalSessionToken(
     {
       sub: user.id,
@@ -54,10 +78,7 @@ export async function GET(request: NextRequest) {
       provider: "supabase",
       phone,
       email: user.email || null,
-      name:
-        typeof user.user_metadata?.full_name === "string"
-          ? user.user_metadata.full_name
-          : null,
+      name: googleName,
     },
     86400
   );

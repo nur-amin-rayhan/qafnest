@@ -451,6 +451,53 @@ export function useGuestAuthFlow({
     }
   };
 
+  const handleGoogleSignIn = async () => {
+    setErrorMsg(null);
+    setSuccessMsg(null);
+    setLoading(true);
+    try {
+      const currentPath =
+        typeof window !== "undefined"
+          ? `${window.location.pathname}${window.location.search}`
+          : "/";
+      const safeNext = currentPath.startsWith("/") && !currentPath.startsWith("//") ? currentPath : "/";
+      const redirectTo = `${window.location.origin}/auth/callback?next=${encodeURIComponent(safeNext)}`;
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: "google",
+        options: {
+          redirectTo,
+          queryParams: { prompt: "select_account" },
+        },
+      });
+      if (error) throw error;
+    } catch (err: unknown) {
+      setErrorMsg(err instanceof Error ? err.message : "Could not start Google sign-in.");
+      setLoading(false);
+    }
+  };
+
+  const handleAppleSignIn = async () => {
+    setErrorMsg(null);
+    setSuccessMsg(null);
+    setLoading(true);
+    try {
+      const currentPath =
+        typeof window !== "undefined"
+          ? `${window.location.pathname}${window.location.search}`
+          : "/";
+      const safeNext = currentPath.startsWith("/") && !currentPath.startsWith("//") ? currentPath : "/";
+      const redirectTo = `${window.location.origin}/auth/callback?next=${encodeURIComponent(safeNext)}`;
+      const { error } = await supabase.auth.signInWithOAuth({
+        provider: "apple",
+        options: { redirectTo },
+      });
+      if (error) throw error;
+    } catch (err: unknown) {
+      setErrorMsg(err instanceof Error ? err.message : "Could not start Apple sign-in.");
+      setLoading(false);
+    }
+  };
+
   return {
     authMethod,
     setAuthMethod,
@@ -493,5 +540,7 @@ export function useGuestAuthFlow({
     handleSavePhoneProfile,
     handleResendOtp,
     handleEmailSubmit,
+    handleGoogleSignIn,
+    handleAppleSignIn,
   };
 }
