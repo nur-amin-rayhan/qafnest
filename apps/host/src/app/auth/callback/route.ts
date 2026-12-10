@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { createClient } from "@/lib/supabase/server";
+import { createServerClient, type CookieOptions } from "@supabase/ssr";
+import { getSupabaseConfig } from "@/lib/supabase/config";
 import { getHostServiceRoleClient } from "@/lib/supabase/service";
 import { authorizeHostPortalAccount } from "@/lib/auth/serverAuth";
 import { signPortalSessionToken } from "@qafnest/shared/portalSessionEdge";
@@ -16,11 +17,29 @@ export async function GET(request: NextRequest) {
   }
 
   if (!code) {
-    destination.searchParams.set("auth_error", "confirmation_code_missing");
+    const oauthErr = requestUrl.searchParams.get("error_description") || requestUrl.searchParams.get("error");
+    destination.searchParams.set("auth_error", oauthErr || "confirmation_code_missing");
     return NextResponse.redirect(destination);
   }
 
-  const supabase = await createClient();
+  const pendingCookies: Array<{ name: string; value: string; options: CookieOptions }> = [];
+  const { url, key } = getSupabaseConfig();
+  const supabase = createServerClient(url, key, {
+    cookies: {
+      getAll() {
+        return request.cookies.getAll();
+      },
+      setAll(cookiesToSet) {
+        cookiesToSet.forEach(({ name, value, options }) => {
+          pendingCookies.push({ name, value, options });
+        });
+      },
+    },
+    cookieOptions: {
+      name: "sb-qafnest-host-auth",
+    },
+  });
+
   const { data, error } = await supabase.auth.exchangeCodeForSession(code);
   if (error || !data.user) {
     destination.searchParams.set("auth_error", "confirmation_failed");
@@ -48,11 +67,11 @@ export async function GET(request: NextRequest) {
   const phone = rawPhone
     ? normalizeSaudiPhone(rawPhone) || normalizePhoneInput(rawPhone)
     : null;
-  const googleName =
+  const oauthName =
     (typeof user.user_metadata?.full_name === "string" && user.user_metadata.full_name.trim()) ||
     (typeof user.user_metadata?.name === "string" && user.user_metadata.name.trim()) ||
     null;
-  const googleAvatar =
+  const oauthAvatar =
     (typeof user.user_metadata?.avatar_url === "string" && user.user_metadata.avatar_url.trim()) ||
     (typeof user.user_metadata?.picture === "string" && user.user_metadata.picture.trim()) ||
     null;
@@ -62,8 +81,8 @@ export async function GET(request: NextRequest) {
     await db.from("profiles").upsert(
       {
         id: user.id,
-        ...(googleName ? { full_name: googleName } : {}),
-        ...(googleAvatar ? { avatar_url: googleAvatar } : {}),
+        ...(oauthName ? { full_name: oauthName } : {}),
+        ...(oauthAvatar ? { avatar_url: oauthAvatar } : {}),
         ...(phone ? { phone } : {}),
         role: "host",
       },
@@ -78,12 +97,15 @@ export async function GET(request: NextRequest) {
       provider: "supabase",
       phone,
       email: user.email || null,
-      name: googleName,
+      name: oauthName,
     },
     86400
   );
 
   const response = NextResponse.redirect(destination);
+  pendingCookies.forEach(({ name, value, options }) => {
+    response.cookies.set(name, value, options);
+  });
   if (signedToken) {
     response.cookies.set("qafnest_has_host_session", signedToken, {
       httpOnly: true,

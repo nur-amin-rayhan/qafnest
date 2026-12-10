@@ -123,14 +123,14 @@ async function verifyEdgeFirebaseToken(token?: string | null): Promise<boolean> 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
 
-  // 1. Exclude API routes, next internals, and static assets from locale prefixing
-  const isApi = pathname.startsWith("/api/");
+  // 1. Exclude API routes, OAuth callback, next internals, and static assets from locale prefixing
+  const isApi = pathname.startsWith("/api/") || pathname === "/auth/callback" || pathname.startsWith("/auth/callback/");
   const isStatic =
     pathname.startsWith("/_next/") ||
     pathname === "/firebase-messaging-sw.js" ||
     /\.(?:svg|png|jpg|jpeg|gif|webp|woff|woff2|ttf|ico|json|txt|xml|js|css|map)$/i.test(pathname);
 
-  if (isStatic) {
+  if (isStatic || pathname === "/auth/callback" || pathname.startsWith("/auth/callback/")) {
     return NextResponse.next({ request });
   }
 

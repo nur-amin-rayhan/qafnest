@@ -22,6 +22,8 @@ export async function middleware(request: NextRequest) {
 
   if (
     pathname.startsWith("/api/") ||
+    pathname === "/auth/callback" ||
+    pathname.startsWith("/auth/callback/") ||
     pathname.startsWith("/_next/") ||
     pathname === "/robots.txt" ||
     pathname === "/sitemap.xml" ||
