@@ -75,9 +75,23 @@ export async function GET(request: NextRequest) {
   const phone = rawPhone
     ? normalizeSaudiPhone(rawPhone) || normalizePhoneInput(rawPhone)
     : null;
+  const firstLast = [
+    typeof user.user_metadata?.first_name === "string" ? user.user_metadata.first_name.trim() : "",
+    typeof user.user_metadata?.last_name === "string" ? user.user_metadata.last_name.trim() : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
+  const givenFamily = [
+    typeof user.user_metadata?.given_name === "string" ? user.user_metadata.given_name.trim() : "",
+    typeof user.user_metadata?.family_name === "string" ? user.user_metadata.family_name.trim() : "",
+  ]
+    .filter(Boolean)
+    .join(" ");
   const oauthName =
     (typeof user.user_metadata?.full_name === "string" && user.user_metadata.full_name.trim()) ||
     (typeof user.user_metadata?.name === "string" && user.user_metadata.name.trim()) ||
+    firstLast ||
+    givenFamily ||
     null;
   const oauthAvatar =
     (typeof user.user_metadata?.avatar_url === "string" && user.user_metadata.avatar_url.trim()) ||
@@ -92,6 +106,7 @@ export async function GET(request: NextRequest) {
         ...(oauthName ? { full_name: oauthName } : {}),
         ...(oauthAvatar ? { avatar_url: oauthAvatar } : {}),
         ...(phone ? { phone } : {}),
+        ...(user.email ? { contact_email: user.email } : {}),
         role: "guest",
       },
       { onConflict: "id" }

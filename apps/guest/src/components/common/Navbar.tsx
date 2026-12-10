@@ -33,9 +33,9 @@ export default function Navbar() {
       : "");
   const accountName =
     profile?.full_name ||
-    (typeof user?.user_metadata?.full_name === "string"
-      ? user.user_metadata.full_name
-      : "");
+    (typeof user?.user_metadata?.full_name === "string" && user.user_metadata.full_name) ||
+    (typeof user?.user_metadata?.name === "string" && user.user_metadata.name) ||
+    "";
 
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
