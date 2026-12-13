@@ -74,8 +74,8 @@ export default function ContactUsPage() {
   const supportEmail = cmsContact?.supportEmail?.trim() || OFFICIAL_SUPPORT_EMAIL;
   const generalEmail = cmsContact?.generalEmail?.trim() || OFFICIAL_INFO_EMAIL;
   const addressText = language === "ar"
-    ? (cmsContact?.address?.ar?.trim() || "الرياض وجدة، المملكة العربية السعودية")
-    : (cmsContact?.address?.en?.trim() || "Riyadh & Jeddah Hubs, Kingdom of Saudi Arabia");
+    ? (cmsContact?.address?.ar?.trim() || "4056، جدة 22262-7446، المملكة العربية السعودية")
+    : (cmsContact?.address?.en?.trim() || "4056, Jeddah 22262-7446, Kingdom of Saudi Arabia");
 
   const siteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY || "";
   const [turnstileToken, setTurnstileToken] = useState<string>("");
@@ -304,13 +304,25 @@ export default function ContactUsPage() {
                 </div>
               </div>
 
-              {/* Physical Office HQ */}
-              <div className="p-3 rounded-lg border border-slate-100 dark:border-white/5 bg-slate-50/50 dark:bg-white/[0.02] space-y-1 text-xs">
+              {/* Physical Office HQ & Official Legal Entity */}
+              <div className="p-3 rounded-lg border border-slate-100 dark:border-white/5 bg-slate-50/50 dark:bg-white/[0.02] space-y-1.5 text-xs">
                 <div className="flex items-center gap-2 font-medium text-slate-700 dark:text-slate-300">
                   <MapPin className="w-3.5 h-3.5 text-slate-500" />
-                  <span>{label("Headquarters", "المقر")}</span>
+                  <span>{label("Legal Entity & Headquarters", "الكيان النظامي والمقر المسجل")}</span>
                 </div>
-                <p className="text-slate-600 dark:text-slate-400 text-[11px] leading-relaxed pt-1">
+                <p className="font-semibold text-slate-900 dark:text-white text-[11.5px] pt-0.5">
+                  {label(
+                    "Qafnest Establishment (Qafnest Hotel & Tourism Services Establishment)",
+                    "مؤسسة قاف نست (Qafnest Establishment) · فرع مؤسسة قاف نست للخدمات الفندقية والسياحية"
+                  )}
+                </p>
+                <p className="font-mono text-[11px] text-slate-600 dark:text-slate-300">
+                  {label(
+                    "CR / License: 7037051153 · VAT: 311864954200003",
+                    "سجل تجاري / ترخيص: 7037051153 · الرقم الضريبي: 311864954200003"
+                  )}
+                </p>
+                <p className="text-slate-600 dark:text-slate-400 text-[11px] leading-relaxed">
                   {addressText}
                 </p>
               </div>

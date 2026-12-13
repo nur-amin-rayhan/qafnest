@@ -192,7 +192,7 @@ export function AdminInvoiceModal({ invoice, onClose }: AdminInvoiceModalProps) 
                 Qaf<span className="text-[#FF9750]">Nest</span>.
               </span>
               <p className="text-xs text-slate-900 dark:text-slate-100 font-semibold mt-1">
-                {QAFNEST_ZATCA_DEFAULTS.sellerNameAr}
+                {QAFNEST_ZATCA_DEFAULTS.sellerNameEn} · {QAFNEST_ZATCA_DEFAULTS.sellerNameAr}
               </p>
               <p className="text-[11px] text-slate-500 dark:text-slate-400">
                 {t("CR:", "سجل تجاري:")} {QAFNEST_ZATCA_DEFAULTS.crNumber} · {t("MoT License:", "ترخيص وزارة السياحة:")}{" "}

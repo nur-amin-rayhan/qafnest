@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import { safeJsonLdStringify } from "@qafnest/shared/escapeHtml";
 import localFont from "next/font/local";
 import { cookies, headers } from "next/headers";
 import { DynamicHostSeoTags } from "@/components/common/DynamicHostSeoTags";
@@ -77,6 +78,8 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(resolvedBaseUrl),
     title,
     description,
+    authors: [{ name: "Qafnest Establishment" }],
+    publisher: "Qafnest Establishment",
     alternates,
     robots: isPrivate
       ? {
@@ -117,6 +120,33 @@ export default async function HostRootLayout({
 
   const prePaintLocaleScript = `(function(){try{var p=window.location.pathname||"";var m=p.match(/^\\/(ar|en)(?:\\/|$)/);if(m){var l=m[1];document.documentElement.lang=l;document.documentElement.dir=l==="ar"?"rtl":"ltr";}var mTheme=document.cookie.match(/(?:^|;\\s*)qafnest_host_theme=([^;]+)/);var th=(mTheme?mTheme[1]:null)||localStorage.getItem("qafnest_host_theme")||"${initialTheme}";if(th==="dark"){document.documentElement.classList.add("dark");document.documentElement.classList.remove("light");}else{document.documentElement.classList.add("light");document.documentElement.classList.remove("dark");}}catch(e){}})();`;
 
+  const hostOrgJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "Organization",
+    name: "QafNest Business",
+    legalName: "Qafnest Establishment",
+    alternateName: [
+      "Qafnest Establishment",
+      "Qafnest Hotel & Tourism Services Establishment",
+      "مؤسسة قاف نست",
+      "مؤسسة قاف نست للخدمات الفندقية والسياحية",
+    ],
+    url: getHostBaseUrl() || baseUrl,
+    taxID: "311864954200003",
+    vatID: "311864954200003",
+    identifier: "7037051153",
+    telephone: "+966576707709",
+    email: "support@qafnest.com",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "4056, Jeddah",
+      addressLocality: "Jeddah",
+      addressRegion: "Makkah Province",
+      postalCode: "22262-7446",
+      addressCountry: "SA",
+    },
+  };
+
   return (
     <html
       lang={initialLang}
@@ -126,6 +156,11 @@ export default async function HostRootLayout({
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: prePaintLocaleScript }} />
+        <script
+          type="application/ld+json"
+          suppressHydrationWarning
+          dangerouslySetInnerHTML={{ __html: safeJsonLdStringify(hostOrgJsonLd) }}
+        />
       </head>
       <body
         className="font-body relative min-h-screen bg-[#f3f3f7] dark:bg-[#06060b] text-slate-900 dark:text-slate-100 selection:bg-violet-200"

@@ -25,8 +25,8 @@ export const DEFAULT_CMS_PAGES: Record<string, CmsPageRecord> = {
         id: "platform-role",
         titleEn: "1. Binding Agreement & Intermediary Platform Role",
         titleAr: "١. الاتفاقية الملزمة ودور المنصة الوسيط",
-        contentEn: "QafNest is a Saudi digital hospitality marketplace connecting property owners and authorized operators (Hosts) with travelers seeking short-term residential stays across chalets, villas, resorts (istirahat), apartments, farms, and camps (Guests). QafNest does not own or physically manage listed accommodations; each confirmed booking creates a direct accommodation agreement between Guest and Host.",
-        contentAr: "قاف نست منصة إلكترونية سعودية تعمل كوسيط تقني يربط بين المضيفين وأصحاب الوحدات المرخصة والضيوف الباحثين عن إقامات قصيرة في الشاليهات والفلل والاستراحات والشقق والمزارع والمخيمات. لا تمتلك المنصة العقارات المعروضة أو تديرها مباشرة، وينشئ كل حجز مؤكد عقد إقامة ملزماً بين الضيف والمضيف.",
+        contentEn: "QafNest (operated by Qafnest Establishment — Branch: Qafnest Hotel & Tourism Services Establishment, CR / License No. 7037051153, ZATCA VAT Registration No. 311864954200003, Registered Address: 4056, Jeddah 22262-7446, Kingdom of Saudi Arabia) is a Saudi digital hospitality marketplace connecting property owners and authorized operators (Hosts) with travelers seeking short-term residential stays across chalets, villas, resorts (istirahat), apartments, farms, and camps (Guests). QafNest does not own or physically manage listed accommodations; each confirmed booking creates a direct accommodation agreement between Guest and Host.",
+        contentAr: "قاف نست (المملوكة والمشغلة من قِبل مؤسسة قاف نست - Qafnest Establishment، فرع مؤسسة قاف نست للخدمات الفندقية والسياحية، سجل تجاري / ترخيص رقم 7037051153، الرقم الضريبي 311864954200003، العنوان المسجل: 4056، جدة 22262-7446، المملكة العربية السعودية) منصة إلكترونية سعودية تعمل كوسيط تقني يربط بين المضيفين وأصحاب الوحدات المرخصة والضيوف الباحثين عن إقامات قصيرة في الشاليهات والفلل والاستراحات والشقق والمزارع والمخيمات. لا تمتلك المنصة العقارات المعروضة أو تديرها مباشرة، وينشئ كل حجز مؤكد عقد إقامة ملزماً بين الضيف والمضيف.",
       },
       {
         id: "accounts-verification",
@@ -77,8 +77,8 @@ export const DEFAULT_CMS_PAGES: Record<string, CmsPageRecord> = {
         id: "pdpl-compliance",
         titleEn: "1. Commitment Under Saudi PDPL & Regulatory Oversight",
         titleAr: "١. الإطار النظامي والامتثال لنظام حماية البيانات الشخصية",
-        contentEn: "QafNest processes all Guest, Host, and visitor personal data in strict adherence to the Saudi Personal Data Protection Law (PDPL, Royal Decree M/19), SDAIA Implementing Regulations, NCA cybersecurity controls, and Ministry of Tourism transparency guidelines.",
-        contentAr: "تعالج منصة قاف نست جميع البيانات الشخصية للضيوف والمضيفين والزوار وفق أحكام نظام حماية البيانات الشخصية السعودي الصادر بالمرسوم الملكي (م/١٩) ولائحته التنفيذية، وضوابط الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا) والهيئة الوطنية للأمن السيبراني.",
+        contentEn: "QafNest (operated by Qafnest Establishment, CR No. 7037051153, VAT Registration No. 311864954200003) processes all Guest, Host, and visitor personal data in strict adherence to the Saudi Personal Data Protection Law (PDPL, Royal Decree M/19), SDAIA Implementing Regulations, NCA cybersecurity controls, and Ministry of Tourism transparency guidelines.",
+        contentAr: "تعالج منصة قاف نست (المملوكة لمؤسسة قاف نست - Qafnest Establishment، سجل تجاري رقم 7037051153، والرقم الضريبي 311864954200003) جميع البيانات الشخصية للضيوف والمضيفين والزوار وفق أحكام نظام حماية البيانات الشخصية السعودي الصادر بالمرسوم الملكي (م/١٩) ولائحته التنفيذية، وضوابط الهيئة السعودية للبيانات والذكاء الاصطناعي (سدايا) والهيئة الوطنية للأمن السيبراني.",
       },
       {
         id: "collected-data",
@@ -195,12 +195,12 @@ export const DEFAULT_CMS_PAGES: Record<string, CmsPageRecord> = {
     contactInfo: {
       phone: QAFNEST_SUPPORT_CONTACT.displayPhone,
       whatsapp: QAFNEST_SUPPORT_CONTACT.displayPhone,
-      supportEmail: "qafnest@gmail.com",
-      hostsEmail: "",
-      financeEmail: "",
+      supportEmail: QAFNEST_SUPPORT_CONTACT.supportEmail,
+      hostsEmail: "hosts@qafnest.com",
+      financeEmail: "info@qafnest.com",
       addressEn: QAFNEST_SUPPORT_CONTACT.hqAddressEn,
       addressAr: QAFNEST_SUPPORT_CONTACT.hqAddressAr,
-      licenseNumber: "",
+      licenseNumber: "7037051153",
     },
   },
 };

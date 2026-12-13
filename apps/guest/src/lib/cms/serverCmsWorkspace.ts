@@ -452,10 +452,47 @@ export const getServerPublicCmsWorkspace = cache(async function getServerPublicC
     const { pages: upgradedLegalPages, upgraded: legalUpgraded } =
       upgradeLegalPagesForGoogleCompliance(rawLegalPages);
 
-    if (legalUpgraded) {
+    let globalsUpgraded = false;
+    const rawContactUs =
+      globals.contactUs && typeof globals.contactUs === "object"
+        ? { ...(globals.contactUs as PublicCmsContactUs) }
+        : undefined;
+    if (
+      rawContactUs?.address?.en?.includes("Riyadh (HQ)") ||
+      rawContactUs?.address?.ar?.includes("الرياض (المقر الرئيسي)")
+    ) {
+      rawContactUs.address = {
+        en: "4056, Jeddah 22262-7446, Kingdom of Saudi Arabia",
+        ar: "4056، جدة 22262-7446، المملكة العربية السعودية",
+      };
+      globalsUpgraded = true;
+    }
+
+    const rawAboutUs =
+      globals.aboutUs && typeof globals.aboutUs === "object"
+        ? { ...(globals.aboutUs as PublicCmsAboutUs) }
+        : undefined;
+    if (
+      rawAboutUs?.content?.en &&
+      !rawAboutUs.content.en.includes("Qafnest Establishment") &&
+      rawAboutUs.content.en.includes("Headquartered in Riyadh")
+    ) {
+      rawAboutUs.content = {
+        en: "<p><strong>Corporate Profile · Saudi Vision 2030 Hospitality Partner</strong></p><h2>Redefining Private Vacation Stays Across Saudi Arabia</h2><p>Headquartered in Jeddah (4056, Jeddah 22262-7446, Kingdom of Saudi Arabia), <strong>Qafnest Establishment</strong> (operating branch: <strong>Qafnest Hotel &amp; Tourism Services Establishment</strong>, CR / License No. <strong>7037051153</strong>, ZATCA VAT Registration No. <strong>311864954200003</strong>) powers the <strong>QafNest</strong> hospitality marketplace connecting families and travelers with verified chalets, luxury villas, private farms, and desert camps across all 13 Saudi provinces.</p><h3>100% Licensed &amp; ZATCA Registered</h3><p>Every property is reviewed and verified for compliance and quality.</p><h3>24/7 Smart Hospitality</h3><p>Instant booking confirmation, smart lock PIN codes, and bilingual concierge support on +966 57 670 7709.</p>",
+        ar: "<p><strong>الملف التعريفي · شريك الضيافة في رؤية السعودية 2030</strong></p><h2>نعيد تعريف تجربة الإقامات الخاصة في المملكة العربية السعودية</h2><p>انطلاقاً من مقرها المسجل في جدة (4056، جدة 22262-7446)، تقدم <strong>مؤسسة قاف نست (Qafnest Establishment — فرع مؤسسة قاف نست للخدمات الفندقية والسياحية)</strong> منصة ضيافة تقنية رائدة بموجب سجل تجاري وترخيص رقم <strong>7037051153</strong> والرقم الضريبي <strong>311864954200003</strong> تربط العائلات والمسافرين بأفضل الشاليهات والفلل والمزارع والمخيمات المرخصة في جميع مناطق المملكة.</p><h3>مرخصة ومتوافقة ضريبياً 100%</h3><p>تخضع كل وحدة لمراجعة دقيقة لضمان أعلى معايير الجودة والأمان والامتثال النظامي.</p>",
+      };
+      globalsUpgraded = true;
+    }
+
+    if (legalUpgraded || globalsUpgraded) {
       void persistSharedJsonFile("cms-workspace-v2.json", {
         ...(raw || {}),
         legalPages: upgradedLegalPages,
+        globals: {
+          ...globals,
+          ...(rawContactUs ? { contactUs: rawContactUs } : {}),
+          ...(rawAboutUs ? { aboutUs: rawAboutUs } : {}),
+        },
       }).catch(() => null);
     }
 
@@ -475,9 +512,14 @@ export const getServerPublicCmsWorkspace = cache(async function getServerPublicC
       navigationLinks: Array.isArray(raw?.navigationLinks)
         ? (raw.navigationLinks as PublicCmsNavLink[])
         : [],
-      socialLinks: Array.isArray(raw?.socialLinks)
+      socialLinks: (Array.isArray(raw?.socialLinks)
         ? (raw.socialLinks as PublicCmsSocialLink[])
-        : [],
+        : []
+      ).map((s) =>
+        s?.url?.includes("500000000")
+          ? { ...s, url: "https://wa.me/966576707709" }
+          : s
+      ),
       destinations: Array.isArray(raw?.destinations)
         ? (raw.destinations as PublicCmsDestination[])
         : [],
@@ -485,10 +527,7 @@ export const getServerPublicCmsWorkspace = cache(async function getServerPublicC
         ? (raw.categories as PublicCmsWorkspace["categories"])
         : [],
       globals: {
-        contactUs:
-          globals.contactUs && typeof globals.contactUs === "object"
-            ? (globals.contactUs as PublicCmsContactUs)
-            : undefined,
+        contactUs: rawContactUs,
         siteSeo:
           globals.siteSeo && typeof globals.siteSeo === "object"
             ? (globals.siteSeo as PublicCmsSiteSeo)
@@ -497,10 +536,7 @@ export const getServerPublicCmsWorkspace = cache(async function getServerPublicC
           enabled: gtmEnabled,
           gtmId: gtmEnabled ? gtmId : "",
         },
-        aboutUs:
-          globals.aboutUs && typeof globals.aboutUs === "object"
-            ? (globals.aboutUs as PublicCmsAboutUs)
-            : undefined,
+        aboutUs: rawAboutUs,
       },
     };
   } catch {

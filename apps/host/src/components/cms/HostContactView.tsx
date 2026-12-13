@@ -50,8 +50,8 @@ export function HostContactView({ initialCms }: HostContactViewProps) {
 
   const addressText =
     lang === "ar"
-      ? cmsContact?.address?.ar?.trim() || "الرياض وجدة، المملكة العربية السعودية"
-      : cmsContact?.address?.en?.trim() || "Riyadh & Jeddah Hubs, Kingdom of Saudi Arabia";
+      ? cmsContact?.address?.ar?.trim() || "4056، جدة 22262-7446، المملكة العربية السعودية"
+      : cmsContact?.address?.en?.trim() || "4056, Jeddah 22262-7446, Kingdom of Saudi Arabia";
 
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
@@ -182,11 +182,23 @@ export function HostContactView({ initialCms }: HostContactViewProps) {
               <div className="h-11 w-11 rounded-xl bg-slate-100 dark:bg-white/5 text-slate-600 dark:text-slate-300 flex items-center justify-center shrink-0">
                 <MapPin className="w-5 h-5" />
               </div>
-              <div>
+              <div className="space-y-1">
                 <h2 className="text-sm font-bold text-slate-900 dark:text-white">
-                  {t("Operations Hubs", "مكاتب العمليات")}
+                  {t("Legal Entity & Registered Headquarters", "الكيان النظامي والمقر المسجل")}
                 </h2>
-                <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">{addressText}</p>
+                <p className="text-xs font-semibold text-slate-800 dark:text-slate-200">
+                  {t(
+                    "Qafnest Establishment (Qafnest Hotel & Tourism Services Establishment)",
+                    "مؤسسة قاف نست (Qafnest Establishment) · فرع مؤسسة قاف نست للخدمات الفندقية والسياحية"
+                  )}
+                </p>
+                <p className="font-mono text-xs text-slate-600 dark:text-slate-300">
+                  {t(
+                    "CR / License: 7037051153 · VAT: 311864954200003",
+                    "سجل تجاري / ترخيص: 7037051153 · الرقم الضريبي: 311864954200003"
+                  )}
+                </p>
+                <p className="text-xs text-slate-600 dark:text-slate-400">{addressText}</p>
               </div>
             </div>
           </div>

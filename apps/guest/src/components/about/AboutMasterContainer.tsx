@@ -102,8 +102,8 @@ const ABOUT_CHAPTERS: AboutChapter[] = [
     shortLabelAr: "المقر الرئيسي والحوكمة",
     titleEn: "Corporate Governance, Jeddah HQ & 24/7 Operations",
     titleAr: "المقر الرئيسي بجدة ومكتب الامتثال والعمليات",
-    badgeEn: "Ministry License #00000000",
-    badgeAr: "ترخيص رسمي 00000000",
+    badgeEn: "CR & License #7037051153",
+    badgeAr: "سجل تجاري وترخيص 7037051153",
     badgeColor: "bg-rose-100 text-rose-800 dark:bg-rose-950/60 dark:text-rose-300",
     readTimeEn: "3 min read",
     readTimeAr: "٣ دقائق قراءة",
@@ -199,13 +199,17 @@ export default function AboutMasterContainer({ initialCms }: AboutMasterContaine
 
         {/* Regulatory Credential Strip */}
         <div className="mt-6 flex flex-wrap items-center gap-3 text-xs sm:text-[13px] text-slate-600 dark:text-slate-400">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.02]">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.02] font-semibold text-slate-800 dark:text-slate-200">
             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-            <span>{label("Ministry of Tourism License #00000000", "ترخيص وزارة السياحة 00000000")}</span>
+            <span>{label("Legal Entity: Qafnest Establishment", "الاسم النظامي: مؤسسة قاف نست (Qafnest Establishment)")}</span>
           </div>
           <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.02]">
             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-            <span>{label("Commercial Reg: 1010648921", "سجل تجاري: 1010648921")}</span>
+            <span>{label("CR / License: #7037051153", "سجل تجاري / ترخيص: 7037051153")}</span>
+          </div>
+          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.02]">
+            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+            <span>{label("VAT Reg: 311864954200003", "الرقم الضريبي: 311864954200003")}</span>
           </div>
           <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.02]">
             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
@@ -214,10 +218,6 @@ export default function AboutMasterContainer({ initialCms }: AboutMasterContaine
           <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.02]">
             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
             <span>{label("SAMA SARIE 24h Payouts", "تسويات سريعة معتمدة (ساما)")}</span>
-          </div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.02]">
-            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-            <span>{label("15% ZATCA Phase-2 Tax Compliant", "فاتورة ضريبية إلكترونية معتمدة")}</span>
           </div>
         </div>
       </header>
@@ -375,8 +375,8 @@ export default function AboutMasterContainer({ initialCms }: AboutMasterContaine
             <div className="space-y-4 text-sm sm:text-base leading-relaxed text-slate-700 dark:text-slate-300">
               <p>
                 {label(
-                  "QafNest Real Estate Vacation Rentals Co. is an authorized digital hospitality marketplace incorporated in the Kingdom of Saudi Arabia. Operating under Commercial Registration #1010648921 and regulated by the Ministry of Tourism (License #00000000), QafNest was founded to bring world-class trust, transparent pricing, and instantaneous digital booking to private vacation stays across the Kingdom.",
-                  "تعد شركة قاف نست للعقارات وبيوت العطلات منصة وساطة رقمية مرخصة في المملكة العربية السعودية (سجل تجاري 1010648921) ومصرحة من وزارة السياحة (ترخيص رقم 00000000). تأسست المنصة لتطوير سوق تأجير بيوت العطلات والضيافة الخاصة ورفع معايير الثقة والشفافية عبر توظيف أحدث الحلول الرقمية للدخول الذاتي والتحقق النظامي."
+                  "QafNest is owned and operated by Qafnest Establishment (operating branch: Qafnest Hotel & Tourism Services Establishment), an authorized hospitality and tourism services establishment registered in Jeddah, Kingdom of Saudi Arabia under Commercial Registration & License #7037051153 and ZATCA VAT Registration #311864954200003 (TIN: 3118649542). QafNest was founded to bring world-class trust, transparent pricing, and instantaneous digital booking to private vacation stays across the Kingdom.",
+                  "تُدار وتُشغّل منصة قاف نست من قِبل مؤسسة قاف نست (Qafnest Establishment — فرع مؤسسة قاف نست للخدمات الفندقية والسياحية Qafnest Hotel & Tourism Services Establishment)، المسجلة في مدينة جدة بالمملكة العربية السعودية بموجب السجل التجاري والترخيص رقم 7037051153، ورقم التسجيل في ضريبة القيمة المضافة لدى زاتكا 311864954200003 (الرقم المميز 3118649542). تأسست المنصة لتطوير سوق تأجير بيوت العطلات والضيافة الخاصة ورفع معايير الثقة والشفافية عبر أحدث الحلول الرقمية."
                 )}
               </p>
               <p>
@@ -703,12 +703,12 @@ export default function AboutMasterContainer({ initialCms }: AboutMasterContaine
               <div className="p-4 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/[0.02] space-y-2">
                 <div className="flex items-center gap-2 text-slate-900 dark:text-white font-bold text-sm">
                   <MapPin className="w-4 h-4 text-[#4F2396] dark:text-violet-300 shrink-0" />
-                  <span>{label("Jeddah HQ Address", "مقر جدة الرئيسي")}</span>
+                  <span>{label("Jeddah Registered HQ Address", "العنوان الوطني المسجل — جدة")}</span>
                 </div>
                 <p className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed font-mono">
                   {label(
-                    "5040 Abu Masaoud Al Badri, 8121، حي طيبة، Jeddah 23835, Kingdom of Saudi Arabia",
-                    "٥٠٤٠ أبو مسعود البدري، ٨١٢١، حي طيبة، جدة ٢٣٨٣٥، المملكة العربية السعودية"
+                    "Qafnest Establishment · 4056, Jeddah 22262-7446, Kingdom of Saudi Arabia",
+                    "مؤسسة قاف نست (Qafnest Establishment) · 4056، جدة 22262-7446، المملكة العربية السعودية"
                   )}
                 </p>
               </div>
@@ -716,12 +716,13 @@ export default function AboutMasterContainer({ initialCms }: AboutMasterContaine
               <div className="p-4 rounded-xl border border-slate-200 dark:border-white/10 bg-slate-50 dark:bg-white/[0.02] space-y-2">
                 <div className="flex items-center gap-2 text-slate-900 dark:text-white font-bold text-sm">
                   <Award className="w-4 h-4 text-emerald-600 shrink-0" />
-                  <span>{label("Regulatory Identifiers", "البيانات النظامية والتراخيص")}</span>
+                  <span>{label("Regulatory & Tax Identifiers", "البيانات النظامية والضريبية")}</span>
                 </div>
                 <ul className="text-xs sm:text-sm text-slate-600 dark:text-slate-400 space-y-1 font-mono">
-                  <li><strong>CR:</strong> 1010648921</li>
-                  <li><strong>License:</strong> #00000000 (Ministry of Tourism)</li>
-                  <li><strong>VAT ID:</strong> 310123456700003</li>
+                  <li><strong>Legal Name:</strong> Qafnest Establishment</li>
+                  <li><strong>Branch:</strong> Qafnest Hotel &amp; Tourism Services Establishment</li>
+                  <li><strong>CR / License No:</strong> 7037051153</li>
+                  <li><strong>VAT Registration No:</strong> 311864954200003 (TIN: 3118649542)</li>
                 </ul>
               </div>
             </div>

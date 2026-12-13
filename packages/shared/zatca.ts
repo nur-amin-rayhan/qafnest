@@ -12,11 +12,16 @@ export interface ZatcaInvoicePayload {
 }
 
 export const QAFNEST_ZATCA_DEFAULTS = {
-  sellerNameAr: "شركة منصة قاف نست للضيافة ذ.م.م",
-  sellerNameEn: "QafNest Hospitality Platform LLC",
-  vatNumber: "310123456700003",
-  crNumber: "0000000000",
-  licenseNumber: "00000000",
+  sellerNameAr: "مؤسسة قاف نست للخدمات الفندقية والسياحية",
+  sellerNameEn: "Qafnest Establishment",
+  branchNameEn: "Qafnest Hotel & Tourism Services Establishment",
+  tinNumber: "3118649542",
+  vatNumber: "311864954200003",
+  crNumber: "7037051153",
+  licenseNumber: "7037051153",
+  certificateNumber: "100261182135704",
+  addressEn: "4056, Jeddah 22262-7446, Kingdom of Saudi Arabia",
+  addressAr: "4056، جدة 22262-7446، المملكة العربية السعودية",
   vatRate: 0.15,
 };
 

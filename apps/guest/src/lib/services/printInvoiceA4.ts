@@ -357,7 +357,7 @@ export async function printInvoiceA4(params: PrintableInvoiceParams): Promise<vo
             </div>
 
             <div class="compliance-note">
-              QafNest Kingdom of Saudi Arabia · CR #0000000000 · Support: +966 57 670 7709 · Fatoorah Verified
+              Qafnest Establishment · CR / License #7037051153 · VAT #311864954200003 · 4056, Jeddah 22262-7446, Kingdom of Saudi Arabia · Support: +966 57 670 7709 · Fatoorah Verified
             </div>
           </div>
         </div>

@@ -353,7 +353,15 @@ export function getServerSaudiIdentityConfig(): SaudiIdentityConfig {
     (parsed) => {
       const candidate = parsed as Partial<SaudiIdentityConfig> | null;
       if (candidate && typeof candidate.isMandatoryForGuests === "boolean") {
-        return { ...DEFAULT_IDENTITY_CONFIG, ...candidate };
+        const merged = { ...DEFAULT_IDENTITY_CONFIG, ...candidate };
+        if (!merged.yakeen?.organizationNumber || merged.yakeen.organizationNumber === "0000000000") {
+          merged.yakeen = {
+            ...DEFAULT_IDENTITY_CONFIG.yakeen,
+            ...(merged.yakeen || {}),
+            organizationNumber: DEFAULT_IDENTITY_CONFIG.yakeen.organizationNumber,
+          };
+        }
+        return merged;
       }
       return DEFAULT_IDENTITY_CONFIG;
     }

@@ -254,7 +254,7 @@ export function buildInquiryAutoReplyHtml(params: {
           <!-- Footer -->
           <tr>
             <td style="background-color: #f8fafc; border-top: 1px solid #e2e8f0; padding: 20px 32px; text-align: center; font-size: 11px; color: #94a3b8; line-height: 1.6;">
-              <div>QafNest Technologies &bull; Riyadh & Jeddah, Kingdom of Saudi Arabia</div>
+              <div>Qafnest Establishment (CR: 7037051153 &bull; VAT: 311864954200003) &bull; Jeddah, Kingdom of Saudi Arabia</div>
               <div style="margin-top: 4px;">support@qafnest.com &bull; +966 57 670 7709</div>
             </td>
           </tr>
@@ -414,7 +414,7 @@ export function buildPortalNotificationEmailHtml(params: {
                 <a href="tel:+966576707709" style="color:#4F2396;text-decoration:none;font-weight:600;">+966 57 670 7709</a>
               </div>
               <div style="font-size:11px;color:#94a3b8;">
-                QafNest Technologies &bull; Riyadh &amp; Jeddah, Kingdom of Saudi Arabia
+                Qafnest Establishment (CR: 7037051153 &bull; VAT: 311864954200003) &bull; Jeddah, Kingdom of Saudi Arabia
               </div>
             </td>
           </tr>

@@ -49,7 +49,7 @@ export const DEFAULT_IDENTITY_CONFIG: SaudiIdentityConfig = {
   yakeen: {
     appId: "",
     appKey: "",
-    organizationNumber: "0000000000",
+    organizationNumber: "7037051153",
     baseUrl: "https://yakeen.elm.sa/api",
   },
   nafath: {

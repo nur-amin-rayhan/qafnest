@@ -48,8 +48,8 @@ export async function generateMetadata(): Promise<Metadata> {
 
   const fallbackDesc =
     lang === "ar"
-      ? "تعرف على شركة قاف نست المرخصة من وزارة السياحة (ترخيص 00000000) لحجز الشاليهات، الفلل الخاصة، والمزارع في المملكة العربية السعودية برؤية 2030."
-      : "Learn about QafNest, Saudi Arabia's Ministry of Tourism licensed digital marketplace (#00000000) for chalets, luxury villas, and private vacation retreats.";
+      ? "تعرف على مؤسسة قاف نست (Qafnest Establishment — فرع مؤسسة قاف نست للخدمات الفندقية والسياحية، سجل تجاري وترخيص 7037051153، الرقم الضريبي 311864954200003) لحجز الشاليهات والفلل الخاصة والمزارع في المملكة العربية السعودية."
+      : "Learn about Qafnest Establishment (Branch: Qafnest Hotel & Tourism Services Establishment, CR / License #7037051153, VAT #311864954200003), Saudi Arabia's digital marketplace for chalets, luxury villas, and private vacation retreats.";
 
   const title = about?.metaTitle?.[lang]?.trim() || fallbackTitle;
   const description = about?.metaDescription?.[lang]?.trim() || fallbackDesc;
@@ -106,8 +106,8 @@ export default async function AboutPage() {
   const description =
     about?.metaDescription?.[lang]?.trim() ||
     (lang === "ar"
-      ? "شركة قاف نست المرخصة من وزارة السياحة (ترخيص 00000000) لحجز بيوت العطلات والضيافة الخاصة."
-      : "QafNest Real Estate Vacation Rentals Co. Ministry of Tourism License #00000000.");
+      ? "مؤسسة قاف نست (Qafnest Establishment) — سجل تجاري وترخيص 7037051153 والرقم الضريبي 311864954200003 لحجز بيوت العطلات والضيافة الخاصة."
+      : "Qafnest Establishment (Qafnest Hotel & Tourism Services Establishment) · CR / License #7037051153 · VAT #311864954200003.");
 
   const jsonLd = {
     "@context": "https://schema.org",
@@ -115,8 +115,15 @@ export default async function AboutPage() {
       {
         "@type": "Organization",
         "@id": `${resolvedBaseUrl}/#organization`,
-        name: "QafNest Real Estate Vacation Rentals Co.",
-        alternateName: ["قاف نست", "QafNest", "شركة قاف نست للعقارات وبيوت العطلات"],
+        name: "Qafnest Establishment",
+        legalName: "Qafnest Establishment",
+        alternateName: [
+          "QafNest",
+          "Qafnest Hotel & Tourism Services Establishment",
+          "قاف نست",
+          "مؤسسة قاف نست",
+          "مؤسسة قاف نست للخدمات الفندقية والسياحية",
+        ],
         url: resolvedBaseUrl,
         logo: `${resolvedBaseUrl}/icon.png`,
         contactPoint: [
@@ -131,14 +138,15 @@ export default async function AboutPage() {
         ],
         address: {
           "@type": "PostalAddress",
-          streetAddress: "5040 Abu Masaoud Al Badri, 8121، حي طيبة",
+          streetAddress: "4056, Jeddah",
           addressLocality: "Jeddah",
           addressRegion: "Makkah Province",
-          postalCode: "23835",
+          postalCode: "22262-7446",
           addressCountry: "SA",
         },
-        taxID: "310123456700003",
-        identifier: "1010648921",
+        taxID: "311864954200003",
+        vatID: "311864954200003",
+        identifier: "7037051153",
       },
       {
         "@type": "AboutPage",

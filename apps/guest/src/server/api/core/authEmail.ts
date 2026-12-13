@@ -138,8 +138,8 @@ export function renderSignupConfirmationEmailHtml({
           <!-- Footer -->
           <tr>
             <td style="background-color: #F8FAFC; border-top: 1px solid #F1F5F9; padding: 18px 28px; text-align: center; font-size: 11px; color: #94A3B8; line-height: 1.6;">
-              <strong style="color: #64748B;">قاف نست للضيافة وإدارة العقارات · QafNest Hospitality</strong><br>
-              المملكة العربية السعودية · الرياض · هاتف وواتساب: 0576707709<br>
+              <strong style="color: #64748B;">مؤسسة قاف نست للخدمات الفندقية والسياحية · Qafnest Establishment</strong><br>
+              المملكة العربية السعودية · جدة (4056، 22262-7446) · س.ت: 7037051153 · هاتف وواتساب: 0576707709<br>
               <a href="mailto:support@qafnest.com" style="color: #4F2396; text-decoration: none;">support@qafnest.com</a>
             </td>
           </tr>
@@ -175,7 +175,8 @@ export function renderSignupConfirmationEmailText({
 لتسجيل الدخول مباشرة بنقرة واحدة، افتح الرابط التالي:
 ${confirmUrl}
 
-قاف نست للضيافة وإدارة العقارات · المملكة العربية السعودية
+مؤسسة قاف نست للخدمات الفندقية والسياحية · Qafnest Establishment · المملكة العربية السعودية
+سجل تجاري: 7037051153 · الرقم الضريبي: 311864954200003
 هاتف وواتساب: 0576707709
 support@qafnest.com`;
   }
@@ -189,7 +190,7 @@ This code is valid for 15 minutes. Never share this code with anyone.
 To sign in directly with one click, open this link:
 ${confirmUrl}
 
-QafNest Hospitality · Riyadh, Saudi Arabia
+Qafnest Establishment (CR: 7037051153 · VAT: 311864954200003) · Jeddah, Saudi Arabia
 Phone & WhatsApp: +966 57 670 7709
 support@qafnest.com`;
 }

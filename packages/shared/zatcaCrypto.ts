@@ -272,12 +272,12 @@ export function buildAndSignZatcaPhase2Invoice(
   const issueTime = data.issueTime.length === 8 ? data.issueTime : `${data.issueTime}:00`.slice(0, 8);
   const subtype = data.type === "simplified" ? "0200000" : "0100000";
   const typeCode = data.invoiceTypeCode || "388";
-  const sellerDistrict = escapeXml(data.sellerDistrict || "Al Olaya");
-  const sellerCrNumber = escapeXml(data.sellerCrNumber || "1010648921");
-  const sellerStreet = escapeXml(data.sellerStreet || "King Fahd Road");
-  const sellerBuildingNumber = escapeXml(data.sellerBuildingNumber || "1234");
-  const sellerCityName = escapeXml(data.sellerCityName || "Riyadh");
-  const sellerPostalZone = escapeXml(data.sellerPostalZone || "12214");
+  const sellerDistrict = escapeXml(data.sellerDistrict || "Jeddah");
+  const sellerCrNumber = escapeXml(data.sellerCrNumber || "7037051153");
+  const sellerStreet = escapeXml(data.sellerStreet || "Jeddah");
+  const sellerBuildingNumber = escapeXml(data.sellerBuildingNumber || "4056");
+  const sellerCityName = escapeXml(data.sellerCityName || "Jeddah");
+  const sellerPostalZone = escapeXml(data.sellerPostalZone || "22262");
 
   // Compute exact line totals consistent with ZATCA BR-KSA-EN16931 rules
   const lines = data.lineItems.map((item, idx) => {

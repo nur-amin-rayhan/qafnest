@@ -207,17 +207,17 @@ export function generateZatcaUbl21Xml(data: ZatcaPhase2InvoiceData): string {
     <cbc:UUID>${data.icv}</cbc:UUID>
   </cac:AdditionalDocumentReference>
 
-  <!-- Supplier (QafNest Hospitality) -->
+  <!-- Supplier (Qafnest Establishment) -->
   <cac:AccountingSupplierParty>
     <cac:Party>
       <cac:PartyIdentification>
         <cbc:ID schemeID="CRN">${QAFNEST_ZATCA_DEFAULTS.crNumber}</cbc:ID>
       </cac:PartyIdentification>
       <cac:PostalAddress>
-        <cbc:StreetName>King Fahd Road</cbc:StreetName>
-        <cbc:BuildingNumber>1234</cbc:BuildingNumber>
-        <cbc:CityName>Riyadh</cbc:CityName>
-        <cbc:PostalZone>12214</cbc:PostalZone>
+        <cbc:StreetName>Jeddah</cbc:StreetName>
+        <cbc:BuildingNumber>4056</cbc:BuildingNumber>
+        <cbc:CityName>Jeddah</cbc:CityName>
+        <cbc:PostalZone>22262</cbc:PostalZone>
         <cac:Country>
           <cbc:IdentificationCode>SA</cbc:IdentificationCode>
         </cac:Country>

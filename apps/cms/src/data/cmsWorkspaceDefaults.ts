@@ -710,7 +710,7 @@ export function createDefaultCmsWorkspace(): CmsWorkspaceData {
       <h3 class="text-base sm:text-lg font-bold text-[#4F2396] dark:text-purple-300">QafNest Business Charter · Host Partnership &amp; Governance</h3>
     </div>
     <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-      These Host Terms of Use establish a transparent, legally sound framework governing property listings, automated payouts, media integrations, and regulatory compliance on QafNest Business (<strong>business.qafnest.com</strong>) under the laws of the Kingdom of Saudi Arabia.
+      These Host Terms of Use establish a transparent, legally sound framework governing property listings, automated payouts, media integrations, and regulatory compliance on QafNest Business (<strong>business.qafnest.com</strong>), owned and operated by <strong>Qafnest Establishment</strong> (Branch: <strong>Qafnest Hotel &amp; Tourism Services Establishment</strong>, CR / License No. <strong>7037051153</strong>, ZATCA VAT Registration No. <strong>311864954200003</strong>, Registered Address: 4056, Jeddah 22262-7446, Kingdom of Saudi Arabia), under the laws of the Kingdom of Saudi Arabia.
     </p>
   </div>
 
@@ -773,7 +773,7 @@ export function createDefaultCmsWorkspace(): CmsWorkspaceData {
     </div>
   </section>
 
-  <div class="policy-google-strict-v4 space-y-4">
+  <div class="policy-google-strict-v4 policy-google-strict-v5 space-y-4">
     <div class="flex items-center gap-3">
       <span class="flex items-center justify-center w-7 h-7 rounded-lg bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 font-bold text-xs">6</span>
       <h3 class="text-lg font-bold text-slate-900 dark:text-white">YouTube API Services, Video Tours &amp; Google Privacy</h3>
@@ -805,7 +805,7 @@ export function createDefaultCmsWorkspace(): CmsWorkspaceData {
       <h3 class="text-base sm:text-lg font-bold text-[#4F2396] dark:text-purple-300">ميثاق أعمال قاف نست · حوكمة شراكة المضيفين</h3>
     </div>
     <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-      تُرسي شروط الاستخدام هذه إطاراً قانونياً وتشغيلياً شفافاً ينظم إدراج الوحدات العقارية، التحويلات البنكية الآلية، تكامل الوسائط المرئية، والامتثال النظامي على منصة أعمال قاف نست (<strong>business.qafnest.com</strong>) وفق أنظمة المملكة العربية السعودية.
+      تُرسي شروط الاستخدام هذه إطاراً قانونياً وتشغيلياً شفافاً ينظم إدراج الوحدات العقارية، التحويلات البنكية الآلية، تكامل الوسائط المرئية، والامتثال النظامي على منصة أعمال قاف نست (<strong>business.qafnest.com</strong>) المملوكة والمشغلة من قِبل <strong>مؤسسة قاف نست (Qafnest Establishment)</strong> — فرع <strong>مؤسسة قاف نست للخدمات الفندقية والسياحية</strong>، سجل تجاري وترخيص رقم <strong>7037051153</strong>، والرقم الضريبي <strong>311864954200003</strong>، جدة (4056، الرمز البريدي 22262-7446) — وفق أنظمة المملكة العربية السعودية.
     </p>
   </div>
 
@@ -868,7 +868,7 @@ export function createDefaultCmsWorkspace(): CmsWorkspaceData {
     </div>
   </section>
 
-  <div class="policy-google-strict-v4 space-y-4">
+  <div class="policy-google-strict-v4 policy-google-strict-v5 space-y-4">
     <div class="flex items-center gap-3">
       <span class="flex items-center justify-center w-7 h-7 rounded-lg bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 font-bold text-xs">٦</span>
       <h3 class="text-lg font-bold text-slate-900 dark:text-white">خدمات YouTube API والجولات المرئية وسياسة خصوصية Google</h3>
@@ -1194,8 +1194,8 @@ export function createDefaultCmsWorkspace(): CmsWorkspaceData {
       contactUs: {
         phone: "+966576707709",
         address: {
-          en: "Riyadh (HQ) & Jeddah Hubs, Kingdom of Saudi Arabia",
-          ar: "الرياض (المقر الرئيسي) وجدة، المملكة العربية السعودية",
+          en: "4056, Jeddah 22262-7446, Kingdom of Saudi Arabia",
+          ar: "4056، جدة 22262-7446، المملكة العربية السعودية",
         },
         supportEmail: "support@qafnest.com",
         generalEmail: "info@qafnest.com",
@@ -1260,8 +1260,8 @@ export function createDefaultCmsWorkspace(): CmsWorkspaceData {
       },
       aboutUs: {
         content: {
-          en: "<p><strong>Corporate Profile · Saudi Vision 2030 Hospitality Partner</strong></p><h2>Redefining Private Vacation Stays Across Saudi Arabia</h2><p>Headquartered in Riyadh, <strong>QafNest</strong> is a premier technology-driven hospitality marketplace connecting families and travelers with verified chalets, luxury villas, private farms, and desert camps across all 13 Saudi provinces.</p><h3>100% Ministry of Tourism Licensed</h3><p>Every property is reviewed and verified for compliance and quality.</p><h3>24/7 Smart Hospitality</h3><p>Instant booking confirmation, smart lock PIN codes, and bilingual concierge support.</p>",
-          ar: "<p><strong>الملف التعريفي · شريك الضيافة في رؤية السعودية 2030</strong></p><h2>نعيد تعريف تجربة الإقامات الخاصة في المملكة العربية السعودية</h2><p>انطلاقاً من مقرها الرئيسي في الرياض، تقدم <strong>قاف نست</strong> منصة ضيافة تقنية رائدة تربط العائلات والمسافرين بأفضل الشاليهات والفلل والمزارع والمخيمات المرخصة في جميع مناطق المملكة.</p><h3>مرخصة 100% من وزارة السياحة</h3><p>تخضع كل وحدة لمراجعة دقيقة لضمان أعلى معايير الجودة والأمان.</p>",
+          en: "<p><strong>Corporate Profile · Saudi Vision 2030 Hospitality Partner</strong></p><h2>Redefining Private Vacation Stays Across Saudi Arabia</h2><p>Headquartered in Jeddah (4056, Jeddah 22262-7446, Kingdom of Saudi Arabia), <strong>Qafnest Establishment</strong> (operating branch: <strong>Qafnest Hotel &amp; Tourism Services Establishment</strong>, CR / License No. <strong>7037051153</strong>, ZATCA VAT Registration No. <strong>311864954200003</strong>) powers the <strong>QafNest</strong> hospitality marketplace connecting families and travelers with verified chalets, luxury villas, private farms, and desert camps across all 13 Saudi provinces.</p><h3>100% Licensed &amp; ZATCA Registered</h3><p>Every property is reviewed and verified for compliance and quality.</p><h3>24/7 Smart Hospitality</h3><p>Instant booking confirmation, smart lock PIN codes, and bilingual concierge support on +966 57 670 7709.</p>",
+          ar: "<p><strong>الملف التعريفي · شريك الضيافة في رؤية السعودية 2030</strong></p><h2>نعيد تعريف تجربة الإقامات الخاصة في المملكة العربية السعودية</h2><p>انطلاقاً من مقرها المسجل في جدة (4056، جدة 22262-7446)، تقدم <strong>مؤسسة قاف نست (Qafnest Establishment — فرع مؤسسة قاف نست للخدمات الفندقية والسياحية)</strong> منصة ضيافة تقنية رائدة بموجب سجل تجاري وترخيص رقم <strong>7037051153</strong> والرقم الضريبي <strong>311864954200003</strong> تربط العائلات والمسافرين بأفضل الشاليهات والفلل والمزارع والمخيمات المرخصة في جميع مناطق المملكة.</p><h3>مرخصة ومتوافقة ضريبياً 100%</h3><p>تخضع كل وحدة لمراجعة دقيقة لضمان أعلى معايير الجودة والأمان والامتثال النظامي.</p>",
         },
         metaTitle: {
           en: "About QafNest | Tech-Driven Vacation Rentals in KSA",

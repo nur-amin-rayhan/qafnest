@@ -139,7 +139,7 @@ export function GuestTransferClaimModal({
                 </div>
                 <div className="flex justify-between items-center text-slate-700">
                   <span>{label("Account Name", "اسم الحساب")}:</span>
-                  <span className="font-bold text-slate-900">QafNest Hospitality Escrow</span>
+                  <span className="font-bold text-slate-900">Qafnest Establishment</span>
                 </div>
                 <div className="flex justify-between items-center text-slate-700 pt-1 border-t border-amber-200/60">
                   <span>IBAN:</span>

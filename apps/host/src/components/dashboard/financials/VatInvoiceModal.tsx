@@ -150,15 +150,21 @@ export function VatInvoiceModal({ invoice, onClose, t }: VatInvoiceModalProps) {
                 Qaf<span className="text-[#FF9750]">Nest</span>
               </span>
               <p className="text-xs text-slate-500 font-bold mt-1">
-                {t("QafNest Hospitality Platform LLC", "شركة منصة قاف نست للضيافة ذ.م.م")}
-              </p>
-              <p className="text-[11px] text-slate-400">
-                {t("Commercial Registration: 0000000000", "السجل التجاري: 0000000000")}
+                {t(
+                  `${QAFNEST_ZATCA_DEFAULTS.sellerNameEn} (${QAFNEST_ZATCA_DEFAULTS.branchNameEn})`,
+                  `${QAFNEST_ZATCA_DEFAULTS.sellerNameAr} · ${QAFNEST_ZATCA_DEFAULTS.sellerNameEn}`
+                )}
               </p>
               <p className="text-[11px] text-slate-400">
                 {t(
-                  "VAT Registration Number: 310123456700003 · Support: 0576707709",
-                  "الرقم الضريبي: 310123456700003 · الدعم: 0576707709"
+                  `Commercial Registration / License: ${QAFNEST_ZATCA_DEFAULTS.crNumber}`,
+                  `السجل التجاري / الترخيص: ${QAFNEST_ZATCA_DEFAULTS.crNumber}`
+                )}
+              </p>
+              <p className="text-[11px] text-slate-400">
+                {t(
+                  `VAT Registration Number: ${QAFNEST_ZATCA_DEFAULTS.vatNumber} · Support: 0576707709`,
+                  `الرقم الضريبي: ${QAFNEST_ZATCA_DEFAULTS.vatNumber} · الدعم: 0576707709`
                 )}
               </p>
             </div>

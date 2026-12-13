@@ -90,12 +90,23 @@ export function HostFooter({ t }: HostFooterProps) {
                 </div>
               </div>
 
-              <div className="mt-5 space-y-1 text-[13px] leading-6 text-slate-600 dark:text-slate-400">
-                <p>{t("Licensed by the Ministry of Tourism", "مرخصة من وزارة السياحة")}</p>
-                <p>
+              <div className="mt-5 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-900/50 px-3.5 py-2.5 space-y-1 text-[12.5px] leading-5 text-slate-600 dark:text-slate-300 max-w-md">
+                <p className="font-bold text-slate-900 dark:text-white">
                   {t(
-                    `License Number: ${QAFNEST_ZATCA_DEFAULTS.licenseNumber || "00000000"}`,
-                    `ترخيص رقم: ${QAFNEST_ZATCA_DEFAULTS.licenseNumber || "00000000"}`
+                    "Qafnest Establishment · Qafnest Hotel & Tourism Services Establishment",
+                    "مؤسسة قاف نست (Qafnest Establishment) · مؤسسة قاف نست للخدمات الفندقية والسياحية"
+                  )}
+                </p>
+                <p className="font-mono text-[11.5px]">
+                  {t(
+                    `CR / License No: ${QAFNEST_ZATCA_DEFAULTS.crNumber} · VAT No: ${QAFNEST_ZATCA_DEFAULTS.vatNumber}`,
+                    `سجل تجاري / ترخيص: ${QAFNEST_ZATCA_DEFAULTS.crNumber} · الرقم الضريبي: ${QAFNEST_ZATCA_DEFAULTS.vatNumber}`
+                  )}
+                </p>
+                <p className="text-[11.5px] text-slate-500 dark:text-slate-400">
+                  {t(
+                    "Registered Address: 4056, Jeddah 22262-7446, Kingdom of Saudi Arabia",
+                    "العنوان المسجل: 4056، جدة 22262-7446، المملكة العربية السعودية"
                   )}
                 </p>
               </div>
@@ -293,8 +304,8 @@ export function HostFooter({ t }: HostFooterProps) {
           <div className="flex flex-wrap items-center justify-center gap-3 sm:justify-start">
             <p>
               {t(
-                `All Rights Reserved © ${new Date().getFullYear()} QafNest`,
-                `جميع الحقوق محفوظة © ${new Date().getFullYear()} قاف نست`
+                `All Rights Reserved © ${new Date().getFullYear()} Qafnest Establishment (QafNest)`,
+                `جميع الحقوق محفوظة © ${new Date().getFullYear()} مؤسسة قاف نست · Qafnest Establishment`
               )}
             </p>
             <span aria-hidden="true" className="text-slate-300 dark:text-slate-700">

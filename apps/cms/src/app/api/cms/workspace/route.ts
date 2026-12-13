@@ -155,7 +155,13 @@ function mergeWithDefaults(partial: Partial<CmsWorkspaceData> | null | undefined
       fleetCapabilities: partial.globals?.fleetCapabilities ?? defaults.globals.fleetCapabilities,
       coverageNetwork: partial.globals?.coverageNetwork ?? defaults.globals.coverageNetwork,
       industries: partial.globals?.industries ?? defaults.globals.industries,
-      contactUs: partial.globals?.contactUs ?? defaults.globals.contactUs,
+      contactUs:
+        partial.globals?.contactUs?.address?.en?.includes("Riyadh (HQ)")
+          ? {
+              ...partial.globals.contactUs,
+              address: defaults.globals.contactUs.address,
+            }
+          : partial.globals?.contactUs ?? defaults.globals.contactUs,
       siteSeo: {
         ...defaults.globals.siteSeo,
         ...(partial.globals?.siteSeo || {}),
@@ -165,7 +171,15 @@ function mergeWithDefaults(partial: Partial<CmsWorkspaceData> | null | undefined
         },
       },
       gtm: partial.globals?.gtm ?? defaults.globals.gtm,
-      aboutUs: partial.globals?.aboutUs ?? defaults.globals.aboutUs,
+      aboutUs:
+        partial.globals?.aboutUs?.content?.en &&
+        !partial.globals.aboutUs.content.en.includes("Qafnest Establishment") &&
+        partial.globals.aboutUs.content.en.includes("Headquartered in Riyadh")
+          ? {
+              ...partial.globals.aboutUs,
+              content: defaults.globals.aboutUs.content,
+            }
+          : partial.globals?.aboutUs ?? defaults.globals.aboutUs,
     },
   };
 }

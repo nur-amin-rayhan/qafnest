@@ -258,7 +258,7 @@ export async function renderInvoicePdfHtml(invoice: AdminTaxInvoiceRecord, autoP
         <div>
           <div class="logo-text">Qaf<span class="logo-nest">Nest</span>.</div>
           <div style="font-size: 13px; font-weight: 800; margin-top: 4px; color: #0f172a;">
-            QafNest Real Estate Vacation Rentals Co. · ${escapeHtml(QAFNEST_ZATCA_DEFAULTS.sellerNameAr)}
+            ${escapeHtml(QAFNEST_ZATCA_DEFAULTS.sellerNameEn)} · ${escapeHtml(QAFNEST_ZATCA_DEFAULTS.sellerNameAr)}
           </div>
           <div style="font-size: 11px; color: #475569; margin-top: 5px;">
             <strong>CR:</strong> ${escapeHtml(QAFNEST_ZATCA_DEFAULTS.crNumber)} · <strong>السجل التجاري:</strong> ${escapeHtml(QAFNEST_ZATCA_DEFAULTS.crNumber)}
@@ -357,7 +357,7 @@ export async function renderInvoicePdfHtml(invoice: AdminTaxInvoiceRecord, autoP
     <div class="footer-note">
       <div>This simplified electronic tax invoice is generated in full compliance with ZATCA Phase 2 E-Invoicing regulations in the Kingdom of Saudi Arabia.</div>
       <div>تم إصدار هذه الفاتورة الإلكترونية المبسطة وفقاً للائحة الفوترة الإلكترونية المعتمدة من هيئة الزكاة والضريبة والجمارك بالمملكة العربية السعودية.</div>
-      <div style="margin-top: 4px; font-weight: 700; color: #475569;">QafNest Real Estate Vacation Rentals Co. · Riyadh, Saudi Arabia · Support: 0576707709 · support@qafnest.com</div>
+      <div style="margin-top: 4px; font-weight: 700; color: #475569;">${escapeHtml(QAFNEST_ZATCA_DEFAULTS.sellerNameEn)} (CR: ${escapeHtml(QAFNEST_ZATCA_DEFAULTS.crNumber)} · VAT: ${escapeHtml(QAFNEST_ZATCA_DEFAULTS.vatNumber)}) · 4056, Jeddah 22262-7446, Saudi Arabia · Support: 0576707709 · support@qafnest.com</div>
     </div>
   </div>
 

@@ -419,7 +419,10 @@ export function PropertyFullPagePreview({
                 Qaf<span className="text-[#4F2396] dark:text-purple-400">Nest</span><span className="text-[#FF9750]">.</span>
               </span>
               <p className="text-xs text-slate-500 dark:text-slate-400">
-                {t("منصة وساطة إلكترونية موثقة · سجل تجاري: 0000000000", "Verified Electronic Intermediary · CR: 0000000000")}
+                {t(
+                  "مؤسسة قاف نست (Qafnest Establishment) · سجل تجاري: 7037051153 · الرقم الضريبي: 311864954200003",
+                  "Qafnest Establishment · CR: 7037051153 · VAT: 311864954200003"
+                )}
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-slate-600 dark:text-slate-300">

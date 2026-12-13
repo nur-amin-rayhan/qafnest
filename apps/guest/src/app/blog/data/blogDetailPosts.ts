@@ -116,7 +116,7 @@ export const BLOG_POST_DETAILS: Record<string, BlogPostDetail> = {
       {
         titleEn: "Tourism License Verification",
         titleAr: "توثيق رخصة وزارة السياحة",
-        descEn: "Seamless verification under Ministry of Tourism license #00000000.",
+        descEn: "Seamless verification under Qafnest Establishment (CR & License #7037051153).",
         descAr: "توثيق آلي وفوري للرخص السياحية المعتمدة تحت إشراف الوزارة.",
       },
       {

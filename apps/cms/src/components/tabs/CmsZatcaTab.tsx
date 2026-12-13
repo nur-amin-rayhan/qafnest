@@ -101,15 +101,15 @@ export function CmsZatcaTab({ t }: { t: (en: string, ar: string) => string }) {
           setConfig(cfg);
           setEnvironment(cfg.environment || "sandbox");
           setPortalUrl(cfg.portalUrl || ENV_CARDS[0].portalUrl);
-          setSellerNameAr(cfg.sellerNameAr || "شركة منصة قاف نست للضيافة ذ.م.م");
-          setSellerNameEn(cfg.sellerNameEn || "QafNest Hospitality Platform LLC");
-          setVatNumber(cfg.vatNumber || "310123456700003");
-          setCrNumber(cfg.crNumber || "1010648921");
-          setLicenseNumber(cfg.licenseNumber || "");
+          setSellerNameAr(cfg.sellerNameAr || "مؤسسة قاف نست للخدمات الفندقية والسياحية");
+          setSellerNameEn(cfg.sellerNameEn || "Qafnest Establishment");
+          setVatNumber(cfg.vatNumber || "311864954200003");
+          setCrNumber(cfg.crNumber || "7037051153");
+          setLicenseNumber(cfg.licenseNumber || "7037051153");
           setOtp(cfg.otp || "123345");
           setCsidToken(cfg.csidToken || "");
           setCsidSecret(cfg.csidSecret || "");
-          setEgsSerialNumber(cfg.egsSerialNumber || "QAFNEST-EGS-RIYADH-01");
+          setEgsSerialNumber(cfg.egsSerialNumber || "QAFNEST-EGS-JEDDAH-01");
           setAutoReport(cfg.autoReport ?? true);
         }
         if (Array.isArray(data?.recentInvoices)) setRecentInvoices(data.recentInvoices);

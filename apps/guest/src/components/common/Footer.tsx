@@ -4,7 +4,7 @@ import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { PhoneCall } from "lucide-react";
 import { useApp } from "@/context/AppContext";
-import { ECOSYSTEM_URLS, QAFNEST_SUPPORT_CONTACT } from "@qafnest/shared";
+import { ECOSYSTEM_URLS, QAFNEST_SUPPORT_CONTACT, QAFNEST_ZATCA_DEFAULTS } from "@qafnest/shared";
 import { localizePath, stripLocaleFromPathname } from "@/lib/localization/localeHelper";
 import { usePublicCmsWorkspace } from "@/lib/cms/usePublicCmsWorkspace";
 import { PAYMENT_METHODS, PaymentMark, SocialMark } from "./footer/FooterMarks";
@@ -103,6 +103,31 @@ export default function Footer() {
 
               <div className="mt-3 text-[13px] leading-6 text-[#1f2937] dark:text-gray-300 max-w-sm">
                 <p suppressHydrationWarning>{t.footer.desc}</p>
+              </div>
+
+              {/* Official Legal Entity, CR, VAT & Registered Address for Meta / Regulatory Verification */}
+              <div
+                suppressHydrationWarning
+                className="mt-3 rounded-xl border border-gray-200/80 bg-gray-50/60 px-3.5 py-2.5 text-[12px] leading-5 text-[#374151] dark:border-white/10 dark:bg-white/[0.03] dark:text-gray-300 max-w-md space-y-0.5"
+              >
+                <p className="font-bold text-[#111827] dark:text-white" suppressHydrationWarning>
+                  {label(
+                    "Qafnest Establishment · Qafnest Hotel & Tourism Services Establishment",
+                    "مؤسسة قاف نست (Qafnest Establishment) · مؤسسة قاف نست للخدمات الفندقية والسياحية"
+                  )}
+                </p>
+                <p className="font-mono text-[11.5px]" suppressHydrationWarning>
+                  {label(
+                    `CR / License No: ${QAFNEST_ZATCA_DEFAULTS.crNumber} · VAT No: ${QAFNEST_ZATCA_DEFAULTS.vatNumber}`,
+                    `سجل تجاري / ترخيص: ${QAFNEST_ZATCA_DEFAULTS.crNumber} · الرقم الضريبي: ${QAFNEST_ZATCA_DEFAULTS.vatNumber}`
+                  )}
+                </p>
+                <p className="text-[11.5px] text-[#6b7280] dark:text-gray-400" suppressHydrationWarning>
+                  {label(
+                    "Registered Address: 4056, Jeddah 22262-7446, Kingdom of Saudi Arabia",
+                    "العنوان المسجل: 4056، جدة 22262-7446، المملكة العربية السعودية"
+                  )}
+                </p>
               </div>
 
               {/* Support Phone Only - No WhatsApp here */}

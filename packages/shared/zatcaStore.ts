@@ -46,6 +46,36 @@ export function getServerZatcaConfig(): ZatcaConfig {
       const candidate = parsed as Partial<ZatcaConfig> | null;
       if (candidate && typeof candidate.vatNumber === "string") {
         const merged: ZatcaConfig = { ...DEFAULT_ZATCA_CONFIG, ...candidate };
+        if (
+          !merged.vatNumber ||
+          merged.vatNumber === "0000000000000000" ||
+          merged.vatNumber === "310123456700003"
+        ) {
+          merged.vatNumber = DEFAULT_ZATCA_CONFIG.vatNumber;
+        }
+        if (
+          !merged.crNumber ||
+          merged.crNumber === "0000000000" ||
+          merged.crNumber === "1234567890" ||
+          merged.crNumber === "1010648921"
+        ) {
+          merged.crNumber = DEFAULT_ZATCA_CONFIG.crNumber;
+        }
+        if (!merged.licenseNumber || merged.licenseNumber === "00000000") {
+          merged.licenseNumber = DEFAULT_ZATCA_CONFIG.licenseNumber;
+        }
+        if (
+          !merged.sellerNameEn ||
+          merged.sellerNameEn === "QafNest Hospitality Platform LLC"
+        ) {
+          merged.sellerNameEn = DEFAULT_ZATCA_CONFIG.sellerNameEn;
+        }
+        if (
+          !merged.sellerNameAr ||
+          merged.sellerNameAr === "شركة منصة قاف نست للضيافة ذ.م.م"
+        ) {
+          merged.sellerNameAr = DEFAULT_ZATCA_CONFIG.sellerNameAr;
+        }
         merged.portalUrl = normalizeGatewayUrl(merged.portalUrl, merged.environment);
         if (merged.csidToken === "QAFNEST_ZATCA_SANDBOX_CSID_TOKEN_2026") {
           merged.csidToken = "";
@@ -132,11 +162,11 @@ export async function onboardZatcaComplianceCsid(configOverride?: Partial<ZatcaC
 
   const csrData = generateZatcaCsrAndKeyPair({
     environment: config.environment,
-    commonName: config.egsSerialNumber || "QAFNEST-EGS-RIYADH-01",
-    organizationName: config.sellerNameEn || "QafNest Hospitality Platform LLC",
-    organizationalUnit: "Riyadh Operations",
-    vatNumber: config.vatNumber || "310123456700003",
-    egsSerialNumber: config.egsSerialNumber || "QAFNEST-EGS-RIYADH-01",
+    commonName: config.egsSerialNumber || "QAFNEST-EGS-JEDDAH-01",
+    organizationName: config.sellerNameEn || "Qafnest Establishment",
+    organizationalUnit: "Qafnest Hotel & Tourism Services Establishment",
+    vatNumber: config.vatNumber || "311864954200003",
+    egsSerialNumber: config.egsSerialNumber || "QAFNEST-EGS-JEDDAH-01",
     deviceUuid,
   });
 

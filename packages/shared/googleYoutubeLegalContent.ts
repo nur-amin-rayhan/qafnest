@@ -1,5 +1,5 @@
 // Authoritative Google OAuth & YouTube API Services compliant legal content (single source of truth)
-export const GOOGLE_LEGAL_POLICY_VERSION_MARKER = "policy-google-strict-v4";
+export const GOOGLE_LEGAL_POLICY_VERSION_MARKER = "policy-google-strict-v5";
 
 export const STRICT_PRIVACY_POLICY_CONTENT = {
   en: `<div class="policy-rich-content space-y-8">
@@ -9,7 +9,7 @@ export const STRICT_PRIVACY_POLICY_CONTENT = {
       <h3 class="text-base sm:text-lg font-bold text-emerald-800 dark:text-emerald-300">Your Privacy is a Sacred Trust · Fully SDAIA, PDPL &amp; Google API Compliant</h3>
     </div>
     <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-      Your privacy and personal dignity are fundamental to our mission. At QafNest, we adhere to the highest sovereign security benchmarks and comply strictly with the Saudi Personal Data Protection Law (PDPL), directives issued by the Saudi Data and Artificial Intelligence Authority (SDAIA), and the Google API Services User Data Policy.
+      Your privacy and personal dignity are fundamental to our mission. At QafNest — owned and operated by <strong>Qafnest Establishment</strong> (Branch: <strong>Qafnest Hotel &amp; Tourism Services Establishment</strong>, Commercial Registration / License No. <strong>7037051153</strong>, ZATCA VAT Registration No. <strong>311864954200003</strong>, TIN: <strong>3118649542</strong>, Registered Address: <strong>4056, Jeddah 22262-7446, Kingdom of Saudi Arabia</strong>) — we adhere to the highest sovereign security benchmarks and comply strictly with the Saudi Personal Data Protection Law (PDPL), directives issued by the Saudi Data and Artificial Intelligence Authority (SDAIA), and the Google API Services User Data Policy.
     </p>
   </div>
 
@@ -71,7 +71,7 @@ export const STRICT_PRIVACY_POLICY_CONTENT = {
     </div>
   </div>
 
-  <div class="policy-google-strict-v4 space-y-4">
+  <div class="policy-google-strict-v4 policy-google-strict-v5 space-y-4">
     <div class="flex items-center gap-3">
       <span class="flex items-center justify-center w-7 h-7 rounded-lg bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 font-bold text-xs">5</span>
       <h3 class="text-lg font-bold text-slate-900 dark:text-white">Google User Data &amp; YouTube API Services Disclosure</h3>
@@ -125,7 +125,7 @@ export const STRICT_PRIVACY_POLICY_CONTENT = {
       <h3 class="text-lg font-bold text-slate-900 dark:text-white">Data Protection Officer Contact</h3>
     </div>
     <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-      To exercise any statutory right, request video removal, or submit a privacy or Google API data inquiry, contact our Data Protection Officer directly at <a href="mailto:privacy@qafnest.com" class="text-[#4F2396] dark:text-violet-300 font-semibold underline underline-offset-4">privacy@qafnest.com</a> or QafNest Hospitality Group HQ, Riyadh, Kingdom of Saudi Arabia.
+      To exercise any statutory right, request video removal, or submit a privacy or Google API data inquiry, contact our Data Protection Officer directly at <a href="mailto:privacy@qafnest.com" class="text-[#4F2396] dark:text-violet-300 font-semibold underline underline-offset-4">privacy@qafnest.com</a>, phone <a href="tel:+966576707709" class="text-[#4F2396] dark:text-violet-300 font-semibold underline underline-offset-4">+966 57 670 7709</a>, or <strong>Qafnest Establishment</strong> (CR: 7037051153 · VAT: 311864954200003), 4056, Jeddah 22262-7446, Kingdom of Saudi Arabia.
     </p>
   </div>
 </div>`,
@@ -136,7 +136,7 @@ export const STRICT_PRIVACY_POLICY_CONTENT = {
       <h3 class="text-base sm:text-lg font-bold text-emerald-800 dark:text-emerald-300">حماية خصوصيتك أمانة وطنية · متوافقون مع سدايا وسياسات Google API</h3>
     </div>
     <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-      خصوصيتك وحرمة بياناتك الشخصية في صلب قيمنا. نلتزم في منصة قاف نست بأعلى معايير الأمان السيادي وحماية البيانات الشخصية وفقاً لنظام حماية البيانات الشخصية السعودي (PDPL) ولوائح (سدايا) وسياسة بيانات مستخدمي خدمات Google API.
+      خصوصيتك وحرمة بياناتك الشخصية في صلب قيمنا. نلتزم في منصة قاف نست — المملوكة والمشغلة من قِبل <strong>مؤسسة قاف نست (Qafnest Establishment)</strong>، فرع <strong>مؤسسة قاف نست للخدمات الفندقية والسياحية (Qafnest Hotel &amp; Tourism Services Establishment)</strong>، سجل تجاري وترخيص رقم <strong>7037051153</strong>، والرقم الضريبي لدى زاتكا <strong>311864954200003</strong>، والعنوان المسجل: <strong>4056، جدة 22262-7446، المملكة العربية السعودية</strong> — بأعلى معايير الأمان السيادي وحماية البيانات الشخصية وفقاً لنظام حماية البيانات الشخصية السعودي (PDPL) ولوائح (سدايا) وسياسة بيانات مستخدمي خدمات Google API.
     </p>
   </div>
 
@@ -198,7 +198,7 @@ export const STRICT_PRIVACY_POLICY_CONTENT = {
     </div>
   </div>
 
-  <div class="policy-google-strict-v4 space-y-4">
+  <div class="policy-google-strict-v4 policy-google-strict-v5 space-y-4">
     <div class="flex items-center gap-3">
       <span class="flex items-center justify-center w-7 h-7 rounded-lg bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 font-bold text-xs">٥</span>
       <h3 class="text-lg font-bold text-slate-900 dark:text-white">الإفصاح الملزم لبيانات مستخدمي Google وخدمات YouTube API</h3>
@@ -252,7 +252,7 @@ export const STRICT_PRIVACY_POLICY_CONTENT = {
       <h3 class="text-lg font-bold text-slate-900 dark:text-white">التواصل مع مسؤول حماية البيانات (DPO)</h3>
     </div>
     <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-      لأي استفسارات أو طلبات متعلقة بحماية البيانات أو خدمات Google وYouTube API، تواصل مباشرة مع مكتب حماية البيانات عبر البريد: <a href="mailto:privacy@qafnest.com" class="text-[#4F2396] dark:text-violet-300 font-semibold underline underline-offset-4">privacy@qafnest.com</a>، الرياض، المملكة العربية السعودية.
+      لأي استفسارات أو طلبات متعلقة بحماية البيانات أو خدمات Google وYouTube API، تواصل مباشرة مع مكتب حماية البيانات لدى <strong>مؤسسة قاف نست (Qafnest Establishment)</strong> عبر البريد: <a href="mailto:privacy@qafnest.com" class="text-[#4F2396] dark:text-violet-300 font-semibold underline underline-offset-4">privacy@qafnest.com</a> أو الهاتف <a href="tel:+966576707709" dir="ltr" class="text-[#4F2396] dark:text-violet-300 font-semibold underline underline-offset-4">+966 57 670 7709</a>، سجل تجاري: 7037051153 · الرقم الضريبي: 311864954200003، العنوان: 4056، جدة 22262-7446، المملكة العربية السعودية.
     </p>
   </div>
 </div>`,
@@ -279,7 +279,7 @@ export const STRICT_TERMS_CONDITIONS_CONTENT = {
       Accessing, browsing, uploading media, or confirming any reservation on QafNest constitutes your full and unconditional agreement to be bound by these Terms &amp; Conditions, our <a href="/en/privacy-policy" class="text-[#4F2396] dark:text-violet-300 font-semibold underline underline-offset-4">Privacy Policy</a>, and all referenced third-party statutory terms.
     </p>
     <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-      QafNest operates as a digital hospitality intermediary licensed by the <strong>Saudi Ministry of Tourism (License #00000000)</strong> and Commercial Registration <strong>#1010648921</strong>, connecting verified Hosts with Guests across chalets, villas, resorts, serviced apartments, farms, and desert camps.
+      QafNest is owned and operated by <strong>Qafnest Establishment</strong> (Branch: <strong>Qafnest Hotel &amp; Tourism Services Establishment</strong>), operating as a licensed digital hospitality intermediary in the Kingdom of Saudi Arabia under Commercial Registration &amp; License No. <strong>#7037051153</strong>, ZATCA VAT Registration No. <strong>311864954200003</strong> (TIN: <strong>3118649542</strong>), headquartered at <strong>4056, Jeddah 22262-7446, Kingdom of Saudi Arabia</strong>, connecting verified Hosts with Guests across chalets, villas, resorts, serviced apartments, farms, and desert camps.
     </p>
   </div>
 
@@ -334,7 +334,7 @@ export const STRICT_TERMS_CONDITIONS_CONTENT = {
     </p>
   </div>
 
-  <div class="policy-google-strict-v4 space-y-4">
+  <div class="policy-google-strict-v4 policy-google-strict-v5 space-y-4">
     <div class="flex items-center gap-3">
       <span class="flex items-center justify-center w-7 h-7 rounded-lg bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 font-bold text-xs">6</span>
       <h3 class="text-lg font-bold text-slate-900 dark:text-white">YouTube API Services &amp; YouTube Terms of Service</h3>
@@ -381,7 +381,7 @@ export const STRICT_TERMS_CONDITIONS_CONTENT = {
       <h3 class="text-lg font-bold text-slate-900 dark:text-white">الاتفاقية الملزمة ودور المنصة المرخص</h3>
     </div>
     <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-      يُعد دخولك إلى منصة قاف نست أو تصفحك أو رفعك لأي وسائط أو تأكيدك لأي حجز موافقةً تامة وغير مشروطة على هذه الشروط والأحكام و<a href="/ar/privacy-policy" class="text-[#4F2396] dark:text-violet-300 font-semibold underline underline-offset-4">سياسة الخصوصية</a> وجميع الشروط النظامية المكملة. تعمل قاف نست بترخيص رسمي من <strong>وزارة السياحة (رقم 00000000)</strong> وسجل تجاري <strong>1010648921</strong>.
+      يُعد دخولك إلى منصة قاف نست أو تصفحك أو رفعك لأي وسائط أو تأكيدك لأي حجز موافقةً تامة وغير مشروطة على هذه الشروط والأحكام و<a href="/ar/privacy-policy" class="text-[#4F2396] dark:text-violet-300 font-semibold underline underline-offset-4">سياسة الخصوصية</a> وجميع الشروط النظامية المكملة. تُشغّل المنصة من قِبل <strong>مؤسسة قاف نست (Qafnest Establishment)</strong> — فرع <strong>مؤسسة قاف نست للخدمات الفندقية والسياحية (Qafnest Hotel &amp; Tourism Services Establishment)</strong>، بموجب السجل التجاري والترخيص رقم <strong>7037051153</strong>، والرقم الضريبي المعتمد لدى هيئة الزكاة والضريبة والجمارك <strong>311864954200003</strong> (الرقم المميز: <strong>3118649542</strong>)، ومقرها المسجل: <strong>4056، جدة 22262-7446، المملكة العربية السعودية</strong>.
     </p>
   </div>
 
@@ -436,7 +436,7 @@ export const STRICT_TERMS_CONDITIONS_CONTENT = {
     </p>
   </div>
 
-  <div class="policy-google-strict-v4 space-y-4">
+  <div class="policy-google-strict-v4 policy-google-strict-v5 space-y-4">
     <div class="flex items-center gap-3">
       <span class="flex items-center justify-center w-7 h-7 rounded-lg bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 font-bold text-xs">٦</span>
       <h3 class="text-lg font-bold text-slate-900 dark:text-white">خدمات YouTube API وشروط خدمة YouTube</h3>

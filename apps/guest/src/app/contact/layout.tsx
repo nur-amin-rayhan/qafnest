@@ -87,20 +87,25 @@ export default async function ContactLayout({
   const email = contact?.supportEmail?.trim() || "support@qafnest.com";
   const addressText =
     lang === "ar"
-      ? contact?.address?.ar?.trim() || "الرياض وجدة، المملكة العربية السعودية"
-      : contact?.address?.en?.trim() || "Riyadh & Jeddah, Kingdom of Saudi Arabia";
+      ? contact?.address?.ar?.trim() || "4056، جدة 22262-7446، المملكة العربية السعودية"
+      : contact?.address?.en?.trim() || "4056, Jeddah 22262-7446, Kingdom of Saudi Arabia";
 
   const localBusinessJsonLd = {
     "@context": "https://schema.org",
     "@type": "LodgingBusiness",
     name: seo?.siteName?.[lang]?.trim() || "QafNest",
+    legalName: "Qafnest Establishment",
+    taxID: "311864954200003",
+    vatID: "311864954200003",
+    identifier: "7037051153",
     url: `${resolvedBaseUrl}/${lang}/contact`,
     telephone: phone,
     email,
     address: {
       "@type": "PostalAddress",
       streetAddress: addressText,
-      addressLocality: "Riyadh",
+      addressLocality: "Jeddah",
+      postalCode: "22262-7446",
       addressCountry: "SA",
     },
     areaServed: [

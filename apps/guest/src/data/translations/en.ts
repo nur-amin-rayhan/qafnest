@@ -125,10 +125,10 @@ export const enTranslations = {
   },
   footer: {
     desc: "Saudi Arabia's modern vacation rental and private luxury stays platform connecting guests and hosts.",
-    licensedBy: "Hospitality & Stays Platform",
-    license: "",
-    cr: "CR 1010648921",
-    rights: "All Rights Reserved © 2026 QafNest",
+    licensedBy: "Operated by Qafnest Establishment (Qafnest Hotel & Tourism Services Establishment)",
+    license: "VAT: 311864954200003",
+    cr: "CR / License: 7037051153",
+    rights: "All Rights Reserved © 2026 Qafnest Establishment (QafNest)",
   },
 };
 

@@ -157,11 +157,11 @@ export async function GET(request: NextRequest) {
         sadadInfo: isSadadHold
           ? {
               billerCode: "042",
-              billerName: "QafNest Real Estate Platform (Helpline Reserve)",
+              billerName: "Qafnest Establishment (Helpline Reserve)",
               billNumber: bookingRef.replace(/[^0-9]/g, "").padStart(10, "108"),
               iban: "SA4410000001234567890123",
               bankName: "Saudi National Bank (SNB)",
-              accountName: "QafNest Hospitality Escrow",
+              accountName: "Qafnest Establishment",
             }
           : null,
         refund: getBookingRefundRecord(bookingRef),

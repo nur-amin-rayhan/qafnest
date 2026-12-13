@@ -115,7 +115,7 @@ export function downloadHostRemittanceVoucher(remittance: HostRemittance): void 
     </table>
 
     <div style="margin-top:24px;padding-top:12px;border-top:1px solid #e2e8f0;font-size:11px;color:#64748b;text-align:center;">
-      QafNest Real Estate Vacation Rentals Co. · Riyadh, Saudi Arabia · SAMA SARIE Regulated Settlement Voucher
+      Qafnest Establishment (Qafnest Hotel &amp; Tourism Services Establishment) · CR: 7037051153 · VAT: 311864954200003 · Jeddah, Saudi Arabia · SAMA SARIE Regulated Settlement Voucher
     </div>
   </div>
 </body>

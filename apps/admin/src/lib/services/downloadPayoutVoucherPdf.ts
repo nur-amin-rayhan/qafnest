@@ -146,7 +146,7 @@ export async function downloadPayoutVoucherPdf(payout: AdminPayoutRecord): Promi
       </div>
 
       <div style="border-top: 1px solid #e2e8f0; padding-top: 12px; margin-top: 24px; font-size: 10px; color: #64748b; text-align: center; line-height: 1.6;">
-        <div><strong>QafNest Real Estate Vacation Rentals Co.</strong> · CR: ${escapePdfHtml(QAFNEST_ZATCA_DEFAULTS.crNumber)} · VAT: ${escapePdfHtml(QAFNEST_ZATCA_DEFAULTS.vatNumber)}</div>
+        <div><strong>${escapePdfHtml(QAFNEST_ZATCA_DEFAULTS.sellerNameEn)} (${escapePdfHtml(QAFNEST_ZATCA_DEFAULTS.branchNameEn)})</strong> · CR: ${escapePdfHtml(QAFNEST_ZATCA_DEFAULTS.crNumber)} · VAT: ${escapePdfHtml(QAFNEST_ZATCA_DEFAULTS.vatNumber)}</div>
         <div>Disbursed under SAMA SARIE Escrow Compliance · Exported ${new Date().toISOString().slice(0, 10)}</div>
       </div>
     </div>

@@ -118,7 +118,7 @@ function renderVerificationEmailHtml(code: string, language: "ar" | "en"): strin
           <!-- Footer -->
           <tr>
             <td style="background-color: #F8FAFC; border-top: 1px solid #F1F5F9; padding: 18px 24px; text-align: center; font-size: 11px; color: #94A3B8;">
-              ${isAr ? "منصة قاف نست لإدارة وتأجير العقارات والضيافة · المملكة العربية السعودية" : "QafNest Real Estate & Vacation Rental Platform · Saudi Arabia"}
+              ${isAr ? "مؤسسة قاف نست (Qafnest Establishment) · س.ت: 7037051153 · جدة، المملكة العربية السعودية" : "Qafnest Establishment (CR: 7037051153 · VAT: 311864954200003) · Jeddah, Saudi Arabia"}
             </td>
           </tr>
         </table>

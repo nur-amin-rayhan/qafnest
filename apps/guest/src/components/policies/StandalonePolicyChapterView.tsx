@@ -84,13 +84,17 @@ export default function StandalonePolicyChapterView({
 
         {/* Official Regulatory & API Compliance Badges */}
         <div className="mt-6 flex flex-wrap items-center gap-2.5 text-xs sm:text-[13px] text-slate-600 dark:text-slate-400">
-          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.02]">
+          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.02] font-semibold text-slate-800 dark:text-slate-200">
             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-            {label("Ministry of Tourism License #00000000", "ترخيص وزارة السياحة 00000000")}
+            {label("Qafnest Establishment", "مؤسسة قاف نست · Qafnest Establishment")}
           </span>
           <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.02]">
             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-            {label("Commercial Reg #1010648921", "سجل تجاري 1010648921")}
+            {label("CR / License #7037051153", "سجل تجاري / ترخيص 7037051153")}
+          </span>
+          <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.02]">
+            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+            {label("VAT No: 311864954200003", "الرقم الضريبي: 311864954200003")}
           </span>
           <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.02]">
             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />

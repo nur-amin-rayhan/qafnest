@@ -67,21 +67,21 @@ export default function PolicyMasterContainer({ initialCms }: PolicyMasterContai
 
         {/* Regulatory Credential Badges */}
         <div className="mt-6 flex flex-wrap items-center gap-3 text-xs sm:text-[13px] text-slate-600 dark:text-slate-400">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.02]">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.02] font-semibold text-slate-800 dark:text-slate-200">
             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-            <span>{label("Ministry of Tourism License #00000000", "ترخيص وزارة السياحة 00000000")}</span>
+            <span>{label("Qafnest Establishment", "مؤسسة قاف نست · Qafnest Establishment")}</span>
           </div>
           <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.02]">
             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-            <span>{label("Commercial Reg 1010648921", "سجل تجاري 1010648921")}</span>
+            <span>{label("CR / License #7037051153", "سجل تجاري / ترخيص 7037051153")}</span>
+          </div>
+          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.02]">
+            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
+            <span>{label("VAT No: 311864954200003", "الرقم الضريبي: 311864954200003")}</span>
           </div>
           <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.02]">
             <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
             <span>{label("Saudi PDPL & SDAIA Compliant", "نظام حماية البيانات الشخصية (سدايا)")}</span>
-          </div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 dark:border-white/10 bg-white dark:bg-white/[0.02]">
-            <CheckCircle2 className="w-3.5 h-3.5 text-emerald-600 dark:text-emerald-400" />
-            <span>{label("SAMA SARIE 24h Payouts", "تحويلات سريعة ومعتمدة (ساما)")}</span>
           </div>
         </div>
       </header>

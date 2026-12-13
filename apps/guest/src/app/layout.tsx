@@ -115,7 +115,8 @@ export async function generateMetadata(): Promise<Metadata> {
     title,
     description,
     keywords,
-    authors: [{ name: "QafNest Hospitality Group" }],
+    authors: [{ name: "Qafnest Establishment" }],
+    publisher: "Qafnest Establishment",
     robots: {
       index: !seo?.robots?.noIndex,
       follow: !seo?.robots?.noFollow,
@@ -171,7 +172,28 @@ export default async function RootLayout({
     "@context": "https://schema.org",
     "@type": "Organization",
     name: cms.globals.siteSeo?.siteName?.[initialLang] || cms.globals.siteSeo?.siteName?.en || "QafNest",
+    legalName: "Qafnest Establishment",
+    alternateName: [
+      "Qafnest Establishment",
+      "Qafnest Hotel & Tourism Services Establishment",
+      "QafNest",
+      "مؤسسة قاف نست",
+      "مؤسسة قاف نست للخدمات الفندقية والسياحية",
+    ],
     url: resolvedSiteUrl,
+    taxID: "311864954200003",
+    vatID: "311864954200003",
+    identifier: "7037051153",
+    telephone: "+966576707709",
+    email: "support@qafnest.com",
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: "4056, Jeddah",
+      addressLocality: "Jeddah",
+      addressRegion: "Makkah Province",
+      postalCode: "22262-7446",
+      addressCountry: "SA",
+    },
     ...(cms.globals.siteSeo?.openGraph?.image
       ? { logo: cms.globals.siteSeo.openGraph.image }
       : {}),

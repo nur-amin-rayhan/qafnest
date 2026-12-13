@@ -124,7 +124,7 @@ const DEFAULT_HOST_TERMS_PAGE: HostCmsLegalPage = {
       <h3 class="text-base sm:text-lg font-bold text-[#4F2396] dark:text-purple-300">QafNest Business Charter · Host Partnership &amp; Governance</h3>
     </div>
     <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-      These Host Terms of Use establish a transparent, legally sound framework governing property listings, automated payouts, media integrations, and regulatory compliance on QafNest Business (<strong>business.qafnest.com</strong>) under the laws of the Kingdom of Saudi Arabia.
+      These Host Terms of Use establish a transparent, legally sound framework governing property listings, automated payouts, media integrations, and regulatory compliance on QafNest Business (<strong>business.qafnest.com</strong>), owned and operated by <strong>Qafnest Establishment</strong> (Branch: <strong>Qafnest Hotel &amp; Tourism Services Establishment</strong>, Commercial Registration &amp; License No. <strong>7037051153</strong>, ZATCA VAT Registration No. <strong>311864954200003</strong>, Registered Address: <strong>4056, Jeddah 22262-7446, Kingdom of Saudi Arabia</strong>), under the laws of the Kingdom of Saudi Arabia.
     </p>
   </div>
 
@@ -187,7 +187,7 @@ const DEFAULT_HOST_TERMS_PAGE: HostCmsLegalPage = {
     </div>
   </section>
 
-  <div class="policy-google-strict-v4 space-y-4">
+  <div class="policy-google-strict-v4 policy-google-strict-v5 space-y-4">
     <div class="flex items-center gap-3">
       <span class="flex items-center justify-center w-7 h-7 rounded-lg bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 font-bold text-xs">6</span>
       <h3 class="text-lg font-bold text-slate-900 dark:text-white">YouTube API Services, Video Tours &amp; Google Privacy</h3>
@@ -219,7 +219,7 @@ const DEFAULT_HOST_TERMS_PAGE: HostCmsLegalPage = {
       <h3 class="text-base sm:text-lg font-bold text-[#4F2396] dark:text-purple-300">ميثاق أعمال قاف نست · حوكمة شراكة المضيفين</h3>
     </div>
     <p class="text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-      تُرسي شروط الاستخدام هذه إطاراً قانونياً وتشغيلياً شفافاً ينظم إدراج الوحدات العقارية، التحويلات البنكية الآلية، تكامل الوسائط المرئية، والامتثال النظامي على منصة أعمال قاف نست (<strong>business.qafnest.com</strong>) وفق أنظمة المملكة العربية السعودية.
+      تُرسي شروط الاستخدام هذه إطاراً قانونياً وتشغيلياً شفافاً ينظم إدراج الوحدات العقارية، التحويلات البنكية الآلية، تكامل الوسائط المرئية، والامتثال النظامي على منصة أعمال قاف نست (<strong>business.qafnest.com</strong>) المملوكة والمشغلة من قِبل <strong>مؤسسة قاف نست (Qafnest Establishment)</strong> — فرع <strong>مؤسسة قاف نست للخدمات الفندقية والسياحية</strong>، سجل تجاري وترخيص رقم <strong>7037051153</strong>، والرقم الضريبي <strong>311864954200003</strong>، العنوان المسجل: <strong>4056، جدة 22262-7446، المملكة العربية السعودية</strong> — وفق أنظمة المملكة العربية السعودية.
     </p>
   </div>
 
@@ -282,7 +282,7 @@ const DEFAULT_HOST_TERMS_PAGE: HostCmsLegalPage = {
     </div>
   </section>
 
-  <div class="policy-google-strict-v4 space-y-4">
+  <div class="policy-google-strict-v4 policy-google-strict-v5 space-y-4">
     <div class="flex items-center gap-3">
       <span class="flex items-center justify-center w-7 h-7 rounded-lg bg-rose-100 dark:bg-rose-950/60 text-rose-700 dark:text-rose-300 font-bold text-xs">٦</span>
       <h3 class="text-lg font-bold text-slate-900 dark:text-white">خدمات YouTube API والجولات المرئية وسياسة خصوصية Google</h3>
@@ -385,13 +385,24 @@ export async function getServerHostCmsWorkspace(): Promise<HostCmsWorkspace> {
       });
     }
 
+    const rawContactUs =
+      globals.contactUs && typeof globals.contactUs === "object"
+        ? { ...(globals.contactUs as HostCmsContactUs) }
+        : undefined;
+    if (
+      rawContactUs?.address?.en?.includes("Riyadh (HQ)") ||
+      rawContactUs?.address?.ar?.includes("الرياض (المقر الرئيسي)")
+    ) {
+      rawContactUs.address = {
+        en: "4056, Jeddah 22262-7446, Kingdom of Saudi Arabia",
+        ar: "4056، جدة 22262-7446، المملكة العربية السعودية",
+      };
+    }
+
     return {
       faqs,
       legalPages: hostLegalPages,
-      contactUs:
-        globals.contactUs && typeof globals.contactUs === "object"
-          ? (globals.contactUs as HostCmsContactUs)
-          : undefined,
+      contactUs: rawContactUs,
     };
   } catch {
     return {
