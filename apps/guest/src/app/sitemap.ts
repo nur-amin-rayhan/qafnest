@@ -1,6 +1,5 @@
 import type { MetadataRoute } from "next";
-import { hydrateSharedJsonFile } from "@qafnest/shared/serverJsonStore";
-import type { SharedBlogPost } from "@qafnest/shared";
+import { loadHydratedBlogs } from "@qafnest/shared/blogStore";
 import { getServerPublicCmsWorkspace } from "@/lib/cms/serverCmsWorkspace";
 import { getServiceRoleClient } from "@/lib/supabase/service";
 
@@ -104,7 +103,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   // 4. Published CMS Blog Posts (auto-updated immediately upon publish)
   try {
-    const blogs = await hydrateSharedJsonFile<SharedBlogPost[]>("cms-blogs.json", () => []);
+    const blogs = await loadHydratedBlogs();
     for (const post of Array.isArray(blogs) ? blogs : []) {
       if (!post?.slug || post.status !== "published") continue;
       addBilingualPath(

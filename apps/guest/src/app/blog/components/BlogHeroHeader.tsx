@@ -72,7 +72,7 @@ export default function BlogHeroHeader({
                   ? "ابحث عن مقال، وجهة، أو نوع إقامة (مثل الرياض، أبحر، مزارع)..."
                   : "Search articles, destinations, or stay guides (e.g. Riyadh, Obhur, Farms)..."
               }
-              className="w-full bg-transparent text-sm focus:outline-none placeholder:text-slate-400 text-slate-900 dark:text-white"
+              className="w-full bg-transparent text-sm focus:outline-none focus-visible:ring-2 focus-visible:ring-[#4F2396]/40 rounded-md placeholder:text-slate-400 text-slate-900 dark:text-white"
             />
             {searchQuery && (
               <button

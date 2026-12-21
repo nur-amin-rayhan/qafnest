@@ -82,7 +82,10 @@ async function handleCoreApiRoute(
   let routeModule: RouteModule | null = CORE_ROUTES[pathKey] ?? null;
   let subContext: unknown;
 
-  if (!routeModule && slug.length === 3 && slug[0] === "properties" && slug[2] === "availability") {
+  if (!routeModule && slug.length === 3 && slug[0] === "cms" && slug[1] === "blogs") {
+    routeModule = cmsBlogsRoute;
+    subContext = { params: { postSlug: slug[2] } };
+  } else if (!routeModule && slug.length === 3 && slug[0] === "properties" && slug[2] === "availability") {
     routeModule = propertyAvailabilityRoute;
     subContext = { params: { id: slug[1] } };
   } else if (!routeModule && slug.length === 2 && slug[0] === "verify-booking") {

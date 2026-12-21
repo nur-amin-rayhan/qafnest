@@ -34,6 +34,10 @@ interface CmsBlogsModuleProps {
   onNotify: (msg: string) => void;
 }
 
+const CANONICAL_SITE_ORIGIN = (
+  process.env.NEXT_PUBLIC_SITE_URL || "https://qafnest.com"
+).trim().replace(/\/+$/, "");
+
 function stripHtml(html: string): string {
   return (html || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
 }
@@ -154,15 +158,15 @@ export function CmsBlogsModule({
         canonicalUrl: blog.seo?.canonicalUrl
           ? blog.seo.canonicalUrl.includes("/en/") || blog.seo.canonicalUrl.includes("/ar/")
             ? blog.seo.canonicalUrl.replace(/\/ar(\/|$)/, "/en$1")
-            : `${ECOSYSTEM_URLS.guest}/en/blog/${blog.slug}`
-          : `${ECOSYSTEM_URLS.guest}/en/blog/${blog.slug}`,
+            : `${CANONICAL_SITE_ORIGIN}/en/blog/${blog.slug}`
+          : `${CANONICAL_SITE_ORIGIN}/en/blog/${blog.slug}`,
         canonicalUrlAr: blog.seo?.canonicalUrlAr
-          ? blog.seo.canonicalUrlAr
+          ? blog.seo.canonicalUrlAr.replace(/\/en(\/|$)/, "/ar$1")
           : blog.seo?.canonicalUrl
             ? blog.seo.canonicalUrl.includes("/ar/") || blog.seo.canonicalUrl.includes("/en/")
               ? blog.seo.canonicalUrl.replace(/\/en(\/|$)/, "/ar$1")
-              : `${ECOSYSTEM_URLS.guest}/ar/blog/${blog.slug}`
-            : `${ECOSYSTEM_URLS.guest}/ar/blog/${blog.slug}`,
+              : `${CANONICAL_SITE_ORIGIN}/ar/blog/${blog.slug}`
+            : `${CANONICAL_SITE_ORIGIN}/ar/blog/${blog.slug}`,
         ogImage: blog.seo?.ogImage || "",
       },
     };
@@ -223,9 +227,9 @@ export function CmsBlogsModule({
         draft.seo.metaDescriptionAr.trim() || draft.excerptAr.trim() || resolvedTitleAr,
       keywords: parsedKeywords.length > 0 ? parsedKeywords : ["QafNest", "Saudi Arabia"],
       canonicalUrl:
-        (draft.seo.canonicalUrl || "").trim() || `${ECOSYSTEM_URLS.guest}/en/blog/${resolvedSlug}`,
+        (draft.seo.canonicalUrl || "").trim() || `${CANONICAL_SITE_ORIGIN}/en/blog/${resolvedSlug}`,
       canonicalUrlAr:
-        (draft.seo.canonicalUrlAr || "").trim() || `${ECOSYSTEM_URLS.guest}/ar/blog/${resolvedSlug}`,
+        (draft.seo.canonicalUrlAr || "").trim() || `${CANONICAL_SITE_ORIGIN}/ar/blog/${resolvedSlug}`,
       ogImage: (draft.seo.ogImage || "").trim() || draft.coverImage || "",
     };
 

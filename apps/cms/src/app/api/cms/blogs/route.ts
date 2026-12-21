@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { getAllBlogs, saveBlog } from "@qafnest/shared/blogStore";
-import { hydrateSharedJsonFile, persistSharedJsonFile } from "@qafnest/shared/serverJsonStore";
+import { getAllBlogs, loadHydratedBlogs, saveBlog } from "@qafnest/shared/blogStore";
+import { persistSharedJsonFile } from "@qafnest/shared/serverJsonStore";
 import { sanitizeRichHtml } from "@qafnest/shared/sanitizeRichHtml";
 import type { SharedBlogPost } from "@qafnest/shared";
 import { isAdminRequest } from "@/lib/adminApi";
@@ -12,7 +12,7 @@ export async function GET(request: NextRequest) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
   try {
-    await hydrateSharedJsonFile<SharedBlogPost[]>(BLOGS_FILE, () => []);
+    await loadHydratedBlogs();
     const { searchParams } = new URL(request.url);
     const status = searchParams.get("status");
     const category = searchParams.get("category");
@@ -37,7 +37,7 @@ export async function POST(request: NextRequest) {
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
   try {
-    await hydrateSharedJsonFile<SharedBlogPost[]>(BLOGS_FILE, () => []);
+    await loadHydratedBlogs();
     const body = (await request.json()) as SharedBlogPost;
     const titleEn = (body?.titleEn || body?.titleAr || "").trim();
     const titleAr = (body?.titleAr || body?.titleEn || "").trim();

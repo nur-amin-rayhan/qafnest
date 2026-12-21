@@ -8,7 +8,7 @@ export interface BlogPost {
   category: "chalets" | "farms" | "camps" | "villas" | "guides";
   categoryNameEn: string;
   categoryNameAr: string;
-  image: string;
+  image?: string;
   author: string;
   authorRoleEn: string;
   authorRoleAr: string;

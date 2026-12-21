@@ -10,6 +10,17 @@ const baseUrl =
   process.env.NEXT_PUBLIC_SITE_URL ||
   (process.env.NODE_ENV === "production" ? "https://qafnest.com" : "http://localhost:3000");
 
+function resolveCanonicalOrigin(candidate?: string | null): string {
+  const raw = (candidate || baseUrl).trim().replace(/\/+$/, "");
+  if (
+    process.env.NODE_ENV === "production" &&
+    /^https?:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/i.test(raw)
+  ) {
+    return "https://qafnest.com";
+  }
+  return raw || "https://qafnest.com";
+}
+
 export async function generateMetadata(): Promise<Metadata> {
   const [cookieStore, reqHeaders, cms] = await Promise.all([
     cookies(),
@@ -22,30 +33,33 @@ export async function generateMetadata(): Promise<Metadata> {
   const lang: "ar" | "en" = rawLang === "en" ? "en" : "ar";
 
   const seo = cms.globals.siteSeo;
-  const resolvedBaseUrl = seo?.openGraph?.url?.trim() || baseUrl;
+  const resolvedBaseUrl = resolveCanonicalOrigin(seo?.openGraph?.url);
   const { canonical, alternates } = getSeoAlternates("/blog", lang, resolvedBaseUrl);
 
   const title =
     lang === "ar"
-      ? "مدونة قاف نست | أدلة السفر وأفضل الشاليهات والوجهات في السعودية"
-      : "QafNest Journal | Saudi Travel Guides, Chalets & Local Insights";
+      ? "مدونة قاف نست | أدلة الشاليهات والشقق المخدومة والوجهات في السعودية"
+      : "QafNest Journal | Saudi Chalets, Serviced Apartments & Stay Guides";
 
   const description =
     lang === "ar"
-      ? "اكتشف أفضل الوجهات السياحية، أدلة الإقامة في الرياض وجدة والعلا وأبها، ونصائح المضيفين لزيادة العائد عبر منصة قاف نست."
-      : "Explore curated Saudi travel guides, neighborhood stay tips in Riyadh, Jeddah, AlUla & Abha, and host revenue strategies on QafNest Journal.";
+      ? "أدلة ميدانية مفصلة لحجز استراحات وشاليهات الدمام والخبر والهفوف، فلل مكة والطائف وتبوك والعلا، وشاليهات جدة والرياض عبر منصة قاف نست."
+      : "In-depth neighborhood stay guides for chalets in Dammam, Al Khobar, Al-Hofuf, Makkah, Taif, Tabuk, AlUla, Jeddah, and Riyadh on QafNest Journal.";
 
   const keywords =
     lang === "ar"
-      ? "مدونة قاف نست, دليل السياحة السعودية, أفضل شاليهات الرياض, السكن في العلا, شاليهات جدة للعوائل, نصائح مضيفي بيوت العطلات"
-      : "QafNest blog, Saudi Arabia travel guide, best chalets in Riyadh, AlUla accommodation guide, Jeddah family resorts, Saudi vacation rental tips";
+      ? "مدونة قاف نست, استراحات الدمام, شاليهات في الخبر, شقق مخدومة الدمام, شاليهات للايجار في الهفوف, فلل للايجار في مكة, فلل للايجار تبوك, شاليهات الطائف, شاليهات الرياض"
+      : "QafNest blog, chalets in dammam, chalets for rent in khobar, monthly furnished apartments in dammam, chalets in taif, chalets for rent in jeddah, chalets in riyadh";
 
   return {
     metadataBase: new URL(resolvedBaseUrl),
     title,
     description,
     keywords,
-    alternates,
+    alternates: {
+      ...alternates,
+      canonical,
+    },
     robots: {
       index: !seo?.robots?.noIndex,
       follow: !seo?.robots?.noFollow,
@@ -56,6 +70,7 @@ export async function generateMetadata(): Promise<Metadata> {
       url: canonical,
       siteName: seo?.siteName?.[lang]?.trim() || "QafNest",
       locale: lang === "ar" ? "ar_SA" : "en_US",
+      alternateLocale: lang === "ar" ? ["en_US"] : ["ar_SA"],
       type: "website",
       ...(seo?.openGraph?.image ? { images: [{ url: seo.openGraph.image }] } : {}),
     },

@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
+import { loadHydratedBlogs } from "@qafnest/shared/blogStore";
 import { hydrateSharedJsonFile } from "@qafnest/shared/serverJsonStore";
-import type { SharedBlogPost } from "@qafnest/shared";
 import { createAdminDataClient, isAdminRequest } from "@/lib/adminApi";
 import { createDefaultCmsWorkspace } from "@/data/cmsWorkspaceDefaults";
 import type { CmsWorkspaceData } from "@/types/cms";
@@ -217,7 +217,7 @@ export async function GET(request: NextRequest) {
       }
 
       try {
-        const blogs = await hydrateSharedJsonFile<SharedBlogPost[]>("cms-blogs.json", () => []);
+        const blogs = await loadHydratedBlogs();
         for (const post of Array.isArray(blogs) ? blogs : []) {
           if (!post?.slug) continue;
           if (post.status !== "published") {

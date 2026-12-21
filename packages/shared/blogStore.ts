@@ -1,23 +1,48 @@
 import path from "path";
 import { BlogSeoConfig, SharedBlogPost } from "./blogTypes";
-import { readSharedJsonFile, writeSharedJsonFile } from "./serverJsonStore";
+import { hydrateSharedJsonFile, readSharedJsonFile, writeSharedJsonFile } from "./serverJsonStore";
+import bundledBlogsData from "./data/cms-blogs.json";
 
 export type { BlogSeoConfig, SharedBlogPost };
 
 const BLOGS_FILE_NAME = "cms-blogs.json";
 
-export const INITIAL_SHARED_BLOGS: SharedBlogPost[] = [];
+export const INITIAL_SHARED_BLOGS: SharedBlogPost[] = Array.isArray(bundledBlogsData)
+  ? (bundledBlogsData as unknown as SharedBlogPost[])
+  : [];
+
+function normalizeBlogArray(parsed: unknown): SharedBlogPost[] {
+  if (Array.isArray(parsed)) {
+    return parsed as SharedBlogPost[];
+  }
+  return [];
+}
 
 export function getAllBlogs(): SharedBlogPost[] {
   return readSharedJsonFile<SharedBlogPost[]>(
     BLOGS_FILE_NAME,
-    () => [],
-    (parsed) => {
-      if (Array.isArray(parsed)) {
-        return parsed as SharedBlogPost[];
-      }
-      return [];
-    },
+    () => INITIAL_SHARED_BLOGS,
+    normalizeBlogArray,
+    [path.resolve(__dirname, "./data")]
+  );
+}
+
+/**
+ * Hydrates CMS blogs from remote shared state (Supabase) with automatic fallback
+ * to the bundled packages/shared/data/cms-blogs.json store when offline.
+ */
+export async function loadHydratedBlogs(): Promise<SharedBlogPost[]> {
+  const bundledFallback = () =>
+    readSharedJsonFile<SharedBlogPost[]>(
+      BLOGS_FILE_NAME,
+      () => INITIAL_SHARED_BLOGS,
+      normalizeBlogArray,
+      [path.resolve(__dirname, "./data")]
+    );
+  return hydrateSharedJsonFile<SharedBlogPost[]>(
+    BLOGS_FILE_NAME,
+    bundledFallback,
+    normalizeBlogArray,
     [path.resolve(__dirname, "./data")]
   );
 }

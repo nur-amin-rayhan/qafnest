@@ -1,7 +1,7 @@
 import { NextResponse, type NextRequest } from "next/server";
-import { getAllBlogs, getBlogById, saveBlog, deleteBlog } from "@qafnest/shared/blogStore";
-import { hydrateSharedJsonFile, persistSharedJsonFile } from "@qafnest/shared/serverJsonStore";
-import { sanitizeRichHtml } from "@qafnest/shared/escapeHtml";
+import { getAllBlogs, getBlogById, loadHydratedBlogs, saveBlog, deleteBlog } from "@qafnest/shared/blogStore";
+import { persistSharedJsonFile } from "@qafnest/shared/serverJsonStore";
+import { sanitizeRichHtml } from "@qafnest/shared/sanitizeRichHtml";
 import type { SharedBlogPost } from "@qafnest/shared";
 import { isAdminRequest } from "@/lib/adminApi";
 
@@ -15,7 +15,7 @@ export async function GET(
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
   try {
-    await hydrateSharedJsonFile<SharedBlogPost[]>(BLOGS_FILE, () => []);
+    await loadHydratedBlogs();
     const blog = getBlogById(params.id);
     if (!blog) {
       return NextResponse.json({ error: "Blog not found" }, { status: 404 });
@@ -35,7 +35,7 @@ export async function PUT(
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
   try {
-    await hydrateSharedJsonFile<SharedBlogPost[]>(BLOGS_FILE, () => []);
+    await loadHydratedBlogs();
     const body = (await request.json()) as SharedBlogPost;
     const sanitizedPost: SharedBlogPost = {
       ...body,
@@ -63,7 +63,7 @@ export async function DELETE(
     return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
   }
   try {
-    await hydrateSharedJsonFile<SharedBlogPost[]>(BLOGS_FILE, () => []);
+    await loadHydratedBlogs();
     const success = deleteBlog(params.id);
     if (!success) {
       return NextResponse.json({ error: "Failed to delete blog" }, { status: 500 });
