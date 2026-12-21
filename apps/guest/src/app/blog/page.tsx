@@ -6,7 +6,8 @@ import Navbar from "@/components/common/Navbar";
 import Footer from "@/components/common/Footer";
 import { getServerPublicCmsWorkspace } from "@/lib/cms/serverCmsWorkspace";
 import { getSeoAlternates } from "@/lib/localization/localeHelper";
-import BlogIndexClient, { adaptCmsPostToBlogCard } from "./components/BlogIndexClient";
+import { adaptCmsPostToBlogCard } from "./data/blogPosts";
+import BlogIndexClient from "./components/BlogIndexClient";
 
 export const dynamic = "force-dynamic";
 

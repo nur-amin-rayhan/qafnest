@@ -9,38 +9,6 @@ import BlogFeaturedSection from "./BlogFeaturedSection";
 import BlogArticleCard from "./BlogArticleCard";
 import BlogHostCtaBanner from "./BlogHostCtaBanner";
 
-export function adaptCmsPostToBlogCard(b: any): BlogPost {
-  const rawCat = String(b.category || "guides").toLowerCase();
-  const mappedCat =
-    rawCat === "host-tips" || rawCat === "guides"
-      ? "guides"
-      : rawCat.endsWith("s")
-        ? rawCat
-        : `${rawCat}s`;
-
-  const cleanImage = String(b.coverImage || b.image || "").trim();
-
-  return {
-    id: b.id,
-    slug: b.slug,
-    titleEn: b.titleEn || b.titleAr || "",
-    titleAr: b.titleAr || b.titleEn || "",
-    excerptEn: b.excerptEn || b.excerptAr || "",
-    excerptAr: b.excerptAr || b.excerptEn || "",
-    category: mappedCat as BlogPost["category"],
-    categoryNameEn: b.categoryNameEn || "Stay Guide",
-    categoryNameAr: b.categoryNameAr || "دليل الإقامة",
-    readTimeEn: b.readTimeEn || "8 min read",
-    readTimeAr: b.readTimeAr || "٨ دقائق قراءة",
-    date: b.date || b.createdAt?.split("T")[0] || "2026-12-21",
-    image: cleanImage || undefined,
-    author: b.author || "QafNest Editorial",
-    authorRoleEn: b.authorRoleEn || "Hospitality Analyst",
-    authorRoleAr: b.authorRoleAr || "محلل الضيافة",
-    featured: Boolean(b.featured),
-  };
-}
-
 interface BlogIndexClientProps {
   initialPosts: BlogPost[];
   initialLanguage: "ar" | "en";
