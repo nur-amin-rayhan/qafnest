@@ -1,5 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { getAllBlogs, getBlogBySlug, loadHydratedBlogs, saveBlog } from "@qafnest/shared/blogStore";
+import { persistSharedJsonFile } from "@qafnest/shared/serverJsonStore";
 
 export async function GET(
   request: NextRequest,
@@ -59,6 +60,7 @@ export async function POST(
 
     const nextViews = (typeof blog.views === "number" && Number.isFinite(blog.views) ? blog.views : 0) + 1;
     saveBlog({ ...blog, views: nextViews });
+    await persistSharedJsonFile("cms-blogs.json", getAllBlogs()).catch(() => {});
 
     return NextResponse.json({ ok: true, slug: blog.slug, views: nextViews });
   } catch (err: unknown) {

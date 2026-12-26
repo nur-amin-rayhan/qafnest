@@ -50,7 +50,20 @@
 - **Headquarters:** Jeddah, Saudi Arabia
 - **Social:** [Instagram](https://www.instagram.com/qafnest/) · [X](https://x.com/qafnest) · [Facebook](https://www.facebook.com/qafnest) · [Snapchat](https://www.snapchat.com/@qafnest)
 
+## Published Destination & Stay Guides (Bilingual EN / AR)
+- [Chalets in Dammam, Al Khobar, Al Qatif & Al-Hofuf](https://qafnest.com/en/blog/dammam-khobar-hofuf-chalets-serviced-apartments-guide) | [دليل شاليهات واستراحات الدمام والخبر والهفوف](https://qafnest.com/ar/blog/dammam-khobar-hofuf-chalets-serviced-apartments-guide)
+- [Makkah & Taif Villas, Chalets & Family Rest Houses](https://qafnest.com/en/blog/makkah-taif-villas-chalets-family-rest-houses-guide) | [دليل فلل مكة وشاليهات واستراحات الطائف](https://qafnest.com/ar/blog/makkah-taif-villas-chalets-family-rest-houses-guide)
+- [Tabuk, AlUla & Khaybar Villas, Desert Cabins & Daily Chalets](https://qafnest.com/en/blog/tabuk-alula-khaybar-villas-cabins-daily-chalets-guide) | [دليل شاليهات تبوك وأكواخ العلا وخيبر](https://qafnest.com/ar/blog/tabuk-alula-khaybar-villas-cabins-daily-chalets-guide)
+- [Jeddah, Obhur & Al-Qunfudhah Coastal Chalets & Beach Cabins](https://qafnest.com/en/blog/jeddah-obhur-qunfudhah-coastal-chalets-beach-cabins-guide) | [دليل شاليهات جدة وكباين أبحر والقنفذة](https://qafnest.com/ar/blog/jeddah-obhur-qunfudhah-coastal-chalets-beach-cabins-guide)
+- [Riyadh, Buraidah & Abha Private Pool Villas & Daily Chalets](https://qafnest.com/en/blog/riyadh-buraidah-abha-pool-villas-daily-chalets-guide) | [دليل فلل الرياض وبريدة وأبها بمسبح خاص](https://qafnest.com/ar/blog/riyadh-buraidah-abha-pool-villas-daily-chalets-guide)
+- [Private Saudi Farms in Diriyah, Al-Kharj, Al-Ahsa & Qassim](https://qafnest.com/en/blog/saudi-private-farms-diriyah-al-kharj-al-ahsa-qassim-guide) | [دليل استئجار المزارع الخاصة في الدرعية والخرج والأحساء والقصيم](https://qafnest.com/ar/blog/saudi-private-farms-diriyah-al-kharj-al-ahsa-qassim-guide)
+- [Hotel vs. Private Villa or Chalet: Saudi Family Trip Cost Breakdown](https://qafnest.com/en/blog/hotel-vs-private-villa-chalet-saudi-family-trip-cost-guide) | [الفندق أم الفيلا الخاصة؟ مقارنة التكلفة للعائلات في السعودية](https://qafnest.com/ar/blog/hotel-vs-private-villa-chalet-saudi-family-trip-cost-guide)
+- [Ramadan, Umrah & Eid Family Villa Stay Playbook (Makkah & Madinah)](https://qafnest.com/en/blog/ramadan-umrah-eid-makkah-madinah-family-villa-stay-playbook) | [دليل حجز فلل وشقق العائلات في مكة والمدينة لرمضان والعمرة والعيد](https://qafnest.com/ar/blog/ramadan-umrah-eid-makkah-madinah-family-villa-stay-playbook)
+- [Private Pool & Family Privacy Checklist for Saudi Chalets](https://qafnest.com/en/blog/private-pool-family-privacy-checklist-saudi-chalets-guide) | [قائمة فحص خصوصية وأمان المسابح الخاصة في شاليهات السعودية](https://qafnest.com/ar/blog/private-pool-family-privacy-checklist-saudi-chalets-guide)
+- [Monthly Furnished Serviced Apartments in Dammam, Khobar & Riyadh](https://qafnest.com/en/blog/monthly-furnished-serviced-apartments-dammam-khobar-riyadh-guide) | [دليل الشقق المخدومة للإيجار الشهري في الدمام والخبر والرياض](https://qafnest.com/ar/blog/monthly-furnished-serviced-apartments-dammam-khobar-riyadh-guide)
+
 ## Machine-Readable Discovery
 - [Guest XML Sitemap](https://qafnest.com/sitemap.xml)
+- [Blog RSS Feed](https://qafnest.com/blog/rss.xml)
 - [Host XML Sitemap](https://business.qafnest.com/sitemap.xml)
 - [Robots Policy](https://qafnest.com/robots.txt)

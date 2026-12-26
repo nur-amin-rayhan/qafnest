@@ -65,6 +65,9 @@ export async function generateMetadata(): Promise<Metadata> {
     alternates: {
       ...alternates,
       canonical,
+      types: {
+        "application/rss+xml": `${resolvedBaseUrl}/blog/rss.xml`,
+      },
     },
     robots: {
       index: !seo?.robots?.noIndex,

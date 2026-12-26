@@ -190,6 +190,24 @@ export default async function BlogPostDetailPage({ params }: BlogSlugPageProps) 
     });
   }
 
+  const blogSummaries = publishedBlogs.map((b) => ({
+    id: b.id,
+    slug: b.slug,
+    titleEn: b.titleEn,
+    titleAr: b.titleAr,
+    excerptEn: b.excerptEn,
+    excerptAr: b.excerptAr,
+    category: b.category,
+    categoryNameEn: b.categoryNameEn,
+    categoryNameAr: b.categoryNameAr,
+    coverImage: b.coverImage,
+    date: b.date,
+    createdAt: b.createdAt,
+    readTimeEn: b.readTimeEn,
+    readTimeAr: b.readTimeAr,
+    tags: b.tags,
+  }));
+
   return (
     <div className="min-h-screen bg-[#FAFAFC] dark:bg-[#07060A] text-slate-900 dark:text-slate-100 flex flex-col justify-between selection:bg-[#4F2396]/20 scroll-smooth">
       <script
@@ -202,7 +220,7 @@ export default async function BlogPostDetailPage({ params }: BlogSlugPageProps) 
       <BlogDetailClient
         slug={canonicalSlug}
         initialPost={post}
-        initialAllBlogs={publishedBlogs}
+        initialAllBlogs={blogSummaries}
         initialLanguage={lang}
       />
       <Footer />
