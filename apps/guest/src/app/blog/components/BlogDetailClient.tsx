@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState, useEffect } from "react";
+import { useMemo, useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import Image from "next/image";
@@ -114,6 +114,18 @@ export interface TocItem {
   level: 2 | 3;
 }
 
+function decodeHtmlEntities(input: string): string {
+  return input
+    .replace(/&amp;/gi, "&")
+    .replace(/&quot;/gi, '"')
+    .replace(/&#39;|&apos;/gi, "'")
+    .replace(/&ndash;/gi, "–")
+    .replace(/&mdash;/gi, "—")
+    .replace(/&nbsp;/gi, " ")
+    .replace(/&lt;/gi, "<")
+    .replace(/&gt;/gi, ">");
+}
+
 export function parseTableOfContentsAndInjectIds(html: string): {
   processedHtml: string;
   toc: TocItem[];
@@ -124,7 +136,7 @@ export function parseTableOfContentsAndInjectIds(html: string): {
   const processedHtml = html.replace(
     /<(h[23])([^>]*)>([\s\S]*?)<\/\1>/gi,
     (match, tag, attrs, innerHtml) => {
-      const text = innerHtml.replace(/<[^>]*>/g, "").trim();
+      const text = decodeHtmlEntities(innerHtml.replace(/<[^>]*>/g, "")).trim();
       if (!text) return match;
 
       const cleanId =
@@ -206,6 +218,7 @@ export default function BlogDetailClient({
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
   const [activeHeadingId, setActiveHeadingId] = useState<string>("");
   const [readingProgress, setReadingProgress] = useState<number>(0);
+  const clickLockUntilRef = useRef<number>(0);
 
   useEffect(() => {
     setHydrated(true);
@@ -288,38 +301,63 @@ export default function BlogDetailClient({
   const h2Sections = useMemo(() => toc.filter((t) => t.level === 2), [toc]);
 
   useEffect(() => {
-    if (toc.length === 0) return;
-    if (!activeHeadingId && toc[0]) {
-      setActiveHeadingId(toc[0].id);
-    }
+    if (h2Sections.length === 0) return;
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.find((e) => e.isIntersecting);
-        if (visible?.target?.id) {
-          setActiveHeadingId(visible.target.id);
+    const updateActiveHeading = () => {
+      if (Date.now() < clickLockUntilRef.current) return;
+
+      const headerOffset = 165;
+      let currentId = h2Sections[0].id;
+
+      for (const item of h2Sections) {
+        const el = document.getElementById(item.id);
+        if (!el) continue;
+        if (el.getBoundingClientRect().top <= headerOffset) {
+          currentId = item.id;
+        } else {
+          break;
         }
-      },
-      {
-        rootMargin: "-18% 0px -68% 0px",
-        threshold: 0,
       }
-    );
 
-    toc.forEach((item) => {
-      const el = document.getElementById(item.id);
-      if (el) observer.observe(el);
-    });
+      const nearBottom =
+        window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 40;
+      if (nearBottom) {
+        currentId = h2Sections[h2Sections.length - 1].id;
+      }
 
-    return () => observer.disconnect();
-  }, [toc, activeHeadingId]);
+      setActiveHeadingId((prev) => (prev === currentId ? prev : currentId));
+    };
+
+    let rafId = 0;
+    const onScroll = () => {
+      if (rafId) return;
+      rafId = window.requestAnimationFrame(() => {
+        rafId = 0;
+        updateActiveHeading();
+      });
+    };
+
+    updateActiveHeading();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (rafId) window.cancelAnimationFrame(rafId);
+    };
+  }, [h2Sections]);
 
   const handleScrollToHeading = (id: string, e: React.MouseEvent) => {
     e.preventDefault();
+    clickLockUntilRef.current = Date.now() + 850;
     setActiveHeadingId(id);
     const target = document.getElementById(id);
     if (target) {
-      target.scrollIntoView({ behavior: "smooth", block: "start" });
+      const top = target.getBoundingClientRect().top + window.scrollY - 116;
+      window.scrollTo({ top: Math.max(0, top), behavior: "smooth" });
+      if (typeof window !== "undefined" && window.history?.replaceState) {
+        window.history.replaceState(null, "", `#${id}`);
+      }
     }
   };
 
@@ -831,7 +869,7 @@ export default function BlogDetailClient({
         </div>
 
         {/* Sticky Desktop Sidebar: Live Article Outline + Articles Index + Concierge */}
-        <aside className="hidden lg:block lg:sticky lg:top-28 space-y-4">
+        <aside className="hidden lg:block lg:sticky lg:top-28 lg:max-h-[calc(100vh-8rem)] lg:overflow-y-auto no-scrollbar space-y-4">
           {/* Live In-Article Table of Contents */}
           {h2Sections.length > 0 && (
             <div className="rounded-2xl border border-slate-200/90 dark:border-white/10 bg-white dark:bg-[#12101A] p-4 sm:p-5 shadow-xs">
