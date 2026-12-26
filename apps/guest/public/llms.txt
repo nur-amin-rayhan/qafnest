@@ -61,6 +61,8 @@
 - [Ramadan, Umrah & Eid Family Villa Stay Playbook (Makkah & Madinah)](https://qafnest.com/en/blog/ramadan-umrah-eid-makkah-madinah-family-villa-stay-playbook) | [دليل حجز فلل وشقق العائلات في مكة والمدينة لرمضان والعمرة والعيد](https://qafnest.com/ar/blog/ramadan-umrah-eid-makkah-madinah-family-villa-stay-playbook)
 - [Private Pool & Family Privacy Checklist for Saudi Chalets](https://qafnest.com/en/blog/private-pool-family-privacy-checklist-saudi-chalets-guide) | [قائمة فحص خصوصية وأمان المسابح الخاصة في شاليهات السعودية](https://qafnest.com/ar/blog/private-pool-family-privacy-checklist-saudi-chalets-guide)
 - [Monthly Furnished Serviced Apartments in Dammam, Khobar & Riyadh](https://qafnest.com/en/blog/monthly-furnished-serviced-apartments-dammam-khobar-riyadh-guide) | [دليل الشقق المخدومة للإيجار الشهري في الدمام والخبر والرياض](https://qafnest.com/ar/blog/monthly-furnished-serviced-apartments-dammam-khobar-riyadh-guide)
+- [Saudi Events Istiraha & Family Gatherings Guide (Dammam, Riyadh & Makkah)](https://qafnest.com/en/blog/saudi-events-istiraha-family-gatherings-dammam-riyadh-makkah-guide) | [دليل استراحات المناسبات العائلية في الدمام والرياض ومكة](https://qafnest.com/ar/blog/saudi-events-istiraha-family-gatherings-dammam-riyadh-makkah-guide)
+- [Saudi Ministry of Tourism Host Licensing & Chalet Revenue Guide](https://qafnest.com/en/blog/saudi-ministry-of-tourism-host-licensing-chalet-revenue-guide) | [دليل تصريح الإيواء السياحي الخاص وزيادة عوائد المضيفين](https://qafnest.com/ar/blog/saudi-ministry-of-tourism-host-licensing-chalet-revenue-guide)
 
 ## Machine-Readable Discovery
 - [Guest XML Sitemap](https://qafnest.com/sitemap.xml)

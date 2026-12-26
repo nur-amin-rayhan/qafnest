@@ -46,6 +46,12 @@ function getBlogShortTitle(b: any, lang: "ar" | "en"): string {
   const isAr = lang === "ar";
   const slug = String(b.slug || "").toLowerCase();
 
+  if (slug.includes("events-istiraha") || slug.includes("family-gatherings")) {
+    return isAr ? "استراحات المناسبات العائلية" : "Saudi Events Istirahas";
+  }
+  if (slug.includes("host-licensing") || slug.includes("ministry-of-tourism")) {
+    return isAr ? "دليل تراخيص المضيفين" : "Host Licensing & Revenue";
+  }
   if (slug.includes("hotel-vs-private-villa") || slug.includes("cost-guide")) {
     return isAr ? "مقارنة الفندق والفيلا" : "Hotel vs. Private Villa";
   }
