@@ -149,6 +149,7 @@ export function CmsBlogsModule({
   const openEdit = (blog: SharedBlogPost) => {
     const safeBlog: SharedBlogPost = {
       ...blog,
+      faqs: Array.isArray(blog.faqs) ? blog.faqs : [],
       seo: {
         metaTitleEn: blog.seo?.metaTitleEn || "",
         metaTitleAr: blog.seo?.metaTitleAr || "",
@@ -669,6 +670,121 @@ export function CmsBlogsModule({
                             setDraft({ ...draft, keyFeatures: updated });
                           }}
                           placeholder="وصف مختصر (بالعربية)..."
+                          className={inputCls}
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              )}
+            </div>
+
+            {/* Frequently Asked Questions (FAQPage JSON-LD) */}
+            <div className={cardCls}>
+              <div className="flex items-center justify-between gap-2">
+                <div>
+                  <h3 className="text-sm font-semibold">
+                    {isAr ? "الأسئلة الشائعة (FAQPage Schema)" : "Frequently Asked Questions (FAQPage Schema)"}
+                  </h3>
+                  <p className="text-[11px] text-gray-500">
+                    {isAr
+                      ? "تظهر كأكورديون أسفل المقال وتُدرج تلقائياً في بيانات جوجل المهيكلة"
+                      : "Rendered as an interactive accordion and emitted in Google FAQPage JSON-LD"}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() =>
+                    setDraft({
+                      ...draft,
+                      faqs: [
+                        ...(draft.faqs || []),
+                        { questionEn: "", questionAr: "", answerEn: "", answerAr: "" },
+                      ],
+                    })
+                  }
+                  className="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg text-xs font-medium bg-[#2563EB]/10 text-[#2563EB] hover:bg-[#2563EB]/20 transition cursor-pointer"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>{isAr ? "إضافة سؤال" : "Add FAQ"}</span>
+                </button>
+              </div>
+
+              {(draft.faqs || []).length === 0 ? (
+                <p className="text-xs text-gray-500">
+                  {isAr ? "لا توجد أسئلة شائعة بعد. أضف ٣ إلى ٤ أسئلة لتقوية SEO." : "No FAQs yet. Add 3–4 bilingual questions to boost Google Rich Results."}
+                </p>
+              ) : (
+                <div className="space-y-3">
+                  {(draft.faqs || []).map((faq, idx) => (
+                    <div
+                      key={idx}
+                      className={`p-3 rounded-xl border space-y-2 ${
+                        darkMode ? "border-gray-800 bg-gray-900/50" : "border-gray-200 bg-gray-50/70"
+                      }`}
+                    >
+                      <div className="flex items-center justify-between">
+                        <span className="text-[11px] font-semibold text-gray-500">
+                          FAQ #{idx + 1}
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() =>
+                            setDraft({
+                              ...draft,
+                              faqs: (draft.faqs || []).filter((_, i) => i !== idx),
+                            })
+                          }
+                          className="text-[11px] font-medium text-red-500 hover:underline cursor-pointer"
+                        >
+                          {isAr ? "حذف" : "Remove"}
+                        </button>
+                      </div>
+                      <div className="grid grid-cols-1 md:grid-cols-2 gap-2">
+                        <input
+                          value={faq.questionEn || ""}
+                          dir="ltr"
+                          onChange={(e) => {
+                            const updated = [...(draft.faqs || [])];
+                            updated[idx] = { ...updated[idx], questionEn: e.target.value };
+                            setDraft({ ...draft, faqs: updated });
+                          }}
+                          placeholder="Question (English)..."
+                          className={inputCls}
+                        />
+                        <input
+                          value={faq.questionAr || ""}
+                          dir="rtl"
+                          onChange={(e) => {
+                            const updated = [...(draft.faqs || [])];
+                            updated[idx] = { ...updated[idx], questionAr: e.target.value };
+                            setDraft({ ...draft, faqs: updated });
+                          }}
+                          placeholder="السؤال (بالعربية)..."
+                          className={inputCls}
+                        />
+                        <textarea
+                          rows={2}
+                          value={faq.answerEn || ""}
+                          dir="ltr"
+                          onChange={(e) => {
+                            const updated = [...(draft.faqs || [])];
+                            updated[idx] = { ...updated[idx], answerEn: e.target.value };
+                            setDraft({ ...draft, faqs: updated });
+                          }}
+                          placeholder="Answer (English)..."
+                          className={inputCls}
+                        />
+                        <textarea
+                          rows={2}
+                          value={faq.answerAr || ""}
+                          dir="rtl"
+                          onChange={(e) => {
+                            const updated = [...(draft.faqs || [])];
+                            updated[idx] = { ...updated[idx], answerAr: e.target.value };
+                            setDraft({ ...draft, faqs: updated });
+                          }}
+                          placeholder="الإجابة (بالعربية)..."
                           className={inputCls}
                         />
                       </div>

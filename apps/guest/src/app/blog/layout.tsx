@@ -51,6 +51,12 @@ export async function generateMetadata(): Promise<Metadata> {
       ? "مدونة قاف نست, استراحات الدمام, شاليهات في الخبر, شقق مخدومة الدمام, شاليهات للايجار في الهفوف, فلل للايجار في مكة, فلل للايجار تبوك, شاليهات الطائف, شاليهات الرياض"
       : "QafNest blog, chalets in dammam, chalets for rent in khobar, monthly furnished apartments in dammam, chalets in taif, chalets for rent in jeddah, chalets in riyadh";
 
+  const rawOgImage = String(seo?.openGraph?.image || "").trim();
+  const journalOgImage =
+    rawOgImage && !rawOgImage.includes("images.unsplash.com")
+      ? rawOgImage
+      : `${resolvedBaseUrl}/images/blog/riyadh-buraidah-abha-villas-banner.jpg`;
+
   return {
     metadataBase: new URL(resolvedBaseUrl),
     title,
@@ -72,7 +78,20 @@ export async function generateMetadata(): Promise<Metadata> {
       locale: lang === "ar" ? "ar_SA" : "en_US",
       alternateLocale: lang === "ar" ? ["en_US"] : ["ar_SA"],
       type: "website",
-      ...(seo?.openGraph?.image ? { images: [{ url: seo.openGraph.image }] } : {}),
+      images: [
+        {
+          url: journalOgImage,
+          width: 1200,
+          height: 675,
+          alt: title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description,
+      images: [journalOgImage],
     },
   };
 }

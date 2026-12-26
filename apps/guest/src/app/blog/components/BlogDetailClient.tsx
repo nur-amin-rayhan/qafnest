@@ -46,6 +46,18 @@ function getBlogShortTitle(b: any, lang: "ar" | "en"): string {
   const isAr = lang === "ar";
   const slug = String(b.slug || "").toLowerCase();
 
+  if (slug.includes("hotel-vs-private-villa") || slug.includes("cost-guide")) {
+    return isAr ? "مقارنة الفندق والفيلا" : "Hotel vs. Private Villa";
+  }
+  if (slug.includes("ramadan") || slug.includes("umrah")) {
+    return isAr ? "إقامات رمضان والعمرة" : "Ramadan & Umrah Stays";
+  }
+  if (slug.includes("private-pool") || slug.includes("privacy-checklist")) {
+    return isAr ? "أمان وخصوصية المسابح" : "Private Pool Checklist";
+  }
+  if (slug.includes("monthly-furnished") || slug.includes("serviced-apartments-dammam")) {
+    return isAr ? "الشقق المخدومة الشهرية" : "Monthly Serviced Flats";
+  }
   if (slug.includes("dammam") || slug.includes("khobar") || slug.includes("hofuf")) {
     return isAr ? "دليل الدمام والخبر والهفوف" : "Dammam, Khobar & Hofuf";
   }
@@ -65,7 +77,7 @@ function getBlogShortTitle(b: any, lang: "ar" | "en"): string {
     return isAr ? "شاليهات بريدة وفلل أبها" : "Buraidah & Abha Villas";
   }
   if (slug.includes("kharj") || slug.includes("farm")) {
-    return isAr ? "مزارع الخرج العائلية" : "Al-Kharj Farm Retreats";
+    return isAr ? "مزارع المملكة الخاصة" : "Saudi Private Farms";
   }
   if (slug.includes("alula") || slug.includes("dome")) {
     return isAr ? "قباب العلا الصحراوية" : "AlUla Desert Domes";
@@ -187,10 +199,46 @@ export default function BlogDetailClient({
   const [tocCollapsed, setTocCollapsed] = useState(false);
   const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
   const [activeHeadingId, setActiveHeadingId] = useState<string>("");
+  const [readingProgress, setReadingProgress] = useState<number>(0);
 
   useEffect(() => {
     setHydrated(true);
   }, []);
+
+  // Track reading scroll progress for long-form guides
+  useEffect(() => {
+    const onScroll = () => {
+      const scrollTop = window.scrollY || document.documentElement.scrollTop || 0;
+      const docHeight =
+        document.documentElement.scrollHeight - document.documentElement.clientHeight;
+      if (docHeight <= 0) {
+        setReadingProgress(0);
+        return;
+      }
+      setReadingProgress(Math.min(100, Math.max(0, Math.round((scrollTop / docHeight) * 100))));
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  // Increment real article view count once per browser session
+  useEffect(() => {
+    if (!slug || typeof window === "undefined") return;
+    const key = `qafnest_blog_viewed_${slug}`;
+    try {
+      if (window.sessionStorage.getItem(key)) return;
+      window.sessionStorage.setItem(key, "1");
+    } catch {
+      // ignore storage quota / privacy mode errors
+    }
+    void fetch(`/api/cms/blogs/${encodeURIComponent(slug)}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ action: "view" }),
+      keepalive: true,
+    }).catch(() => {});
+  }, [slug]);
 
   const language: "ar" | "en" = hydrated ? ctxLanguage : initialLanguage;
   const post = initialPost;
@@ -353,6 +401,17 @@ export default function BlogDetailClient({
 
   return (
     <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-28 sm:pt-32 pb-20">
+      {/* Slim Reading Progress Bar */}
+      <div
+        aria-hidden="true"
+        className="fixed top-0 left-0 right-0 z-50 h-[3px] bg-transparent pointer-events-none"
+      >
+        <div
+          className="h-full bg-[#4F2396] dark:bg-violet-400 transition-[width] duration-150 ease-out"
+          style={{ width: `${readingProgress}%` }}
+        />
+      </div>
+
       {/* Breadcrumb & Top Bar */}
       <div className="mb-8">
         <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 mb-4">

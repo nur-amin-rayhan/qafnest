@@ -94,6 +94,25 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
     })),
   };
 
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    itemListElement: [
+      {
+        "@type": "ListItem",
+        position: 1,
+        name: lang === "ar" ? "الرئيسية" : "Home",
+        item: `${resolvedBaseUrl}/${lang}`,
+      },
+      {
+        "@type": "ListItem",
+        position: 2,
+        name: lang === "ar" ? "مدونة قاف نست" : "QafNest Journal",
+        item: canonical,
+      },
+    ],
+  };
+
   return (
     <div className="min-h-screen bg-[#FAFAFC] dark:bg-[#07060A] text-slate-900 dark:text-slate-100 flex flex-col justify-between selection:bg-[#4F2396]/20 scroll-smooth">
       <script
@@ -101,6 +120,12 @@ export default async function BlogPage({ searchParams }: BlogPageProps) {
         nonce={nonce}
         suppressHydrationWarning
         dangerouslySetInnerHTML={{ __html: safeJsonLdStringify(blogJsonLd) }}
+      />
+      <script
+        type="application/ld+json"
+        nonce={nonce}
+        suppressHydrationWarning
+        dangerouslySetInnerHTML={{ __html: safeJsonLdStringify(breadcrumbJsonLd) }}
       />
       <Navbar />
       <BlogIndexClient
