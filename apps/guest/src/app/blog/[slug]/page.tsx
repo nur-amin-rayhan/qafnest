@@ -111,7 +111,7 @@ export default async function BlogPostDetailPage({ params }: BlogSlugPageProps) 
   const publishedDate = cmsPost?.createdAt || post.date || "2026-12-21";
   const modifiedDate = cmsPost?.updatedAt || publishedDate;
 
-  const jsonLd = [
+  const jsonLd: Record<string, unknown>[] = [
     {
       "@context": "https://schema.org",
       "@type": "BlogPosting",
@@ -170,6 +170,25 @@ export default async function BlogPostDetailPage({ params }: BlogSlugPageProps) 
       ],
     },
   ];
+
+  const faqItems = Array.isArray(cmsPost?.faqs)
+    ? cmsPost.faqs.filter((f) => f && (lang === "ar" ? f.questionAr && f.answerAr : f.questionEn && f.answerEn))
+    : [];
+  if (faqItems.length > 0) {
+    jsonLd.push({
+      "@context": "https://schema.org",
+      "@type": "FAQPage",
+      inLanguage: lang === "ar" ? "ar-SA" : "en-US",
+      mainEntity: faqItems.map((f) => ({
+        "@type": "Question",
+        name: lang === "ar" ? f.questionAr : f.questionEn,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: lang === "ar" ? f.answerAr : f.answerEn,
+        },
+      })),
+    });
+  }
 
   return (
     <div className="min-h-screen bg-[#FAFAFC] dark:bg-[#07060A] text-slate-900 dark:text-slate-100 flex flex-col justify-between selection:bg-[#4F2396]/20 scroll-smooth">

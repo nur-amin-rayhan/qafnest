@@ -185,6 +185,7 @@ export default function BlogDetailClient({
   const [hydrated, setHydrated] = useState(false);
   const [copiedLink, setCopiedLink] = useState(false);
   const [tocCollapsed, setTocCollapsed] = useState(false);
+  const [openFaqIdx, setOpenFaqIdx] = useState<number | null>(0);
   const [activeHeadingId, setActiveHeadingId] = useState<string>("");
 
   useEffect(() => {
@@ -665,6 +666,54 @@ export default function BlogDetailClient({
                   </Link>
                 ))}
               </div>
+            )}
+
+            {/* Structured Frequently Asked Questions (Paired with FAQPage JSON-LD) */}
+            {Array.isArray(post.faqs) && post.faqs.length > 0 && (
+              <section
+                aria-label={language === "ar" ? "الأسئلة الشائعة" : "Frequently Asked Questions"}
+                className="mt-10 pt-8 border-t border-slate-100 dark:border-white/10"
+              >
+                <div className="flex items-center gap-2 mb-5">
+                  <BookOpen className="w-4 h-4 text-[#4F2396] dark:text-violet-300" />
+                  <h2 className="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">
+                    {language === "ar" ? "الأسئلة الشائعة حول هذا الدليل" : "Frequently Asked Questions"}
+                  </h2>
+                </div>
+                <div className="space-y-2.5">
+                  {post.faqs.map((item: any, idx: number) => {
+                    const q = language === "ar" ? item.questionAr : item.questionEn;
+                    const a = language === "ar" ? item.answerAr : item.answerEn;
+                    const isOpen = openFaqIdx === idx;
+                    if (!q || !a) return null;
+                    return (
+                      <div
+                        key={idx}
+                        className="rounded-xl border border-slate-200/80 dark:border-white/10 bg-slate-50/60 dark:bg-white/[0.02] overflow-hidden"
+                      >
+                        <button
+                          type="button"
+                          onClick={() => setOpenFaqIdx(isOpen ? null : idx)}
+                          aria-expanded={isOpen}
+                          className="w-full px-4 py-3.5 text-start flex items-center justify-between gap-3 text-sm font-bold text-slate-900 dark:text-white hover:bg-slate-100/70 dark:hover:bg-white/[0.04] transition cursor-pointer"
+                        >
+                          <span>{q}</span>
+                          {isOpen ? (
+                            <ChevronUp className="w-4 h-4 shrink-0 text-[#4F2396] dark:text-violet-300" />
+                          ) : (
+                            <ChevronDown className="w-4 h-4 shrink-0 text-slate-400" />
+                          )}
+                        </button>
+                        {isOpen && (
+                          <div className="px-4 pb-4 pt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed border-t border-slate-200/60 dark:border-white/5">
+                            {a}
+                          </div>
+                        )}
+                      </div>
+                    );
+                  })}
+                </div>
+              </section>
             )}
           </article>
 

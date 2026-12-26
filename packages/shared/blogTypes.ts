@@ -5,6 +5,13 @@ export interface BlogKeyFeature {
   descAr?: string;
 }
 
+export interface BlogFaqItem {
+  questionEn: string;
+  questionAr: string;
+  answerEn: string;
+  answerAr: string;
+}
+
 export interface BlogSeoConfig {
   metaTitleEn: string;
   metaTitleAr: string;
@@ -43,6 +50,7 @@ export interface SharedBlogPost {
   updatedAt: string;
   seo: BlogSeoConfig;
   keyFeatures?: BlogKeyFeature[];
+  faqs?: BlogFaqItem[];
   linkedPropertyId?: string;
   linkedPropertyTitle?: string;
   linkedPropertySlug?: string;
